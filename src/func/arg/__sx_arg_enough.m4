@@ -78,18 +78,16 @@ __sx_arg_enough() {
 	__sx_num_sub_nat0 Q_left "${Q_left}" "${Q_need}"
 
 	# $1: 添字、$2: 許容不一致数、$3: 必要件数、$4: 数値経路、$5: コールバック
-	set -- -5 "${Q_left}" "${Q_need}" "${Q_type}" "${Q_cb-}" "${@}"
+	# 初回は Q_type の存在を初期化フラグとして状態を位置パラメータへ移す。
+	# unset CLEANUP で Q_type が消えるため、2回目以降は添字を $1 で更新する。
 
 	for Q_arg in "${@}"; do
-		case "${1}" in
-			-*) Q_next=$((${1} + 1));;
-			*) "__sx_num_add1_${4}" Q_next "${1}";;
-		esac
-
-		set -- "${Q_next}" "${2}" "${3}" "${4}" "${5}" "${Q_arg}"
-
-		case "${1}" in -* | 0)
-			continue
+		case "${Q_type+X}" in
+			'')
+				"__sx_num_add1_${4}" Q_next "${1}"
+				set -- "${Q_next}" "${2}" "${3}" "${4}" "${5}" "${Q_arg}"
+				;;
+			*) set -- 1 "${Q_left}" "${Q_need}" "${Q_type}" "${Q_cb-}" "${@}";;
 		esac
 
 		unset CLEANUP
