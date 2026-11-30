@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_nat0_base8or16|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_int_base8or16 - すべての引数が 整数 であるか確認する（基数 8or16 / 内部用）
@@ -16,6 +16,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_int_base8or16() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_nat0_base8or16 "${@}" || return
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in M_NUM_REJECT_INT_BASE8OR16)
 			unset CLEANUP

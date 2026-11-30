@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_nat0_base10|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_int_base10 - すべての引数が整数 であるか確認する（基数 10 / 内部用）
@@ -16,6 +16,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_int_base10() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_nat0_base10 "${@}" || return
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in M_NUM_REJECT_INT_BASE10)
 			unset CLEANUP
