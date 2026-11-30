@@ -38,17 +38,12 @@ __sx_str_cycle() {
 	esac
 
 	# 最初の展開だけ ? パターンとして働かせ、切り出した文字列はリテラルとして除去する
-	# 演算子は yash/bash の折衷（negative は % + ##、positive は # + %%）
 	__sx_str_qm Q_head "${Q_mod}"
+
+	# 演算子は yash/bash の折衷（negative は % + ##、positive は # + %%）
 	case "${Q_shift}" in
-		-*)
-			Q_head="${2%${Q_head}}"
-			Q_tail="${2##"${Q_head}"}"
-			;;
-		*)
-			Q_tail="${2#${Q_head}}"
-			Q_head="${2%%"${Q_tail}"}"
-			;;
+		-*) Q_head="${2%${Q_head}}" Q_tail="${2##"${Q_head}"}";;
+		*) Q_tail="${2#${Q_head}}" Q_head="${2%%"${Q_tail}"}";;
 	esac
 
 	M_VAR_SET([|${1}|], [|${Q_tail}${Q_head}|])
