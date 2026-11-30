@@ -16,7 +16,7 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_pint_base8() {
-	case "${IFS-}${*}" in *+*) ;; *)
+	case "${*}" in *+*) ;; *)
 		__sx_num_is_nat1_base8 "${@}" || return
 		return
 	esac

@@ -12,7 +12,7 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_rad Q_arg|])dnl
 
 __sx_num_is_int_base() {
-	case "${IFS-}${*}" in *[+-]*) ;; *)
+	case "${*}" in *[+-]*) ;; *)
 		__sx_num_is_nat0_base "${@}" || return
 		return
 	esac

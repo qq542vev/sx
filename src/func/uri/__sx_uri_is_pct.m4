@@ -17,7 +17,7 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_uri_is_pct() {
-	case "${IFS-}${*}" in *%*) ;; *)
+	case "${*}" in *%*) ;; *)
 		return 0
 	esac
 
