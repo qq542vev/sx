@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_nat1_base16|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_pint_base16 - すべての引数が 1 以上の整数 であるか確認する（基数 16 / 内部用）
@@ -16,6 +16,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_pint_base16() {
+	case "${IFS-}${*}" in *+*) ;; *)
+		__sx_num_is_nat1_base16 "${@}" || return
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in M_NUM_REJECT_PINT_BASE16)
 			unset CLEANUP
