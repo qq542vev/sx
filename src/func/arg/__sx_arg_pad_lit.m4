@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_fit_dec __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_arith __sx_num_sub_nat0 __sx_var_bind|])dnl
+M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_int_fit_dec __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_arith __sx_num_sub_nat0 __sx_var_bind|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_pad_lit - 引数リストをパディングする（内部用）
@@ -9,7 +9,8 @@ M_RENAME_QI([|dnl
 ## 説明:
 ##   sx_arg_pad の内部実装。引数チェックは行わない。
 ##   長さの絶対値と元の個数が算術域内なら算術、それ以外は多倍長で不足件数を計算する。
-##   不足件数は比較後に非負の差として求め、終了判定に算術を使用しない。
+##   不足件数は呼び出し側でパディングが必要な場合に限って渡される。
+##   終了判定に算術を使用しない。
 ##
 ## 終了ステータス:
 ##    0  成功 (SX_EX_OK)
@@ -31,9 +32,7 @@ __sx_arg_pad_lit() {
 		Q_type=nat0
 	fi
 
-	"__sx_num_cmp_${Q_type}" "${Q_len#[+-]}" "${Q_size}" || case "${?}" in 3)
-		"__sx_num_sub_${Q_type}" Q_needed "${Q_len#[+-]}" "${Q_size}"
-	esac
+	"__sx_num_sub_${Q_type}" Q_needed "${Q_len#[+-]}" "${Q_size}"
 
 	# 左パディング（needed <= 0 なら何もしない）
 	case "${Q_len}" in -*)

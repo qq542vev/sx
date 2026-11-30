@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_fit_dec __sx_num_sub_arith __sx_num_sub_nat0 __sx_var_bind|])dnl
+M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_fit_dec __sx_num_sub_arith __sx_num_sub_nat0 __sx_var_bind|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_pad_cb - 引数リストをコールバックでパディングする（内部用）
@@ -16,6 +16,7 @@ M_RENAME_QI([|dnl
 ##   コールバックが非0を返した場合、処理を中断する。
 ##
 ##   内部実装。引数チェックは行わない。
+##   不足件数は呼び出し側でパディングが必要な場合に限って渡される。
 ##   長さの絶対値と元の個数が算術域内なら算術、それ以外は多倍長で更新する。
 ##   出力済み個数・処理済みスロット数を0から管理し、必要なときだけ増やす。
 ##   必要スロット数は固定し、処理済みスロット数との文字列比較で終了する。
@@ -42,9 +43,7 @@ __sx_arg_pad_cb() {
 		Q_type=nat0
 	fi
 
-	"__sx_num_cmp_${Q_type}" "${Q_len#[+-]}" "${Q_size}" || case "${?}" in 3)
-		"__sx_num_sub_${Q_type}" Q_needed "${Q_len#[+-]}" "${Q_size}"
-	esac
+	"__sx_num_sub_${Q_type}" Q_needed "${Q_len#[+-]}" "${Q_size}"
 
 	# $1: 出力済み個数、$2: 処理済みスロット数、$3: skip、$4: 必要スロット数（固定）、$5: bind
 	# $6: 数値経路、$7: callback、$8以降: 元の値

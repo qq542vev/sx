@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_SEP __sx_arg_pad_cb __sx_arg_pad_lit __sx_var_bind_init|])dnl
+M_REQUIRE([|SX_CFG_SEP __sx_arg_between __sx_arg_pad_cb __sx_arg_pad_lit __sx_var_bind __sx_var_bind_init|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_pad - 引数リストをパディングスキーマで整形する（内部用）
@@ -18,6 +18,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_bind Q_len Q_val Q_flg|])dnl
 
 __sx_arg_pad() {
+	case "${1:+X}" in '')
+		return
+	esac
+
+	__sx_var_bind_init "${1}"
 	Q_bind="${1}"
 
 	case "X${SX_CFG_SEP}" in
@@ -40,14 +45,14 @@ __sx_arg_pad() {
 			;;
 	esac
 
+	if __sx_arg_between "${Q_len:+${Q_len#[+-]}}" '' "${@}"; then
+		__sx_var_bind '' "${Q_bind}" "${@}" || :
+		unset CLEANUP
+		return
+	fi
+
 	set -- "${Q_bind-}" "${Q_len:-0}" "${Q_val-}" "${Q_flg:-0}" "${@}"
 	unset CLEANUP
-
-	__sx_var_bind_init "${1}"
-
-	case "${1:+X}" in '')
-		return
-	esac
 
 	case "$((${4} & M_ARG_PAD_CB))" in
 		0) __sx_arg_pad_lit "${@}";;
