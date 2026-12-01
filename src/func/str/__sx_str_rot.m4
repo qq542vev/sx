@@ -20,7 +20,11 @@ __sx_str_rot() {
 	esac
 
 	__sx_str_cycle Q_rotated "${3}" "${4}"
-	__sx_str_tr "${1}:" "${2}" "${3}" "${Q_rotated}"
+
+	case "${Q_rotated}" in
+		"${3}") M_VAR_SET([|${1}|], [|${2}|]);;
+		*) __sx_str_tr "${1}:" "${2}" "${3}" "${Q_rotated}";;
+	esac
 
 	unset CLEANUP
 }
