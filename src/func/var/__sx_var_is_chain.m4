@@ -20,7 +20,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_var_is_chain() {
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in ''|*[!0-9A-Z_a-z]|[!A-Z_a-z]*|*[!0-9=A-Z_a-z-]*|*[!0-9A-Z_a-z][!A-Za-z]*|*[!0-9=A-Z_a-z]*[!0-9A-Z_a-z-]*|*[!0-9A-Z_a-z-]*[!0-9=A-Z_a-z]*)
+		case "${Q_arg}" in M_VAR_REJECT_CHAIN)
 			unset CLEANUP
 			return 1
 		esac
