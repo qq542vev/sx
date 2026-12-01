@@ -16,6 +16,10 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_len Q_spec Q_s Q_e Q_t Q_c Q_tmp|])dnl
 
 __sx_arr_has() {
+	case "${#}" in 1)
+		return M_EX_OK
+	esac
+
 	eval "Q_len=\"\${${1}_len}\""
 	shift
 
