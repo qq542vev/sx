@@ -13,6 +13,14 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_op Q_lhs Q_lcls Q_rcls Q_arg|])dnl
 
 __sx_num_rel() {
+	case "${2+X}" in '')
+		return 0
+	esac
+
+	case "${*}" in *[0-9]*) ;; *)
+		return 0
+	esac
+
 	Q_op='eq'
 
 	for Q_arg in "${@}"; do
