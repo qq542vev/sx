@@ -74,13 +74,15 @@ __sx_str_split_empty() {
 	# n文字にはn+1個の境界がある。前方の上限 > nなら、回数を更新せず残りが空になるまで進める。
 	# Q_limが空なら、比較左辺にはQ_lenの十進表記の先頭へ1を付けた、一桁長い値を使う。
 	# 後方・無制限でもこの値は必ずQ_lenより大きくなり、減算関数の選択を省ける。
-	__sx_num_cmp_nat0 "${Q_lim:-1${Q_len}}" "${Q_len}" || case "${?}" in [12])
-		# この分岐では0 < Q_lim <= Q_len。文字数が算術域内なら、減算対象も安全に扱える。
-		if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_len}"; then
-			Q_type=__sx_num_sub1_arith
-		else
-			Q_type=__sx_num_sub1_nat0
-		fi
+	case "${Q_lim+X}" in X)
+		__sx_num_cmp_nat0 "${Q_lim}" "${Q_len}" || case "${?}" in [12])
+			# この分岐では0 < Q_lim <= Q_len。文字数が算術域内なら、減算対象も安全に扱える。
+			if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_len}"; then
+				Q_type=__sx_num_sub1_arith
+			else
+				Q_type=__sx_num_sub1_nat0
+			fi
+		esac
 	esac
 
 	# 一周で要素と、INC指定時はその直後の空区切りを渡す。残りが空でも最初の一周は必要。
