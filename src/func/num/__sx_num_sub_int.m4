@@ -15,8 +15,13 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_res Q_first Q_sign Q_sum Q_tmp|])dnl
 
 __sx_num_sub_int() {
+	case "${#}" in 1)
+		M_VAR_SET([|${1}|], [|0|])
+		return
+	esac
+
 	Q_res="${1}"
-	Q_first="${2-0}"
+	Q_first="${2}"
 	Q_sign=
 
 	shift ${2+'2'}
@@ -26,7 +31,11 @@ __sx_num_sub_int() {
 
 	# 合計が 0 なら第1引数がそのまま結果
 	case "${Q_sum}" in 0)
-		M_VAR_SET([|${Q_res}|], [|${Q_first#+}|])
+		case "${Q_first}" in
+			-0) M_VAR_SET([|${Q_res}|], [|0|]);;
+			*) M_VAR_SET([|${Q_res}|], [|${Q_first#+}|]);;
+		esac
+
 		unset CLEANUP
 		return
 	esac
