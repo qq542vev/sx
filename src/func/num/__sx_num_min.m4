@@ -28,6 +28,10 @@ __sx_num_min() {
 	__sx_num_norm Q_wnorm "${Q_win}"
 
 	for Q_arg in "${@}"; do
+		case "${Q_arg}" in "${Q_win}")
+			continue
+		esac
+
 		__sx_num_norm Q_anorm "${Q_arg}"
 
 		__sx_num_cmp_fixed "${Q_wnorm}" "${Q_anorm}" || case "${?}" in 3)
