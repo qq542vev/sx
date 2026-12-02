@@ -9,13 +9,10 @@ M_RENAME_QI([|dnl
 ## 説明:
 ##   引数チェックを行わずに個数の取得を行う。
 
-define([|CLEANUP|], [|Q_res|])dnl
+define([|CLEANUP|], [||])dnl
 
 __sx_arg_len() {
-	Q_res="${1}"
-	shift
-	M_VAR_SET([|${Q_res}|], [|${#}|])
-	unset CLEANUP
+	eval "shift; ${1}=\"\${#}\""
 }
 |], [|arg_len|])dnl
 popdef([|CLEANUP|])dnl
