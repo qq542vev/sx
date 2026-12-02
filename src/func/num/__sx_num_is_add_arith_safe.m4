@@ -20,19 +20,21 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_acc Q_arg|])dnl
 
 __sx_num_is_add_arith_safe() {
-	Q_acc=0
+	case "${*}" in *[1-9ABCDEFabcdef]*)
+		Q_acc=0
 
-	for Q_arg in "${@}"; do
-		case "$((Q_arg > 0 ? Q_acc > SX_SYS_NUM_MAX - Q_arg :
-			Q_arg < 0 ? Q_acc < SX_SYS_NUM_MIN - Q_arg : 0))" in 1)
-			unset CLEANUP
-			return 1
-		esac
+		for Q_arg in "${@}"; do
+			case "$((Q_arg > 0 ? Q_acc > SX_SYS_NUM_MAX - Q_arg :
+				Q_arg < 0 ? Q_acc < SX_SYS_NUM_MIN - Q_arg : 0))" in 1)
+				unset CLEANUP
+				return 1
+			esac
 
-		Q_acc=$((Q_acc + Q_arg))
-	done
+			Q_acc=$((Q_acc + Q_arg))
+		done
 
-	unset CLEANUP
+		unset CLEANUP
+	esac
 }
 |], [|num_is_add_arith_safe|])dnl
 popdef([|CLEANUP|])dnl

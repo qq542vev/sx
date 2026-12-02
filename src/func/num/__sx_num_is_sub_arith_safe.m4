@@ -19,7 +19,7 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_acc Q_arg|])dnl
 
 __sx_num_is_sub_arith_safe() {
-	case "${*}" in *[1-9]*) ;; *)
+	case "${*}" in *[1-9ABCDEFabcdef]*) ;; *)
 		return M_EX_OK
 	esac
 
