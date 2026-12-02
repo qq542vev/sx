@@ -21,9 +21,11 @@ __sx_num_add_arith() {
 	Q_acc=0
 	shift
 
-	for Q_arg in "${@}"; do
-		Q_acc=$((Q_acc + Q_arg))
-	done
+	case "${*}" in *[1-9]*)
+		for Q_arg in "${@}"; do
+			Q_acc=$((Q_acc + Q_arg))
+		done
+	esac
 
 	: "$((${Q_res} = Q_acc))"
 	unset CLEANUP

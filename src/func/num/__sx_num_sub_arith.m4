@@ -22,9 +22,11 @@ __sx_num_sub_arith() {
 	Q_acc="${2-0}"
 	shift ${2+'2'}
 
-	for Q_arg in "${@}"; do
-		Q_acc=$((Q_acc - Q_arg))
-	done
+	case "${*}" in *[1-9]*)
+		for Q_arg in "${@}"; do
+			Q_acc=$((Q_acc - Q_arg))
+		done
+	esac
 
 	: "$((${Q_res} = Q_acc))"
 	unset CLEANUP
