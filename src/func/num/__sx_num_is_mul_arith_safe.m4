@@ -10,7 +10,7 @@ M_RENAME_QI([|dnl
 ##   sx_num_is_mul_arith_safe の内部実装。引数チェックは行わない。
 ##   前提: 設定と派生値が有効で、各入力値が設定幅内の整数であること。
 ##   符号別に MAX または MIN を乗数で除した境界と比較し、積が安全な場合のみ乗算する。
-##   ゼロ乗算は常に安全と判定する。
+##   ゼロ乗算は常に安全と判定し、ゼロを検出した時点で成功終了する。
 ##
 ## 終了ステータス:
 ##    0  設定幅内で安全に乗算できる (SX_EX_OK)
@@ -22,8 +22,8 @@ __sx_num_is_mul_arith_safe() {
 	Q_acc=1
 
 	for Q_arg in "${@}"; do
-		case "$((Q_acc == 0 || Q_arg == 0))" in
-			1) Q_acc=0;;
+		case "$((Q_arg == 0))" in
+			1) unset CLEANUP; return;;
 			*)
 				case "$((Q_acc > 0))$((Q_arg > 0))" in
 					11)
