@@ -29,7 +29,7 @@ __sx_arr_bind() {
 
 	while M_STR_NE([|"${#}"|], [|0|]); do
 		case "${Q_bind}" in
-			[0-9]*)
+			[M_STR_DIGIT()]*)
 				Q_seg="${Q_bind%%:*}"
 				Q_frac="${Q_seg%%[!/0-9]*}"
 				Q_cnt="${Q_frac%/*}"

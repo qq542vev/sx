@@ -15,7 +15,7 @@ __sx_var_is_ebind() {
 	for Q_arg in "${@}"; do
 		Q_mark=
 
-		case "${Q_arg}" in *[!":@/M_STR_WORD()"]* | 0 | 0[!/]* | *:0[!/]* | /* | *[!0-9]/* | */0* | *@ | *@[!"M_STR_ALUND()"]* | @* | *[!/0-9]@*)
+		case "${Q_arg}" in *[!":@/M_STR_WORD()"]* | 0 | 0[!/]* | *:0[!/]* | /* | *[!M_STR_DIGIT()]/* | */0* | *@ | *@[!"M_STR_ALUND()"]* | @* | *[!/0-9]@*)
 			eval unset CLEANUP "${Q_mark}"
 			return 1
 		esac
@@ -25,7 +25,7 @@ __sx_var_is_ebind() {
 			Q_vn=
 
 			case "${Q_seg}" in
-				*[!0-9]*/* | *[!/0-9]*@*)
+				*[!M_STR_DIGIT()]*/* | *[!/0-9]*@*)
 					eval unset CLEANUP "${Q_mark}"
 					return 1
 					;;
@@ -33,7 +33,7 @@ __sx_var_is_ebind() {
 					Q_frac="${Q_seg%%[!/0-9]*}"
 
 					# M nat0・N nat1は事前検査で保証済み
-					case "${Q_frac}" in *[0-9])
+					case "${Q_frac}" in *[M_STR_DIGIT()])
 						__sx_num_cmp_nat0 "${Q_frac%/*}" "${Q_frac#*/}" || case "${?}" in [23])
 							eval unset CLEANUP "${Q_mark}"
 							return 1

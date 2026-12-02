@@ -15,7 +15,7 @@ M_RENAME_QI([|dnl
 ##   - 指定されたステータスを返す。
 
 __sx_ex_yield() {
-	case "${1-}" in [!0-9]*)
+	case "${1-}" in [!M_STR_DIGIT()]*)
 		eval "return \"\${SX_EX_${1}}\""
 	esac
 

@@ -15,12 +15,12 @@ __sx_var_is_bind() {
 	for Q_arg in "${@}"; do
 		Q_mark=
 
-		case "${Q_arg}" in *[!":@M_STR_WORD()"]* | 0* | *:0* | *@ | *@[!"M_STR_ALUND()"]* | @*:* | *[!0-9]@*:*)
+		case "${Q_arg}" in *[!":@M_STR_WORD()"]* | 0* | *:0* | *@ | *@[!"M_STR_ALUND()"]* | @*:* | *[!M_STR_DIGIT()]@*:*)
 			eval unset CLEANUP "${Q_mark}"
 			return 1
 		esac
 
-		case "${Q_arg##*:}" in [0-9]*)
+		case "${Q_arg##*:}" in [M_STR_DIGIT()]*)
 			eval unset CLEANUP "${Q_mark}"
 			return 1
 		esac
@@ -30,7 +30,7 @@ __sx_var_is_bind() {
 			Q_vn=
 
 			case "${Q_seg}" in
-				*[!0-9]*@*)
+				*[!M_STR_DIGIT()]*@*)
 					eval unset CLEANUP "${Q_mark}"
 					return 1
 					;;
@@ -41,7 +41,7 @@ __sx_var_is_bind() {
 						*) Q_vn="${Q_seg}" Q_type=list;;
 					esac
 					;;
-				*["M_STR_ALUND()"]*) Q_vn="M_STR_LTRIM([|Q_seg|], [|[!0-9]|])" Q_type=list;;
+				*["M_STR_ALUND()"]*) Q_vn="M_STR_LTRIM([|Q_seg|], [|[!M_STR_DIGIT()]|])" Q_type=list;;
 			esac
 
 			case "${Q_vn:+X}" in X)

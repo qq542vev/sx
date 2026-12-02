@@ -87,7 +87,7 @@ __sx_num_range() {
 				continue
 			esac
 
-			__sx_num_sub_int Q_e1 "${Q_e}" "${Q_t%%[0-9]*}1"
+			__sx_num_sub_int Q_e1 "${Q_e}" "${Q_t%%[M_STR_DIGIT()]*}1"
 			__sx_num_sub_int Q_tmp "${Q_s}" "${Q_e1}"
 			__sx_num_divmod_int :Q_tmp: "${Q_tmp}" "${Q_t}"
 			__sx_num_add_int Q_e "${Q_e1}" "${Q_tmp}"

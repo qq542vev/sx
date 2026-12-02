@@ -8,7 +8,7 @@ pushdef([|CLEANUP|])dnl
 ##   3  norm  (正規化数値比較)
 __sx_num_rel_classify() {
 	case "${1}" in
-		*0[Xx]* | 0[0-9]* | [+-]0[0-9]*) return 1;;
+		*0[Xx]* | 0[M_STR_DIGIT()]* | [+-]0[M_STR_DIGIT()]*) return 1;;
 		*.* | *[Ee]*) return 3;;
 	esac
 

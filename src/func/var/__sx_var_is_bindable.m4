@@ -27,7 +27,7 @@ __sx_var_is_bindable() {
 			case "${Q_seg}" in
 				*@*) M_STR_APPEND([|Q_arr|], [|"${Q_seg#*@} "|]);;
 				["M_STR_ALUND()"]*) M_STR_APPEND([|Q_str|], [|"${Q_seg} "|]);;
-				*["M_STR_ALUND()"]*) M_STR_APPEND([|Q_str|], [|"M_STR_LTRIM([|Q_seg|], [|[!0-9]|]) "|]);;
+				*["M_STR_ALUND()"]*) M_STR_APPEND([|Q_str|], [|"M_STR_LTRIM([|Q_seg|], [|[!M_STR_DIGIT()]|]) "|]);;
 			esac
 
 			case "${Q_arg}" in

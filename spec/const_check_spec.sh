@@ -265,7 +265,7 @@ Describe 'sx_const_check'
     The variable SX_CFG_META_ACCEPT_SEP should equal '?*'
     The variable SX_CFG_META_ACCEPT_ARR_HOLE should equal '*'
     The variable SX_CFG_META_ACCEPT_NUM_FLOAT_EXP_MAX should equal '*'
-    The variable SX_CFG_META_REJECT_NUM_FLOAT_EXP_MAX should equal "''|*[!0-9]*|[!1-9]?*"
+    The variable SX_CFG_META_REJECT_NUM_FLOAT_EXP_MAX should equal "''|*[!0123456789]*|[!1-9]?*"
   End
 
   It '設定のメタ情報が読み取り専用であること'

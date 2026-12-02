@@ -63,7 +63,7 @@ Describe 'sx_num_is_nat0_base'
     End
 
     It '接頭辞の後に先行する0がある場合に失敗すること'
-      # sx_num_is_nat0_base の実装上、0[0-7] は OK だが 00[0-7] は 0?* にマッチして失敗する
+      # sx_num_is_nat0_base の実装上、0[01234567] は OK だが 00[01234567] は 0?* にマッチして失敗する
       When call sx_num_is_nat0_base 8 "007"
       The status should be failure
     End

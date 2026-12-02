@@ -29,7 +29,7 @@ __sx_var_is_bind_ready() {
 						*) __sx_var_is_set "${Q_seg}";;
 					esac
 					;;
-				*[M_STR_ALUND()]*) __sx_var_is_set "M_STR_LTRIM([|Q_seg|], [|[!0-9]|])";;
+				*[M_STR_ALUND()]*) __sx_var_is_set "M_STR_LTRIM([|Q_seg|], [|[!M_STR_DIGIT()]|])";;
 			esac || {
 				unset CLEANUP
 				return 1

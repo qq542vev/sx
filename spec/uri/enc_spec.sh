@@ -309,7 +309,7 @@ Describe 'sx_uri_enc'
         byte=${byte%.}
         input=$input$byte
         case "$byte_value" in
-          45 | 46 | 48 | 49 | 5[0-7] | 6[5-9] | [78][0-9] | 90 | 95 | 9[7-9] | 1[01][0-9] | 12[0-2] | 126)
+          45 | 46 | 48 | 49 | 5[01234567] | 6[5-9] | [78][0-9] | 90 | 95 | 9[7-9] | 1[01][0-9] | 12[0-2] | 126)
             expected=$expected$byte
             ;;
           *) expected=$expected$(printf '%%%02X' "$byte_value");;

@@ -42,13 +42,13 @@ __sx_ex_remap() {
 					Q_sts="${2}"; break
 				esac
 				;;
-			![!0-9]*) eval set -- "\"\${SX_EX_${1#!}}\"" '"${2}"';&
+			![!M_STR_DIGIT()]*) eval set -- "\"\${SX_EX_${1#!}}\"" '"${2}"';&
 			!*)
 				if M_STR_NE([|"${1#!}"|], [|"${Q_sts}"|]); then
 					Q_sts="${2}"; break
 				fi
 				;;
-			[!0-9]*)
+			[!M_STR_DIGIT()]*)
 				eval "Q_tmp=\${SX_EX_${1}}"
 
 				case "${Q_tmp}" in "${Q_sts}")
@@ -59,7 +59,7 @@ __sx_ex_remap() {
 	done
 
 	case "${Q_sts}" in
-		[!0-9]*) eval set -- "\${SX_EX_${Q_sts}}";;
+		[!M_STR_DIGIT()]*) eval set -- "\${SX_EX_${Q_sts}}";;
 		*) set -- "${Q_sts}";;
 	esac
 

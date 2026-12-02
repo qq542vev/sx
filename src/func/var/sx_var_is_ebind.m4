@@ -7,7 +7,7 @@ pushdef([|CLEANUP|])dnl
 ##
 ## 説明:
 ##   引数で指定されたすべての文字列が、拡張バインド形式として有効であるかを確認する。
-##   vn を変数名、nat1 を [1-9][0-9]*、nat0 を 0|nat1、M を nat0、N を nat1 とし、
+##   vn を変数名、nat1 を [123456789][0123456789]*、nat0 を 0|nat1、M を nat0、N を nat1 とし、
 ##   seg を M/vn | M/Nvn | M/ | M/N | vn | 空 | M/@vn | M/N@vn、
 ##   ebind を seg(:seg)* とする。N が存在する場合は M<N が必須である。
 ##   素 vn は scalar、M/vn・M/Nvn は list、

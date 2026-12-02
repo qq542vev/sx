@@ -20,7 +20,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 __sx_uuid_is_uuid() {
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in
-			[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]-[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]-[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]-[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]-[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]) ;;
+			[M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()]-[M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()]-[M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()]-[M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()]-[M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()][M_STR_XDIGIT()]) ;;
 			*)
 				unset CLEANUP
 				return 1

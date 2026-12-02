@@ -17,7 +17,7 @@ __sx_num_rel() {
 		return 0
 	esac
 
-	case "${*}" in *[0-9]*) ;; *)
+	case "${*}" in *[M_STR_DIGIT()]*) ;; *)
 		return 0
 	esac
 

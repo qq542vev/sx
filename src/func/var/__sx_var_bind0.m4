@@ -32,7 +32,7 @@ __sx_var_bind0() {
 		case "${Q_bind}" in
 			[1-9]*:*)
 				Q_seg="${Q_bind%%:*}"
-				Q_lim="${Q_seg%%[!0-9]*}"
+				Q_lim="${Q_seg%%[!M_STR_DIGIT()]*}"
 				Q_vn="${Q_seg#"${Q_lim}"}"
 
 				case "${Q_vn}" in

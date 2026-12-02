@@ -23,7 +23,7 @@ __sx_var_bind_init() {
 			case "${Q_seg}" in
 				*@*) __sx_arr_gen "${Q_seg#*@}";;
 				["M_STR_ALUND()"]*) unset "${Q_seg}";;
-				*["M_STR_ALUND()"]*) eval "M_STR_LTRIM([|Q_seg|], [|[!0-9]|])=";;
+				*["M_STR_ALUND()"]*) eval "M_STR_LTRIM([|Q_seg|], [|[!M_STR_DIGIT()]|])=";;
 			esac
 
 			case "${Q_arg}" in

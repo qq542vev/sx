@@ -19,7 +19,7 @@ __sx_ex_map() {
 
 	for Q_arg in ${Q_bind:+"${@}"}; do
 		case "${Q_arg}" in
-			[0-9]*) eval __sx_var_ubind Q_bind '"${Q_bind}"' "\"\${SX_EX_STS${Q_arg}}\"";;
+			[M_STR_DIGIT()]*) eval __sx_var_ubind Q_bind '"${Q_bind}"' "\"\${SX_EX_STS${Q_arg}}\"";;
 			*) eval __sx_var_ubind Q_bind '"${Q_bind}"' "\"\${SX_EX_${Q_arg}}\"";;
 		esac || break
 	done

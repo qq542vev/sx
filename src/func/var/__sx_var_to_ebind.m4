@@ -37,7 +37,7 @@ __sx_var_to_ebind() {
 			'') Q_e=;;
 			[1-9]*)
 				# 先頭数字を個数、その残りを宛先に分ける。
-				Q_n="${Q_seg%%[!0-9]*}"
+				Q_n="${Q_seg%%[!M_STR_DIGIT()]*}"
 				Q_vn="${Q_seg#"${Q_n}"}"
 
 				case "${Q_vn}" in
