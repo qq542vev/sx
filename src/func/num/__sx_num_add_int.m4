@@ -22,6 +22,12 @@ __sx_num_add_int() {
 	Q_res="${1}"
 	shift
 
+	case "${*}" in *[1-9]*) ;; *)
+		M_VAR_SET([|${Q_res}|], [|0|])
+		unset CLEANUP
+		return
+	esac
+
 	# Step 1: 正数と負数に分離
 	Q_pos=
 	Q_neg=
