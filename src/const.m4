@@ -124,10 +124,16 @@ M_UNIT([|SX_STR_BIN|], [|src/const/str/SX_STR_BIN.m4|])dnl
 M_UNIT([|SX_STR_BIN_ARGS|], [|src/const/str/SX_STR_BIN_ARGS.m4|])dnl
 M_UNIT([|SX_STR_OCT|], [|src/const/str/SX_STR_OCT.m4|])dnl
 M_UNIT([|SX_STR_OCT_ARGS|], [|src/const/str/SX_STR_OCT_ARGS.m4|])dnl
+M_UNIT([|SX_STR_NZOCT|], [|src/const/str/SX_STR_NZOCT.m4|])dnl
+M_UNIT([|SX_STR_NZOCT_ARGS|], [|src/const/str/SX_STR_NZOCT_ARGS.m4|])dnl
 M_UNIT([|SX_STR_DIGIT|], [|src/const/str/SX_STR_DIGIT.m4|])dnl
 M_UNIT([|SX_STR_DIGIT_ARGS|], [|src/const/str/SX_STR_DIGIT_ARGS.m4|])dnl
+M_UNIT([|SX_STR_NZDIGIT|], [|src/const/str/SX_STR_NZDIGIT.m4|])dnl
+M_UNIT([|SX_STR_NZDIGIT_ARGS|], [|src/const/str/SX_STR_NZDIGIT_ARGS.m4|])dnl
 M_UNIT([|SX_STR_XDIGIT|], [|src/const/str/SX_STR_XDIGIT.m4|])dnl
 M_UNIT([|SX_STR_XDIGIT_ARGS|], [|src/const/str/SX_STR_XDIGIT_ARGS.m4|])dnl
+M_UNIT([|SX_STR_NZXDIGIT|], [|src/const/str/SX_STR_NZXDIGIT.m4|])dnl
+M_UNIT([|SX_STR_NZXDIGIT_ARGS|], [|src/const/str/SX_STR_NZXDIGIT_ARGS.m4|])dnl
 M_UNIT([|SX_STR_UPPER|], [|src/const/str/SX_STR_UPPER.m4|])dnl
 M_UNIT([|SX_STR_UPPER_ARGS|], [|src/const/str/SX_STR_UPPER_ARGS.m4|])dnl
 M_UNIT([|SX_STR_LOWER|], [|src/const/str/SX_STR_LOWER.m4|])dnl
