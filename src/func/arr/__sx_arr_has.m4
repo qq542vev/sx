@@ -23,7 +23,7 @@ __sx_arr_has() {
 	eval "Q_len=\"\${${1}_len}\""
 	shift
 
-	case "${Q_len}${#}" in 0[1-9]*)
+	case "${Q_len}${#}" in 0[M_STR_NZDIGIT()]*)
 		unset CLEANUP
 		return 1
 		;;

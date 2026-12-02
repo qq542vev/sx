@@ -28,9 +28,9 @@ __sx_sh_pos_ref() {
 		Q_spec="${Q_spec#+}"
 		case "${Q_spec}" in
 			# 0 < s && e < 0 && t < 0 ⇒ e = 0
-			[1-9]*:-*:-*) Q_spec="${Q_spec%%:*}:0:${Q_spec##*:}";;
+			[M_STR_NZDIGIT()]*:-*:-*) Q_spec="${Q_spec%%:*}:0:${Q_spec##*:}";;
 			# 0 < s ⇒ 変更なし
-			[1-9]*:*) ;;
+			[M_STR_NZDIGIT()]*:*) ;;
 			# s <= 0 && (e or t) <= 0 ⇒ スキップ
 			*:[-0]* | *:+0*) continue;;
 			# s <= 0 && 1 <= t

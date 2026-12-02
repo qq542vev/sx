@@ -19,7 +19,7 @@ __sx_num_add_nat0() {
 
 	shift ${2+'2'}
 
-	case "${*}" in *[1-9]*)
+	case "${*}" in *[M_STR_NZDIGIT()]*)
 		for Q_rem2 in "${@}"; do
 			case "${Q_rem1}:${Q_rem2}" in
 				*:0) continue;;

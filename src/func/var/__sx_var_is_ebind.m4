@@ -47,7 +47,7 @@ __sx_var_is_ebind() {
 						?*) Q_vn="${Q_seg}" Q_type=list;;
 					esac
 					;;
-				[1-9]*)
+				[M_STR_NZDIGIT()]*)
 					eval unset CLEANUP "${Q_mark}"
 					return 1
 					;;

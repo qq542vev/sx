@@ -20,7 +20,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 __sx_ex_is_valid() {
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in
-			[M_STR_DIGIT()] | [1-9][M_STR_DIGIT()] | 1[M_STR_DIGIT()][M_STR_DIGIT()] | 2[0-4][M_STR_DIGIT()] | 25[0-5] | OK | USAGE | DATAERR | NOINPUT | NOUSER | NOHOST | UNAVAILABLE | SOFTWARE | OSERR | OSFILE | CANTCREAT | IOERR | TEMPFAIL | PROTOCOL | NOPERM | CONFIG) continue;;
+			[M_STR_DIGIT()] | [M_STR_NZDIGIT()][M_STR_DIGIT()] | 1[M_STR_DIGIT()][M_STR_DIGIT()] | 2[0-4][M_STR_DIGIT()] | 25[0-5] | OK | USAGE | DATAERR | NOINPUT | NOUSER | NOHOST | UNAVAILABLE | SOFTWARE | OSERR | OSFILE | CANTCREAT | IOERR | TEMPFAIL | PROTOCOL | NOPERM | CONFIG) continue;;
 		esac
 
 		unset CLEANUP

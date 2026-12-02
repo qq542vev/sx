@@ -110,7 +110,7 @@ __sx_str_chunk0() {
 			do :; done'
 
 			# 中央の余りを先に取り出す。予約がなければ Q_str 全体が余りである。
-			case "${Q_len}" in [1-9]*)
+			case "${Q_len}" in [M_STR_NZDIGIT()]*)
 				case "${#}" in
 					0) Q_next='' Q_chunk="${Q_str}";;
 					*)
@@ -181,7 +181,7 @@ __sx_str_chunk0() {
 			do :; done'
 
 			# 中央の余りを先に取り出す。予約がなければ Q_str 全体が余りである。
-			case "${Q_len}" in [1-9]*)
+			case "${Q_len}" in [M_STR_NZDIGIT()]*)
 				case "${#}" in
 					0) Q_next='' Q_chunk="${Q_str}";;
 					*)

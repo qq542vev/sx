@@ -43,7 +43,7 @@ __sx_num_is_int_fit_dec() {
 				;;
 			32)
 				case "${#Q_n}" in
-					[1-9]) continue;;
+					[M_STR_NZDIGIT()]) continue;;
 					10)
 						case "${Q_n}" in
 							1* | 20* | 21[0-3]* | 214[0-6]* | 2147[0-3]* | 21474[M_STR_OCT()]* | \
@@ -55,7 +55,7 @@ __sx_num_is_int_fit_dec() {
 				;;
 			64)
 				case "${#Q_n}" in
-					[1-9] | 1[0-8]) continue;;
+					[M_STR_NZDIGIT()] | 1[0-8]) continue;;
 					19)
 						case "${Q_n}" in
 							[1-8]* | 9[01]* | 92[01]* | 922[0-2]* | 9223[0-2]* | \
@@ -70,7 +70,7 @@ __sx_num_is_int_fit_dec() {
 				;;
 			128)
 				case "${#Q_n}" in
-					[1-9] | [12][M_STR_DIGIT()] | 3[0-8]) continue;;
+					[M_STR_NZDIGIT()] | [12][M_STR_DIGIT()] | 3[0-8]) continue;;
 					39)
 						case "${Q_n}" in
 							1[0-6]* | 1700* | 1701[0-3]* | 170140* | 1701410* | \

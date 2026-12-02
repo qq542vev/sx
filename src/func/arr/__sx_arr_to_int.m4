@@ -18,7 +18,7 @@ define([|CLEANUP|], [||])dnl
 
 __sx_arr_to_int() {
 	case "${2}" in
-		-[1-9]*) __sx_num_sub_int "${1}" "${3}" "${2#-}";;
+		-[M_STR_NZDIGIT()]*) __sx_num_sub_int "${1}" "${3}" "${2#-}";;
 		*) M_VAR_SET([|${1}|], [|${2#[+-]}|]);;
 	esac
 }

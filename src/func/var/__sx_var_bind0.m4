@@ -30,7 +30,7 @@ __sx_var_bind0() {
 
 	while M_STR_NE([|"${#}"|], [|0|]); do
 		case "${Q_bind}" in
-			[1-9]*:*)
+			[M_STR_NZDIGIT()]*:*)
 				Q_seg="${Q_bind%%:*}"
 				Q_lim="${Q_seg%%[!M_STR_DIGIT()]*}"
 				Q_vn="${Q_seg#"${Q_lim}"}"

@@ -8,7 +8,7 @@ pushdef([|CLEANUP|])dnl
 ##   3  左辺 > 右辺
 __sx_num_cmp_fixed() {
 	case "${1}:${2}" in
-		*[1-9]*:* | *:*[1-9]*) ;;
+		*[M_STR_NZDIGIT()]*:* | *:*[M_STR_NZDIGIT()]*) ;;
 		*) return 2;;
 	esac
 

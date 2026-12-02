@@ -35,7 +35,7 @@ __sx_var_to_ebind() {
 		#   素vn   -> 中間はそのまま、末尾は Prior/vn のrest化
 		case "${Q_seg}" in
 			'') Q_e=;;
-			[1-9]*)
+			[M_STR_NZDIGIT()]*)
 				# 先頭数字を個数、その残りを宛先に分ける。
 				Q_n="${Q_seg%%[!M_STR_DIGIT()]*}"
 				Q_vn="${Q_seg#"${Q_n}"}"

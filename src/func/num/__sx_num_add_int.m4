@@ -22,7 +22,7 @@ __sx_num_add_int() {
 	Q_res="${1}"
 	shift
 
-	case "${*}" in *[1-9]*) ;; *)
+	case "${*}" in *[M_STR_NZDIGIT()]*) ;; *)
 		M_VAR_SET([|${Q_res}|], [|0|])
 		unset CLEANUP
 		return
@@ -34,8 +34,8 @@ __sx_num_add_int() {
 
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in
-			-[1-9]*) M_STR_APPEND([|Q_neg|], [|" ${Q_arg#-}"|]);;
-			*[1-9]*) M_STR_APPEND([|Q_pos|], [|" ${Q_arg#+}"|]);;
+			-[M_STR_NZDIGIT()]*) M_STR_APPEND([|Q_neg|], [|" ${Q_arg#-}"|]);;
+			*[M_STR_NZDIGIT()]*) M_STR_APPEND([|Q_pos|], [|" ${Q_arg#+}"|]);;
 		esac
 	done
 

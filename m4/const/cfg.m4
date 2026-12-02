@@ -15,7 +15,7 @@ define([|M_CFG_META_ACCEPT_SEP|], [|?*|])dnl
 define([|M_CFG_META_ACCEPT_ARR_HOLE|], [|*|])dnl
 define([|M_CFG_META_ACCEPT_NUM_FLOAT_EXP_MAX|], [|*|])dnl
 
-define([|M_CFG_META_REJECT_NUM_FLOAT_EXP_MAX|], [|''|*[!M_STR_DIGIT()]*|[!1-9]?*|])dnl
+define([|M_CFG_META_REJECT_NUM_FLOAT_EXP_MAX|], [|''|*[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()]?*|])dnl
 
 define([|__sx_m4_gen_cfg_case_accept|], [|ifdef([|M_CFG_META_ACCEPT_$1|], [|$1=patsubst(defn([|M_CFG_META_ACCEPT_$1|]), [|||], [||$1=|])|])dnl
 |])dnl

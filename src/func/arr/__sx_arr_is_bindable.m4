@@ -24,7 +24,7 @@ __sx_arr_is_bindable() {
 	for Q_arg in "${@}"; do
 		while
 			case "${Q_arg}" in
-				[1-9]*)
+				[M_STR_NZDIGIT()]*)
 					Q_name="${Q_arg%%:*}"
 
 					case "${Q_name}" in *["M_STR_ALUND()"]*)

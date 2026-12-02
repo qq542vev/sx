@@ -43,7 +43,7 @@ sx_str_rchunk() {
 	__sx_num_is_nat0_safe ${5:+"${5}"} || return M_EX_USAGE
 
 	case "${3:-1}" in
-		*[1-9]*) ;;
+		*[M_STR_NZDIGIT()]*) ;;
 		*) return M_EX_USAGE;;
 	esac
 

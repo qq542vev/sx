@@ -159,7 +159,7 @@ __sx_num_divmod_nat0() {
 			esac
 
 			case "${Q_chunk}" in
-				0*[1-9]*) Q_chunk=$((1${Q_chunk} - Q_b));;
+				0*[M_STR_NZDIGIT()]*) Q_chunk=$((1${Q_chunk} - Q_b));;
 				0*)
 					case "${Q_r}" in 0)
 						M_STR_APPEND([|Q_q|], [|"${Q_b#1}"|])

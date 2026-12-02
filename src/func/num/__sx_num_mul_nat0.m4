@@ -152,7 +152,7 @@ __sx_num_mul_nat0() {
 					Q_b="${Q_tmp}"
 
 					case "${Q_ch_b}" in
-						0*[1-9]*) Q_ch_b=$((1${Q_ch_b} - 1${Q_zchunk_b}));;
+						0*[M_STR_NZDIGIT()]*) Q_ch_b=$((1${Q_ch_b} - 1${Q_zchunk_b}));;
 						0*)
 							M_STR_PREPEND([|Q_shift|], [|"${Q_zchunk_b}"|])
 							continue

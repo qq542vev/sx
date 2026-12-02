@@ -20,7 +20,7 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_acc Q_arg|])dnl
 
 __sx_num_is_add_arith_safe() {
-	case "${*}" in *[1-9ABCDEFabcdef]*)
+	case "${*}" in *[M_STR_NZXDIGIT()]*)
 		Q_acc=0
 
 		for Q_arg in "${@}"; do

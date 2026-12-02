@@ -21,7 +21,7 @@ __sx_num_add_arith() {
 	Q_acc=0
 	shift
 
-	case "${*}" in *[1-9ABCDEFabcdef]*)
+	case "${*}" in *[M_STR_NZXDIGIT()]*)
 		for Q_arg in "${@}"; do
 			Q_acc=$((Q_acc + Q_arg))
 		done

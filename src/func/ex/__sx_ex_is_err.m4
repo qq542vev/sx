@@ -19,7 +19,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 __sx_ex_is_err() {
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in
-			[1-9] | [1-9][M_STR_DIGIT()] | 1[M_STR_DIGIT()][M_STR_DIGIT()] | 2[0-4][M_STR_DIGIT()] | 25[0-5]) continue;;
+			[M_STR_NZDIGIT()] | [M_STR_NZDIGIT()][M_STR_DIGIT()] | 1[M_STR_DIGIT()][M_STR_DIGIT()] | 2[0-4][M_STR_DIGIT()] | 25[0-5]) continue;;
 		esac
 
 		unset CLEANUP

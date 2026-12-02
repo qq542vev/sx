@@ -31,7 +31,7 @@ __sx_num_norm() {
 				Q_mnt="${Q_in%%[Ee]*}"
 
 				# ゼロの仮数は指数によらずゼロ
-				case "${Q_mnt}" in *[1-9]*) ;; *)
+				case "${Q_mnt}" in *[M_STR_NZDIGIT()]*) ;; *)
 					__sx_var_ubind Q_bind "${Q_bind}" 0 || break
 					continue
 				esac
@@ -59,7 +59,7 @@ __sx_num_norm() {
 							__sx_str_splice Q_in "${Q_dig}" "${Q_in}" 0 .
 
 							case "${Q_in}" in
-								0*[1-9]*.*) Q_in="M_STR_LTRIM([|Q_in|], [|[!0]|])";;
+								0*[M_STR_NZDIGIT()]*.*) Q_in="M_STR_LTRIM([|Q_in|], [|[!0]|])";;
 								00*) Q_in="0.${Q_in#*.}";;
 							esac
 							;;
