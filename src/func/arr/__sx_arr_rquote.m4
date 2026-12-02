@@ -21,7 +21,7 @@ __sx_arr_rquote() {
 	shift
 	Q_argi="${#}"
 
-	for Q_tmp in "${@}"; do
+	for Q_tmp in ${Q_bind:+"${@}"}; do
 		eval "Q_arr=\"\${${Q_argi}}\""
 		eval "Q_arri=\"\${${Q_arr}_len}\""
 
