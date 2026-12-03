@@ -18,6 +18,8 @@ M_UNIT([|SX_EX_ACCEPT_STSNUM|], [|src/const/ex/SX_EX_ACCEPT_STSNUM.m4|])dnl
 M_UNIT([|SX_EX_ACCEPT_STS|], [|src/const/ex/SX_EX_ACCEPT_STS.m4|])dnl
 M_UNIT([|SX_EX_ACCEPT_ERRNUM|], [|src/const/ex/SX_EX_ACCEPT_ERRNUM.m4|])dnl
 M_UNIT([|SX_EX_ACCEPT_ERR|], [|src/const/ex/SX_EX_ACCEPT_ERR.m4|])dnl
+M_UNIT([|SX_EX_ACCEPT_SUCCNUM|], [|src/const/ex/SX_EX_ACCEPT_SUCCNUM.m4|])dnl
+M_UNIT([|SX_EX_ACCEPT_SUCC|], [|src/const/ex/SX_EX_ACCEPT_SUCC.m4|])dnl
 M_UNIT([|SX_EX_STS0|], [|src/const/ex/SX_EX_STS0.m4|])dnl
 M_UNIT([|SX_EX_STS64|], [|src/const/ex/SX_EX_STS64.m4|])dnl
 M_UNIT([|SX_EX_STS65|], [|src/const/ex/SX_EX_STS65.m4|])dnl

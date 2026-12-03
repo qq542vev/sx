@@ -10,6 +10,10 @@ M_UNIT([|sx_ex_is_errnum|], [|src/func/ex/sx_ex_is_errnum.m4|])dnl
 M_UNIT([|__sx_ex_is_errnum|], [|src/func/ex/__sx_ex_is_errnum.m4|])dnl
 M_UNIT([|sx_ex_is_err|], [|src/func/ex/sx_ex_is_err.m4|])dnl
 M_UNIT([|__sx_ex_is_err|], [|src/func/ex/__sx_ex_is_err.m4|])dnl
+M_UNIT([|sx_ex_is_succ|], [|src/func/ex/sx_ex_is_succ.m4|])dnl
+M_UNIT([|__sx_ex_is_succ|], [|src/func/ex/__sx_ex_is_succ.m4|])dnl
+M_UNIT([|sx_ex_is_succnum|], [|src/func/ex/sx_ex_is_succnum.m4|])dnl
+M_UNIT([|__sx_ex_is_succnum|], [|src/func/ex/__sx_ex_is_succnum.m4|])dnl
 M_UNIT([|sx_ex_map|], [|src/func/ex/sx_ex_map.m4|])dnl
 M_UNIT([|__sx_ex_map|], [|src/func/ex/__sx_ex_map.m4|])dnl
 M_UNIT([|sx_ex_remap|], [|src/func/ex/sx_ex_remap.m4|])dnl
