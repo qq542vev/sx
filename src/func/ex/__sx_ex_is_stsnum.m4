@@ -1,10 +1,10 @@
 M_REQUIRE([||])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
-### __sx_ex_is_status - すべての引数が有効な終了ステータス（0-255）であるか確認する（内部用）
+### __sx_ex_is_stsnum - すべての引数が有効な終了ステータス（0-255）であるか確認する（内部用）
 ##
 ## 使い方:
-##   __sx_ex_is_status [値1 [値2 ...]]
+##   __sx_ex_is_stsnum [値1 [値2 ...]]
 ##
 ## 説明:
 ##   内部実装。引数チェックは行わない。
@@ -16,10 +16,10 @@ M_RENAME_QI([|dnl
 
 define([|CLEANUP|], [|Q_arg|])dnl
 
-__sx_ex_is_status() {
+__sx_ex_is_stsnum() {
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in
-			[M_STR_DIGIT()] | [M_STR_NZDIGIT()][M_STR_DIGIT()] | 1[M_STR_DIGIT()][M_STR_DIGIT()] | 2[0-4][M_STR_DIGIT()] | 25[0-5]) continue;;
+			M_EX_ACCEPT_STSNUM) continue;;
 		esac
 
 		unset CLEANUP

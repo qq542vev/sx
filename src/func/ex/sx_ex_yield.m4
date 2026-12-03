@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_SKIP_CHK __sx_ex_is_valid __sx_ex_yield|])dnl
+M_REQUIRE([|SX_CFG_SKIP_CHK __sx_ex_is_sts __sx_ex_yield|])dnl
 pushdef([|CLEANUP|])dnl
 ### sx_ex_yield - 任意の終了ステータスを発生させる
 ##
@@ -19,7 +19,7 @@ sx_ex_yield() {
 
 	M_CFG_CHECK([|sx_ex_yield|])
 
-	__sx_ex_is_valid "${1-0}" || return M_EX_USAGE
+	__sx_ex_is_sts "${1-0}" || return M_EX_USAGE
 
 	__sx_ex_yield "${@}" || return
 }

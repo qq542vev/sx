@@ -323,4 +323,28 @@ M_CONST_ESC([|TEST_VALUE|])'
     The status should be success
     The variable SX_STR_PUNCT should equal "${expected}"
   End
+
+  It 'M_EX_ACCEPT_STSNUM が 0-255 の case パターン列を生成すること'
+    When call load_declaration 'M_CONST([|EX_ACCEPT_STSNUM|])'
+    The status should be success
+    The variable SX_EX_ACCEPT_STSNUM should equal '[0123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[0-4][0123456789]|25[0-5]'
+  End
+
+  It 'M_EX_ACCEPT_STS が 0-255 とステータス名 OK〜CONFIG の case パターン列を生成すること'
+    When call load_declaration 'M_CONST([|EX_ACCEPT_STS|])'
+    The status should be success
+    The variable SX_EX_ACCEPT_STS should equal '[0123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[0-4][0123456789]|25[0-5]|OK|USAGE|DATAERR|NOINPUT|NOUSER|NOHOST|UNAVAILABLE|SOFTWARE|OSERR|OSFILE|CANTCREAT|IOERR|TEMPFAIL|PROTOCOL|NOPERM|CONFIG'
+  End
+
+  It 'M_EX_ACCEPT_ERRNUM が 1-255 の case パターン列を生成すること'
+    When call load_declaration 'M_CONST([|EX_ACCEPT_ERRNUM|])'
+    The status should be success
+    The variable SX_EX_ACCEPT_ERRNUM should equal '[123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[0-4][0123456789]|25[0-5]'
+  End
+
+  It 'M_EX_ACCEPT_ERR が 1-255 とエラー名 USAGE〜CONFIG の case パターン列を生成すること'
+    When call load_declaration 'M_CONST([|EX_ACCEPT_ERR|])'
+    The status should be success
+    The variable SX_EX_ACCEPT_ERR should equal '[123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[0-4][0123456789]|25[0-5]|USAGE|DATAERR|NOINPUT|NOUSER|NOHOST|UNAVAILABLE|SOFTWARE|OSERR|OSFILE|CANTCREAT|IOERR|TEMPFAIL|PROTOCOL|NOPERM|CONFIG'
+  End
 End
