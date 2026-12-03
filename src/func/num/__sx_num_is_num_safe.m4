@@ -19,7 +19,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 __sx_num_is_num_safe() {
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in
-			0[0-9Xx]* | [+-]0[0-9Xx]*) __sx_num_is_int_safe "${Q_arg}";;
+			0[M_STR_DIGIT()Xx]* | [+-]0[M_STR_DIGIT()Xx]*) __sx_num_is_int_safe "${Q_arg}";;
 			*) __sx_num_is_float_safe "${Q_arg}";;
 		esac || {
 			unset CLEANUP

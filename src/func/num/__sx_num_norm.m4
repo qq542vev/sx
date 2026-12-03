@@ -21,7 +21,7 @@ __sx_num_norm() {
 		Q_in="${Q_arg#[+-]}"
 
 		case "${Q_in}" in
-			0[0-9Xx]*)
+			0[M_STR_DIGIT()Xx]*)
 				__sx_var_ubind Q_bind "${Q_bind}" "$((Q_arg))" || break
 				continue
 				;;

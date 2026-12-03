@@ -48,7 +48,7 @@ __sx_arr_bind_commit() {
 
 		case "${Q_oseg}" in
 			*/*["M_STR_ALUND()"]*)
-				Q_frac="${Q_oseg%%[!/0-9]*}"
+				Q_frac="${Q_oseg%%[!M_STR_DIGIT()/]*}"
 				Q_vn="${Q_oseg#"${Q_frac}"}"
 
 				case "${Q_fseg:+X}" in

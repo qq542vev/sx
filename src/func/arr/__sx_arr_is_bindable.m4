@@ -28,7 +28,7 @@ __sx_arr_is_bindable() {
 					Q_name="${Q_arg%%:*}"
 
 					case "${Q_name}" in *["M_STR_ALUND()"]*)
-						Q_name="M_STR_LTRIM([|Q_name|], [|[!0-9/]|])"
+						Q_name="M_STR_LTRIM([|Q_name|], [|[!M_STR_DIGIT()/]|])"
 						M_STR_APPEND([|Q_chk|], [|" ${Q_name}"|])
 					esac
 					;;

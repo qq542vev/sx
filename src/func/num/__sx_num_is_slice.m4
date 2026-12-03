@@ -21,7 +21,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_slice() {
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in ''|*[!M_STR_DIGIT()]|[!+1-:-][!:]*|*[!:][!0-:]*|*[!M_STR_DIGIT()][!+1-9-][!:]*|*[!+0-9-]*?[!M_STR_DIGIT()][!+1-9-]*|*[!+0-9-]*[!+0-9-]?*[!M_STR_DIGIT()]*)
+		case "${Q_arg}" in ''|*[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()+:-][!:]*|*[!:][!M_STR_DIGIT():]*|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()+-][!:]*|*[!M_STR_DIGIT()+-]*?[!M_STR_DIGIT()][!M_STR_NZDIGIT()+-]*|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()+-]?*[!M_STR_DIGIT()]*)
 			unset CLEANUP
 			return 1
 		esac

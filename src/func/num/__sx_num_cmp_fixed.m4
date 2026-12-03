@@ -13,8 +13,8 @@ __sx_num_cmp_fixed() {
 	esac
 
 	case "${1}:${2}" in
-		-*:[+0-9]*) return 1;;
-		[+0-9]*:-*) return 3;;
+		-*:[M_STR_DIGIT()+]*) return 1;;
+		[M_STR_DIGIT()+]*:-*) return 3;;
 	esac
 
 	case "${1}" in

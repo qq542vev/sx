@@ -70,7 +70,7 @@ __sx_str_chunk0() {
 			eval 'while
 				for Q_arg in '"${Q_qms}"'; do
 					case "${Q_arg}" in
-						[0-9+-]*)
+						[M_STR_DIGIT()+-]*)
 							Q_prev="${Q_arg}"
 							Q_abs="${Q_prev#[+-]}"
 							# 長さ 0 は、文字列が空でも空チャンクを生成する。
@@ -141,7 +141,7 @@ __sx_str_chunk0() {
 			eval 'while
 				for Q_arg in '"${Q_qms}"'; do
 					case "${Q_arg}" in
-						[0-9+-]*)
+						[M_STR_DIGIT()+-]*)
 							Q_prev="${Q_arg}"
 							Q_abs="${Q_prev#[+-]}"
 							# 長さ 0 は、文字列が空でも空チャンクを生成する。

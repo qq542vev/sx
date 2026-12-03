@@ -31,7 +31,7 @@ __sx_arr_bind() {
 		case "${Q_bind}" in
 			[M_STR_DIGIT()]*)
 				Q_seg="${Q_bind%%:*}"
-				Q_frac="${Q_seg%%[!/0-9]*}"
+				Q_frac="${Q_seg%%[!M_STR_DIGIT()/]*}"
 				Q_cnt="${Q_frac%/*}"
 				Q_lim="${Q_frac#*/}"
 				Q_vn="${Q_seg#"${Q_frac}"}"

@@ -11,10 +11,10 @@ pushdef([|CLEANUP|])dnl
 __sx_str_words_cb() {
 	case "${3}" in
 		'') eval "${1}=\"\${2}\"";;
-		*[a-z]) eval "${1}=\"\${__sx_str_words_cb_c_}\${2}\"";;
-		*[A-Z])
+		*[M_STR_LOWER()]) eval "${1}=\"\${__sx_str_words_cb_c_}\${2}\"";;
+		*[M_STR_UPPER()])
 			case "${4}" in
-				[a-z]*) eval "${1}=\"\${__sx_str_words_cb_c_}\${2}\"";;
+				[M_STR_LOWER()]*) eval "${1}=\"\${__sx_str_words_cb_c_}\${2}\"";;
 				*) eval "${1}=\"\${2}\"";;
 			esac
 			;;
