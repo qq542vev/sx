@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_int __sx_num_is_int_fit|])dnl
+M_REQUIRE([||])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_int32sym - すべての引数が 32 ビット符号付き整数の対称範囲内か確認する（内部用）
