@@ -23,7 +23,7 @@ __sx_num_is_int8sym_base10() {
 		case "${Q_arg}" in M_NUM_REJECT_NAT0_BASE10) ;; *)
 			case "${#Q_arg}:${Q_arg}" in
 				[4-9]* | [1-3][!:]*) ;;
-				[12]* | 3:1[01]* | 3:12[0-7]) continue;;
+				[12]* | *:1[01]* | *:12[0-7]) continue;;
 			esac
 		esac
 

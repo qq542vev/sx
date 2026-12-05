@@ -212,6 +212,14 @@ M_UNIT([|sx_num_is_int8sym_base10|], [|src/func/num/sx_num_is_int8sym_base10.m4|
 M_UNIT([|__sx_num_is_int8sym_base10|], [|src/func/num/__sx_num_is_int8sym_base10.m4|])dnl
 M_UNIT([|sx_num_is_int8sym_base16|], [|src/func/num/sx_num_is_int8sym_base16.m4|])dnl
 M_UNIT([|__sx_num_is_int8sym_base16|], [|src/func/num/__sx_num_is_int8sym_base16.m4|])dnl
+M_UNIT([|sx_num_is_int32sym|], [|src/func/num/sx_num_is_int32sym.m4|])dnl
+M_UNIT([|__sx_num_is_int32sym|], [|src/func/num/__sx_num_is_int32sym.m4|])dnl
+M_UNIT([|sx_num_is_int32sym_base8|], [|src/func/num/sx_num_is_int32sym_base8.m4|])dnl
+M_UNIT([|__sx_num_is_int32sym_base8|], [|src/func/num/__sx_num_is_int32sym_base8.m4|])dnl
+M_UNIT([|sx_num_is_int32sym_base10|], [|src/func/num/sx_num_is_int32sym_base10.m4|])dnl
+M_UNIT([|__sx_num_is_int32sym_base10|], [|src/func/num/__sx_num_is_int32sym_base10.m4|])dnl
+M_UNIT([|sx_num_is_int32sym_base16|], [|src/func/num/sx_num_is_int32sym_base16.m4|])dnl
+M_UNIT([|__sx_num_is_int32sym_base16|], [|src/func/num/__sx_num_is_int32sym_base16.m4|])dnl
 M_UNIT([|sx_num_is_int_base|], [|src/func/num/sx_num_is_int_base.m4|])dnl
 M_UNIT([|__sx_num_is_int_base|], [|src/func/num/__sx_num_is_int_base.m4|])dnl
 M_UNIT([|sx_num_is_int_base8|], [|src/func/num/sx_num_is_int_base8.m4|])dnl
