@@ -23,7 +23,7 @@ __sx_num_is_int8sym_base10_range() {
 		Q_arg="${Q_arg#[+-]}"
 
 		case "${#Q_arg}:${Q_arg}" in
-			[4-9]* | [1-3][!:]*) ;;
+			[4-9]* | ?[!:]*) ;;
 			[12]* | *:1[01]* | *:12[0-7]) continue;;
 		esac
 
