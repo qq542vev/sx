@@ -17,5 +17,5 @@ sx_num_is_int64sym() {
 
 	M_CFG_CHECK([|sx_num_is_int64sym|])
 
-	__sx_num_is_int64sym "${@}"
+	__sx_num_is_int64sym "${@}" || return
 }

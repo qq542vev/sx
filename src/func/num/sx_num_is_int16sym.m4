@@ -17,5 +17,5 @@ sx_num_is_int16sym() {
 
 	M_CFG_CHECK([|sx_num_is_int16sym|])
 
-	__sx_num_is_int16sym "${@}"
+	__sx_num_is_int16sym "${@}" || return
 }
