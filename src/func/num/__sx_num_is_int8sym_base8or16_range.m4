@@ -23,7 +23,7 @@ __sx_num_is_int8sym_base8or16_range() {
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 
-		case "${#Q_arg}:${Q_arg}" in [23]:* | 4:?[1Xx][0-7]*)
+		case "${#Q_arg}:${Q_arg}" in [23]:* | 4:0[1Xx][0-7]*)
 			continue
 		esac
 
