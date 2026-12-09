@@ -1,0 +1,13 @@
+Describe 'sx_num_is_nzint8sym -efu 環境検証'
+  sxtest_load ./build/modules/sx_num_is_nzint8sym.sh
+
+  It '正常動作'
+    When run efu_run sx_num_is_nzint8sym "127" "-127" "0177" "-0177"
+    The status should be success
+  End
+
+  It '範囲外の値で失敗すること'
+    When run efu_run sx_num_is_nzint8sym "0" "128"
+    The status should be failure
+  End
+End
