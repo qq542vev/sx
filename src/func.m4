@@ -581,6 +581,7 @@ M_UNIT([|sx_num_is_nzint64sym|], [|src/func/num/sx_num_is_nzint64sym.m4|])dnl
 M_UNIT([|__sx_num_is_nzint64sym|], [|src/func/num/__sx_num_is_nzint64sym.m4|])dnl
 M_UNIT([|sx_num_is_nzint128sym|], [|src/func/num/sx_num_is_nzint128sym.m4|])dnl
 M_UNIT([|__sx_num_is_nzint128sym|], [|src/func/num/__sx_num_is_nzint128sym.m4|])dnl
+M_UNIT([|__sx_num_is_int8_range|], [|src/func/num/__sx_num_is_int8_range.m4|])dnl
 M_UNIT([|__sx_num_is_int8_base8_range|], [|src/func/num/__sx_num_is_int8_base8_range.m4|])dnl
 M_UNIT([|__sx_num_is_int8_base10_range|], [|src/func/num/__sx_num_is_int8_base10_range.m4|])dnl
 M_UNIT([|__sx_num_is_int8_base16_range|], [|src/func/num/__sx_num_is_int8_base16_range.m4|])dnl
