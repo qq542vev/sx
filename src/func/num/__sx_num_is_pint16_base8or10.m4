@@ -1,0 +1,20 @@
+M_REQUIRE([|__sx_num_is_pint_base8or10 __sx_num_is_int16sym_base8or10_range|])dnl
+### __sx_num_is_pint16_base8or10 - すべての引数が 正の整数（1以上） の範囲（1..32767）であるか確認する（基数 8or10 / 内部用）
+##
+## 使い方:
+##   __sx_num_is_pint16_base8or10 [文字列1 [文字列2 ...]]
+##
+## 説明:
+##   内部実装。引数チェックは行わない。基数は 8or10 に固定する。
+##   __sx_num_is_pint_base8or10 で形式と符号を検証し、
+##   __sx_num_is_int16sym_base8or10_range で範囲を検証する。
+##   最小値 -0100000 / -32768 は範囲外である。
+##
+## 終了ステータス:
+##    0  すべて 正の整数（1以上） の範囲内である (SX_EX_OK)
+##    1  範囲外、または 正の整数（1以上） ではない値が含まれる
+
+__sx_num_is_pint16_base8or10() {
+	__sx_num_is_pint_base8or10 "${@}" || return
+	__sx_num_is_int16sym_base8or10_range "${@}" || return
+}
