@@ -48,23 +48,63 @@ Describe 'sx_num_is_int128sym'
       The status should be success
     End
 
-    It '正の上限を超える値を各基数で拒否すること'
-      When call sx_num_is_int128sym "170141183460469231731687303715884105728" "02000000000000000000000000000000000000000000" "0x80000000000000000000000000000000" "0X80000000000000000000000000000000"
+    It '正の上限を超える10進数を拒否すること'
+      When call sx_num_is_int128sym "170141183460469231731687303715884105728"
       The status should be failure
     End
 
-    It '128ビット符号付き整数の最小値を各基数で拒否すること'
-      When call sx_num_is_int128sym "-170141183460469231731687303715884105728" "-02000000000000000000000000000000000000000000" "-0x80000000000000000000000000000000" "-0X80000000000000000000000000000000"
+    It '正の上限を超える8進数を拒否すること'
+      When call sx_num_is_int128sym "02000000000000000000000000000000000000000000"
       The status should be failure
     End
 
-    It '負の下限を超える値を拒否すること'
-      When call sx_num_is_int128sym "-170141183460469231731687303715884105729" "-02000000000000000000000000000000000000000001" "-0x80000000000000000000000000000001"
+    It '正の上限を超える16進数を拒否すること'
+      When call sx_num_is_int128sym "0x80000000000000000000000000000000" "0X80000000000000000000000000000000"
       The status should be failure
     End
 
-    It '範囲外の大きな値を拒否すること'
-      When call sx_num_is_int128sym "999999999999999999999999999999999999999999" "077777777777777777777777777777777777777777777" "0x100000000000000000000000000000000"
+    It '128ビット符号付き整数の最小値（10進）を拒否すること'
+      When call sx_num_is_int128sym "-170141183460469231731687303715884105728"
+      The status should be failure
+    End
+
+    It '128ビット符号付き整数の最小値（8進）を拒否すること'
+      When call sx_num_is_int128sym "-02000000000000000000000000000000000000000000"
+      The status should be failure
+    End
+
+    It '128ビット符号付き整数の最小値（16進）を拒否すること'
+      When call sx_num_is_int128sym "-0x80000000000000000000000000000000" "-0X80000000000000000000000000000000"
+      The status should be failure
+    End
+
+    It '負の下限を超える10進数を拒否すること'
+      When call sx_num_is_int128sym "-170141183460469231731687303715884105729"
+      The status should be failure
+    End
+
+    It '負の下限を超える8進数を拒否すること'
+      When call sx_num_is_int128sym "-02000000000000000000000000000000000000000001"
+      The status should be failure
+    End
+
+    It '負の下限を超える16進数を拒否すること'
+      When call sx_num_is_int128sym "-0x80000000000000000000000000000001"
+      The status should be failure
+    End
+
+    It '範囲外の大きな10進数を拒否すること'
+      When call sx_num_is_int128sym "999999999999999999999999999999999999999999"
+      The status should be failure
+    End
+
+    It '範囲外の大きな8進数を拒否すること'
+      When call sx_num_is_int128sym "077777777777777777777777777777777777777777777"
+      The status should be failure
+    End
+
+    It '範囲外の大きな16進数を拒否すること'
+      When call sx_num_is_int128sym "0x100000000000000000000000000000000"
       The status should be failure
     End
   End

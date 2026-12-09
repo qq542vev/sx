@@ -48,23 +48,63 @@ Describe 'sx_num_is_int16sym'
       The status should be success
     End
 
-    It '正の上限を超える値を各基数で拒否すること'
-      When call sx_num_is_int16sym "32768" "0100000" "0x8000" "0X8000"
+    It '正の上限を超える10進数を拒否すること'
+      When call sx_num_is_int16sym "32768"
       The status should be failure
     End
 
-    It '16ビット符号付き整数の最小値を各基数で拒否すること'
-      When call sx_num_is_int16sym "-32768" "-0100000" "-0x8000" "-0X8000"
+    It '正の上限を超える8進数を拒否すること'
+      When call sx_num_is_int16sym "0100000"
       The status should be failure
     End
 
-    It '負の下限を超える値を拒否すること'
-      When call sx_num_is_int16sym "-32769" "-0100001" "-0x8001"
+    It '正の上限を超える16進数を拒否すること'
+      When call sx_num_is_int16sym "0x8000" "0X8000"
       The status should be failure
     End
 
-    It '範囲外の大きな値を拒否すること'
-      When call sx_num_is_int16sym "9999999999" "07777777777" "0x10000"
+    It '16ビット符号付き整数の最小値（10進）を拒否すること'
+      When call sx_num_is_int16sym "-32768"
+      The status should be failure
+    End
+
+    It '16ビット符号付き整数の最小値（8進）を拒否すること'
+      When call sx_num_is_int16sym "-0100000"
+      The status should be failure
+    End
+
+    It '16ビット符号付き整数の最小値（16進）を拒否すること'
+      When call sx_num_is_int16sym "-0x8000" "-0X8000"
+      The status should be failure
+    End
+
+    It '負の下限を超える10進数を拒否すること'
+      When call sx_num_is_int16sym "-32769"
+      The status should be failure
+    End
+
+    It '負の下限を超える8進数を拒否すること'
+      When call sx_num_is_int16sym "-0100001"
+      The status should be failure
+    End
+
+    It '負の下限を超える16進数を拒否すること'
+      When call sx_num_is_int16sym "-0x8001"
+      The status should be failure
+    End
+
+    It '範囲外の大きな10進数を拒否すること'
+      When call sx_num_is_int16sym "9999999999"
+      The status should be failure
+    End
+
+    It '範囲外の大きな8進数を拒否すること'
+      When call sx_num_is_int16sym "07777777777"
+      The status should be failure
+    End
+
+    It '範囲外の大きな16進数を拒否すること'
+      When call sx_num_is_int16sym "0x10000"
       The status should be failure
     End
   End
