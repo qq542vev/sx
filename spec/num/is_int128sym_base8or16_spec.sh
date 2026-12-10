@@ -74,6 +74,38 @@ Describe 'sx_num_is_int128sym_base8or16'
     End
   End
 
+  Context '桁数の境界'
+    It '長さ34の8進数（0 + 33桁）を受理すること'
+      When call sx_num_is_int128sym_base8or16 "0200000000000000000000000000000000" "0777777777777777777777777777777777" "-0400000000000000000000000000000000" "+0377777777777777777777777777777777"
+      The status should be success
+    End
+
+    It '長さ43の8進数（0 + 42桁）を受理すること'
+      When call sx_num_is_int128sym_base8or16 "0777777777777777777777777777777777777777777" "-0200000000000000000000000000000000000000000"
+      The status should be success
+    End
+
+    It '長さ33の16進数（0x + 31桁）を受理すること'
+      When call sx_num_is_int128sym_base8or16 "0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" "-0Xfffffffffffffffffffffffffffffff"
+      The status should be success
+    End
+
+    It '長さ44の16進数（0x + 42桁）を拒否すること'
+      When call sx_num_is_int128sym_base8or16 "0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" "+0x100000000000000000000000000000000000000000" "-0X100000000000000000000000000000000000000000"
+      The status should be failure
+    End
+
+    It '長さ35の16進数（0x + 33桁）を拒否すること'
+      When call sx_num_is_int128sym_base8or16 "0x100000000000000000000000000000000" "-0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      The status should be failure
+    End
+
+    It '長さ45の8進数（0 + 44桁）を拒否すること'
+      When call sx_num_is_int128sym_base8or16 "010000000000000000000000000000000000000000000" "-077777777777777777777777777777777777777777777"
+      The status should be failure
+    End
+  End
+
   Context '無効な入力'
     It 'プレフィックスのない値を拒否すること'
       When call sx_num_is_int128sym_base8or16 "0" "1" "7" "+7" "F" "+F"
