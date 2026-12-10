@@ -19,6 +19,9 @@ RW_LITERAL_NAMES = re.compile(
     rf"(?:[ \t]+(?:{SHELL_NAME}|'{SHELL_NAME}'|\"{SHELL_NAME}\")(?=$|[ \t\n;&|()<>]))+"
 )
 DYNAMIC_FUNCTION = re.compile(r'"(__sx_num_[a-z0-9_]+_|__sx_str_find_emit|__sx_arg_find_emit)\$\{')
+# "__sx_num_is_int${SX_CFG_NUM_RANGE}sym_base{...}" の動的呼び出し。
+# ビット幅集合 32|64|128 は M_CFG_META_ACCEPT_NUM_RANGE（m4/const/cfg.m4）と同期させます。
+DYNAMIC_SYM_FUNCTION = re.compile(r'"__sx_num_is_int\$\{[^}]+\}sym_base(8or10|8or16|10or16|8|10|16)"')
 DYNAMIC_CONSTANT = re.compile(r"(?<![A-Za-z0-9_])(SX_[A-Z0-9_]*)\$\{")
 DYNAMIC_CONSTS = re.compile(
     r"M_DYNAMIC_CONSTS\(\[\|(?P<prefix>SX_[A-Z0-9_]+)\|\], "
@@ -82,7 +85,11 @@ def references(path, owners, generated=False):
     # 引数の出現箇所だけを除き、別の箇所や同じ呼び出しの変数展開は残す。
     code = RW_LITERAL_NAMES.sub(r"\g<command>", code)
     names = set(owners)
-    refs = set(TOKEN.findall(code)) & names
+    # 動的 sym 呼び出しは "__sx_num_is_int" という実在の単位名と前方一致するため、
+    # トークン抽出の前に当該文字列を除く（候補の解決は後段の DYNAMIC_SYM_FUNCTION で行う）。
+    token_code = re.sub(r'"__sx_num_is_int\$\{([^}]+)\}sym_base(?:8or10|8or16|10or16|8|10|16)"',
+                        r'"${\1}"', code)
+    refs = set(TOKEN.findall(token_code)) & names
     for prefix in DYNAMIC_FUNCTION.findall(code):
         if prefix.startswith("__sx_num_"):
             # 呼び出し元から渡す type は arith / nat0 の二択。
@@ -91,6 +98,13 @@ def references(path, owners, generated=False):
             matches = {name for name in names if name.startswith(prefix)}
         if not matches:
             raise ValueError(f"動的な関数名の提供元がありません: {path}: {prefix}")
+        refs.update(matches)
+    for base in DYNAMIC_SYM_FUNCTION.findall(code):
+        # ビット幅集合 32|64|128 は M_CFG_META_ACCEPT_NUM_RANGE と同期させます。
+        matches = {f"__sx_num_is_int{width}sym_base{base}" for width in ("32", "64", "128")
+                   if f"__sx_num_is_int{width}sym_base{base}" in names}
+        if not matches:
+            raise ValueError(f"動的な関数名の提供元がありません: {path}: sym_base{base}")
         refs.update(matches)
     declared_constants = dynamic_constant_dependencies(path, code, owners)
     for prefix in set(DYNAMIC_CONSTANT.findall(code)):
