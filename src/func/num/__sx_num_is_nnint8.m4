@@ -18,6 +18,6 @@ M_RENAME_QI([|dnl
 __sx_num_is_nnint8() {
 	__sx_num_is_nnint "${@}" || return
 
-	__sx_num_is_int8sym_range "${@}"
+	__sx_num_is_int8sym_range "${@}" || return
 }
 |], [|num_is_nnint8|])dnl
