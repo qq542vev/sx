@@ -8,14 +8,8 @@ pushdef([|CLEANUP|])dnl
 ## 説明:
 ##   sx_num_is_npint_safe の内部実装。引数チェックは行わない。
 ##   SX_CFG_NUM_RANGE に応じて __sx_num_is_npint{32,64,128}sym へ委譲する。
-##   SX_CFG_NUM_RANGE が 32、64、128 以外の場合は失敗する。
 __sx_num_is_npint_safe() {
-	case "${SX_CFG_NUM_RANGE}" in
-		32) __sx_num_is_npint32sym "${@}" || return;;
-		64) __sx_num_is_npint64sym "${@}" || return;;
-		128) __sx_num_is_npint128sym "${@}" || return;;
-		*) return 1;;
-	esac
+	"__sx_num_is_npint${SX_CFG_NUM_RANGE}sym" "${@}" || return
 }
 
 popdef([|CLEANUP|])dnl

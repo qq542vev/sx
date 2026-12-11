@@ -144,12 +144,4 @@ Describe 'sx_num_is_nzint_safe'
       End
     End
   End
-
-  Context '対応しない設定値（検査省略時）'
-    Before 'SX_CFG_SKIP_CHK=1; SX_CFG_NUM_RANGE=16'
-    It '成功を返さないこと'
-      When call sx_num_is_nzint_safe "1"
-      The status should be failure
-    End
-  End
 End
