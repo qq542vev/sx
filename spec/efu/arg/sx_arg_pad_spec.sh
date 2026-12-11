@@ -19,7 +19,7 @@ Describe 'sx_arg_pad -efu 環境検証'
 
     It '再入の結果を末尾で代入しても部分結果を保持する'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_safe_inv() { return 0; }
+      __sx_num_is_int_safe() { return 0; }
       __sx_num_is_int_fit_dec() { return 1; }
       __sx_num_add1_arith() { return 64; }
       __sx_num_sub1_arith() { return 64; }
@@ -40,7 +40,7 @@ Describe 'sx_arg_pad -efu 環境検証'
 
     It '左パディングの失敗時にも元の値を結合し終了状態を返す'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_safe_inv() { return 0; }
+      __sx_num_is_int_safe() { return 0; }
       __sx_num_is_int_fit_dec() { return 1; }
       cb() { return 77; }
       res=''

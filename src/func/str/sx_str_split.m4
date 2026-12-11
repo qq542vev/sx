@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_SKIP_CHK __sx_num_is_int_base10 __sx_num_is_int_safe_inv __sx_str_split __sx_var_is_bind __sx_var_is_bindable|])dnl
+M_REQUIRE([|SX_CFG_SKIP_CHK __sx_num_is_int_base10 __sx_num_is_int_safe __sx_str_split __sx_var_is_bind __sx_var_is_bindable|])dnl
 pushdef([|CLEANUP|])dnl
 ### sx_str_split - 文字列を分割して結果変数に格納する
 ##
@@ -24,7 +24,7 @@ pushdef([|CLEANUP|])dnl
 ##   区別しない glob パターンとして扱う。SX_STR_SPLIT_EQ を指定すると、
 ##   ロケールの等価クラスに基づく glob パターンとして扱う。
 ##   GLOB / ICASE / EQ は 2 つ以上同時指定できず、重複すると 64 を返す。
-##   フラグの形式と範囲は sx_num_is_int_safe_inv に従う。
+##   フラグの形式と範囲は sx_num_is_int_safe に従う。
 ##   空区切りと非空区切りの前方分割では、バインドが枯渇を返すと途中で終了する。
 ##   非空区切りの後方分割は、分割位置を確定してから前方順にバインドする。
 ##   互換性: 従来受理した8進・16進の回数指定は拒否し、従来拒否した空指定は無制限とする。
@@ -45,7 +45,7 @@ sx_str_split() {
 
 	# 回数は空指定を省略扱いにし、桁数を制限せず10進表記だけを検査する。
 	# フラグはビット演算を行うため、シェルの算術で安全に扱える整数に制限する。
-	__sx_num_is_int_base10 ${4:+"${4}"} && __sx_num_is_int_safe_inv ${5+"${5}"} || return M_EX_USAGE
+	__sx_num_is_int_base10 ${4:+"${4}"} && __sx_num_is_int_safe ${5+"${5}"} || return M_EX_USAGE
 
 	case ${5:+"$((!!(${5} & M_STR_SPLIT_GLOB) + !!(${5} & M_STR_SPLIT_ICASE) + !!(${5} & M_STR_SPLIT_EQ)))"} in [!01])
 		return M_EX_USAGE

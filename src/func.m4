@@ -377,8 +377,6 @@ M_UNIT([|sx_num_is_divmod_arith_safe|], [|src/func/num/sx_num_is_divmod_arith_sa
 M_UNIT([|__sx_num_is_divmod_arith_safe|], [|src/func/num/__sx_num_is_divmod_arith_safe.m4|])dnl
 M_UNIT([|sx_num_is_int_safe|], [|src/func/num/sx_num_is_int_safe.m4|])dnl
 M_UNIT([|__sx_num_is_int_safe|], [|src/func/num/__sx_num_is_int_safe.m4|])dnl
-M_UNIT([|sx_num_is_int_safe_inv|], [|src/func/num/sx_num_is_int_safe_inv.m4|])dnl
-M_UNIT([|__sx_num_is_int_safe_inv|], [|src/func/num/__sx_num_is_int_safe_inv.m4|])dnl
 M_UNIT([|sx_num_is_int_base8_safe|], [|src/func/num/sx_num_is_int_base8_safe.m4|])dnl
 M_UNIT([|__sx_num_is_int_base8_safe|], [|src/func/num/__sx_num_is_int_base8_safe.m4|])dnl
 M_UNIT([|sx_num_is_int_base10_safe|], [|src/func/num/sx_num_is_int_base10_safe.m4|])dnl

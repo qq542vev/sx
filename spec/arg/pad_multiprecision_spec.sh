@@ -27,7 +27,7 @@ Describe 'sx_arg_pad 多倍長対応'
         ;;
       nat0)
         # フラグ検証からの範囲判定を分離し、処理の経路だけを切り替える。
-        __sx_num_is_int_safe_inv() { return 0; }
+        __sx_num_is_int_safe() { return 0; }
         __sx_num_is_int_fit_dec() { return 1; }
         __sx_num_add1_arith() { return 64; }
         __sx_num_sub1_arith() { return 64; }
