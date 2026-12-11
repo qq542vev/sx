@@ -29,7 +29,7 @@ DYNAMIC_NUM_RANGE_FUNCTION = re.compile(
 DYNAMIC_CONSTANT = re.compile(r"(?<![A-Za-z0-9_])(SX_[A-Z0-9_]*)\$\{")
 DYNAMIC_CONSTS = re.compile(
     r"M_DYNAMIC_CONSTS\(\[\|(?P<prefix>SX_[A-Z0-9_]+)\|\], "
-    r"\[\|(?P<suffixes>[A-Z][A-Z0-9_]*(?: [A-Z][A-Z0-9_]*)*)\|\]\)"
+    r"\[\|(?P<suffixes>[A-Z0-9][A-Z0-9_]*(?: [A-Z0-9][A-Z0-9_]*)*)\|\]\)"
 )
 CFG_CHECK = re.compile(r"M_CFG_CHECK\(\[\|([A-Za-z0-9_]+)\|\]\)")
 CFG_EXEMPT = {"sx_cfg_is_valid", "sx_cfg_set"}
@@ -61,8 +61,7 @@ def dynamic_constant_dependencies(path, code, owners):
     for declaration in declarations:
         prefix = declaration.group("prefix")
         suffixes = declaration.group("suffixes").split()
-        if (not prefix.endswith("_") or prefix in declarations_by_prefix
-                or len(suffixes) != len(set(suffixes))):
+        if (prefix in declarations_by_prefix or len(suffixes) != len(set(suffixes))):
             raise ValueError(f"動的定数の依存メタ情報が不正です: {path}: {prefix}")
         if prefix not in dynamic_prefixes:
             raise ValueError(f"未使用の動的定数依存メタ情報です: {path}: {prefix}")

@@ -53,6 +53,8 @@ Describe '動的定数参照の依存候補'
     build_add_unit const SX_EX_OK '' 'readonly SX_EX_OK=0'
     build_add_unit const SX_EX_USAGE '' 'readonly SX_EX_USAGE=64'
     build_add_unit const SX_EX_MSG64 '' 'readonly SX_EX_MSG64=usage'
+    build_add_unit const SX_EX_STS0 '' 'readonly SX_EX_STS0=0'
+    build_add_unit const SX_EX_STS64 '' 'readonly SX_EX_STS64=64'
   }
   check_dependencies() { python3 "$SXTEST_BUILD_DIR/tools/check-dependencies.py"; }
   probe_body() {
@@ -69,6 +71,14 @@ __sx_probe() {
   case "${1-}" in [!0-9]*) eval "set -- \"\${SX_EX_${1}}\"";; esac
 }
 M_DYNAMIC_CONSTS([|SX_EX_|], [|OK UNKNOWN|])dnl
+EOF
+  }
+  probe_body_numeric_suffix() {
+    cat <<'EOF'
+__sx_probe() {
+  eval "set -- \"\${SX_EX_STS${1}}\""
+}
+M_DYNAMIC_CONSTS([|SX_EX_STS|], [|0 64|])dnl
 EOF
   }
   BeforeEach prepare_dynamic_constants
@@ -95,6 +105,14 @@ EOF
     When run check_dependencies
     The status should be failure
     The stderr should include '動的定数の依存先に提供元がありません'
+  End
+
+  It '数字で始まる接尾辞も有限候補として照合すること'
+    build_add_unit func __sx_probe 'SX_EX_STS0 SX_EX_STS64' "$(probe_body_numeric_suffix)"
+    When run check_dependencies
+    The status should be success
+    The stdout should include '依存宣言を照合しました'
+    The stderr should equal ''
   End
 End
 
