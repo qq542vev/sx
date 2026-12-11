@@ -13,6 +13,39 @@ Describe '分割単位の依存宣言'
   End
 End
 
+Describe '数値範囲に基づく動的関数参照'
+  prepare_dynamic_functions() {
+    build_prepare_fixture
+    cp tools/check-dependencies.py tools/dependency_headers.py "$SXTEST_BUILD_DIR/tools/"
+    build_add_unit func __sx_num_is_nint32sym_base10 '' '__sx_num_is_nint32sym_base10() { :; }'
+    build_add_unit func __sx_num_is_nint64sym_base10 '' '__sx_num_is_nint64sym_base10() { :; }'
+    build_add_unit func __sx_num_is_nint128sym_base10 '' '__sx_num_is_nint128sym_base10() { :; }'
+  }
+  check_dependencies() { python3 "$SXTEST_BUILD_DIR/tools/check-dependencies.py"; }
+  BeforeEach prepare_dynamic_functions
+  AfterEach build_cleanup
+
+  It '数値範囲から組み立てた関数名を幅別の依存として受理すること'
+    build_add_unit func __sx_probe '__sx_num_is_nint32sym_base10 __sx_num_is_nint64sym_base10 __sx_num_is_nint128sym_base10' '__sx_probe() {
+  "__sx_num_is_nint${SX_CFG_NUM_RANGE}sym_base10" "${@}" || return
+}'
+    When run check_dependencies
+    The status should be success
+    The stdout should include '依存宣言を照合しました'
+    The stderr should equal ''
+  End
+
+  It '幅別候補が依存宣言から欠けた場合に検出すること'
+    build_add_unit func __sx_probe '__sx_num_is_nint32sym_base10 __sx_num_is_nint64sym_base10' '__sx_probe() {
+  "__sx_num_is_nint${SX_CFG_NUM_RANGE}sym_base10" "${@}" || return
+}'
+    When run check_dependencies
+    The status should be failure
+    The stdout should include "不足=['__sx_num_is_nint128sym_base10']"
+    The stderr should include '依存宣言の不一致'
+  End
+End
+
 Describe '動的定数参照の依存候補'
   prepare_dynamic_constants() {
     build_prepare_fixture

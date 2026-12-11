@@ -1,0 +1,15 @@
+M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_nnint32_base10 __sx_num_is_nnint64_base10 __sx_num_is_nnint128_base10|])dnl
+pushdef([|CLEANUP|])dnl
+### __sx_num_is_nnint_base10_safe - 設定された数値範囲に基づいて検証を行う（内部用）
+##
+## 使い方:
+##   __sx_num_is_nnint_base10_safe [文字列1 [文字列2 ...]]
+##
+## 説明:
+##   sx_num_is_nnint_base10_safe の内部実装。引数チェックは行わない。
+##   SX_CFG_NUM_RANGE に応じて __sx_num_is_nnint{32,64,128}_base10 へ委譲する。
+__sx_num_is_nnint_base10_safe() {
+	"__sx_num_is_nnint${SX_CFG_NUM_RANGE}_base10" "${@}" || return
+}
+
+popdef([|CLEANUP|])dnl

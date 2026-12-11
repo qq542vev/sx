@@ -1,0 +1,13 @@
+Describe 'sx_num_is_nzint_base16_safe -efu 環境検証'
+  sxtest_load ./build/modules/sx_num_is_nzint_base16_safe.sh
+
+  It '正常動作（最大値）'
+    When run efu_run sx_num_is_nzint_base16_safe "0x7FFFFFFF"
+    The status should be success
+  End
+
+  It '最小値は受理しないこと（対称範囲）'
+    When run efu_run sx_num_is_nzint_base16_safe "-0x80000000"
+    The status should be failure
+  End
+End
