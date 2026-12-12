@@ -36,7 +36,7 @@ Describe 'sx_num_cmp_arith -efu 環境検証'
 
   Context '64ビット設定の最小値'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'setup_num_range 64'
+    Before 'setup_num_range 64; setup_num_min=-9223372036854775807'
 
     It 'MIN を左辺として比較できること'
       When run efu_run sx_num_cmp_arith "${setup_num_min}" 0

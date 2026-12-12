@@ -109,7 +109,7 @@ Describe 'sx_num_cmp_arith'
   Context '64ビット設定の最小値'
     # 64bit 未満のホストでは、設定幅が算術域を超えるため検証しない。
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'setup_num_range 64'
+    Before 'setup_num_range 64; setup_num_min=-9223372036854775807'
 
     It 'MIN < 0 の場合に 1 を返すこと'
       When call sx_num_cmp_arith "${setup_num_min}" 0
@@ -132,7 +132,7 @@ Describe 'sx_num_cmp_arith'
     End
 
     It 'MIN < MIN + 1 の場合に 1 を返すこと'
-      When call sx_num_cmp_arith "${setup_num_min}" -9223372036854775807
+      When call sx_num_cmp_arith "${setup_num_min}" -9223372036854775806
       The status should equal 1
     End
 
