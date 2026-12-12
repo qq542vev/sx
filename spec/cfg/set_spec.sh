@@ -23,7 +23,7 @@ Describe 'sx_cfg_set()'
 	Include ./spec/support/run.sh
 
 	cfg_set_custom() {
-		sxtest_run SX_CFG_SIG_ARR SX_CFG_NUM_RANGE SX_CFG_SEP SX_CFG_ARR_HOLE SX_CFG_SKIP_CHK SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- 'sx_cfg_set "$@"' SIG_ARR=custom-array NUM_RANGE=64 \
+		sxtest_run SX_CFG_SIG_ARR SX_CFG_NUM_RANGE SX_CFG_SEP SX_CFG_ARR_HOLE SX_CFG_SKIP_CHK SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX SX_SYS_NUM_MIN SX_SYS_NUM_NMAX -- 'sx_cfg_set "$@"' SIG_ARR=custom-array NUM_RANGE=64 \
 			SEP=@@ ARR_HOLE=hole "SKIP_CHK=${1-0}"
 	}
 
@@ -60,6 +60,7 @@ Describe 'sx_cfg_set()'
 			The variable SX_SYS_NUM_ZR should equal "${SX_NUM_I32_ZR}"
 			The variable SX_SYS_NUM_MAX should equal "${SX_NUM_I32_MAX}"
 			The variable SX_SYS_NUM_MIN should equal "${SX_NUM_I32_MIN}"
+			The variable SX_SYS_NUM_NMAX should equal "${SX_NUM_I32_NMAX}"
 		End
 	End
 
@@ -144,6 +145,7 @@ Describe 'sx_cfg_set()'
 			'SX_SYS_NUM_ZR'
 			'SX_SYS_NUM_MAX'
 			'SX_SYS_NUM_MIN'
+			'SX_SYS_NUM_NMAX'
 		End
 
 		It "$1 が readonly なら77を返し、設定と数値派生値を変更しないこと"
@@ -163,6 +165,7 @@ Describe 'sx_cfg_set()'
 			The variable SX_SYS_NUM_ZR should equal "${SX_NUM_I64_ZR}"
 			The variable SX_SYS_NUM_MAX should equal "${SX_NUM_I64_MAX}"
 			The variable SX_SYS_NUM_MIN should equal "${SX_NUM_I64_MIN}"
+			The variable SX_SYS_NUM_NMAX should equal "${SX_NUM_I64_NMAX}"
 		End
 	End
 

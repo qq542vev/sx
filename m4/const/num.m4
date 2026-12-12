@@ -1,6 +1,7 @@
 dnl 数値定数マクロ (M_NUM_*)
 define([|M_NUM_I8_MAX|], [|127|])dnl
 define([|M_NUM_I8_MIN|], [|-128|])dnl
+define([|M_NUM_I8_NMAX|], [|-127|])dnl
 define([|M_NUM_I8_WLEN|], [|1|])dnl
 define([|M_NUM_I8_QM|], [|?|])dnl
 define([|M_NUM_I8_ZR|], [|0|])dnl
@@ -10,6 +11,7 @@ define([|M_NUM_U8_QM|], [|??|])dnl
 define([|M_NUM_U8_ZR|], [|00|])dnl
 define([|M_NUM_I16_MAX|], [|32767|])dnl
 define([|M_NUM_I16_MIN|], [|-32768|])dnl
+define([|M_NUM_I16_NMAX|], [|-32767|])dnl
 define([|M_NUM_I16_WLEN|], [|4|])dnl
 define([|M_NUM_I16_QM|], [|????|])dnl
 define([|M_NUM_I16_ZR|], [|0000|])dnl
@@ -19,6 +21,7 @@ define([|M_NUM_U16_QM|], [|????|])dnl
 define([|M_NUM_U16_ZR|], [|0000|])dnl
 define([|M_NUM_I32_MAX|], [|2147483647|])dnl
 define([|M_NUM_I32_MIN|], [|-2147483648|])dnl
+define([|M_NUM_I32_NMAX|], [|-2147483647|])dnl
 define([|M_NUM_I32_WLEN|], [|9|])dnl
 define([|M_NUM_I32_QM|], [|?????????|])dnl
 define([|M_NUM_I32_ZR|], [|000000000|])dnl
@@ -28,6 +31,7 @@ define([|M_NUM_U32_QM|], [|?????????|])dnl
 define([|M_NUM_U32_ZR|], [|000000000|])dnl
 define([|M_NUM_I64_MAX|], [|9223372036854775807|])dnl
 define([|M_NUM_I64_MIN|], [|-9223372036854775808|])dnl
+define([|M_NUM_I64_NMAX|], [|-9223372036854775807|])dnl
 define([|M_NUM_I64_WLEN|], [|18|])dnl
 define([|M_NUM_I64_QM|], [|??????????????????|])dnl
 define([|M_NUM_I64_ZR|], [|000000000000000000|])dnl
@@ -37,6 +41,7 @@ define([|M_NUM_U64_QM|], [|??????????????????|])dnl
 define([|M_NUM_U64_ZR|], [|000000000000000000|])dnl
 define([|M_NUM_I128_MAX|], [|170141183460469231731687303715884105727|])dnl
 define([|M_NUM_I128_MIN|], [|-170141183460469231731687303715884105728|])dnl
+define([|M_NUM_I128_NMAX|], [|-170141183460469231731687303715884105727|])dnl
 define([|M_NUM_I128_WLEN|], [|37|])dnl
 define([|M_NUM_I128_QM|], [|?????????????????????????????????????|])dnl
 define([|M_NUM_I128_ZR|], [|0000000000000000000000000000000000000|])dnl

@@ -120,7 +120,7 @@ def references(path, owners, generated=False):
         else:
             matches = {name for name in names if name.startswith(prefix)}
         if prefix == "SX_NUM_I" and prefix not in declared_constants:
-            fields = set(re.findall(r"SX_NUM_I\$\{[^{}]+\}_(WLEN|QM|ZR|MAX|MIN)", code))
+            fields = set(re.findall(r"SX_NUM_I\$\{[^{}]+\}_(WLEN|QM|ZR|MAX|MIN|NMAX)", code))
             matches = {name for name in matches
                        if name.startswith(("SX_NUM_I32_", "SX_NUM_I64_", "SX_NUM_I128_"))
                        and name.rsplit("_", 1)[-1] in fields}

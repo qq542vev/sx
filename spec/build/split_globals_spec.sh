@@ -44,7 +44,7 @@ Describe '大域変数の個別展開と初期化'
   Context '各数値派生値は対応する定数だけで初期化できる'
     Parameters:matrix
       32 64 128
-      WLEN QM ZR MAX MIN
+      WLEN QM ZR MAX MIN NMAX
     End
     It "$1 bit の $2 を単独で初期化できること"
       LC_ALL=C m4 -- m4/common.m4 "src/const/num/SX_NUM_I${1}_${2}.m4" "src/var/sys/SX_SYS_NUM_${2}.m4" > "$SXTEST_BUILD_DIR/numeric.sh"
@@ -116,12 +116,12 @@ Describe '大域変数の個別展開と初期化'
     expected=$(globals_probe constants.sh 'printf "<%s>" "$SX_CFG_META_DEF_SIG_ARR"')
     hole="空白
 '\\"
-    numeric_expected=$(globals_probe constants.sh 'printf "<%s>" "$SX_NUM_I64_WLEN" "$SX_NUM_I64_QM" "$SX_NUM_I64_ZR" "$SX_NUM_I64_MAX" "$SX_NUM_I64_MIN"')
+    numeric_expected=$(globals_probe constants.sh 'printf "<%s>" "$SX_NUM_I64_WLEN" "$SX_NUM_I64_QM" "$SX_NUM_I64_ZR" "$SX_NUM_I64_MAX" "$SX_NUM_I64_MIN" "$SX_NUM_I64_NMAX"')
     When run globals_probe full.sh '
       printf "<%s>" "$SX_CFG_SIG_ARR" "$SX_CFG_SKIP_CHK" "$SX_CFG_NUM_RANGE" "$SX_CFG_SEP" "$SX_CFG_ARR_HOLE" "$SX_SYS_REV"
-      printf "<%s>" "$SX_SYS_NUM_WLEN" "$SX_SYS_NUM_QM" "$SX_SYS_NUM_ZR" "$SX_SYS_NUM_MAX" "$SX_SYS_NUM_MIN"
+      printf "<%s>" "$SX_SYS_NUM_WLEN" "$SX_SYS_NUM_QM" "$SX_SYS_NUM_ZR" "$SX_SYS_NUM_MAX" "$SX_SYS_NUM_MIN" "$SX_SYS_NUM_NMAX"
     ' SX_CFG_SKIP_CHK=1 SX_CFG_NUM_RANGE=64 "SX_CFG_SEP=<> ' $" "SX_CFG_ARR_HOLE=$hole" \
-      SX_SYS_REV=99 SX_SYS_NUM_WLEN=stale SX_SYS_NUM_QM=stale SX_SYS_NUM_ZR=stale SX_SYS_NUM_MAX=stale SX_SYS_NUM_MIN=stale
+      SX_SYS_REV=99 SX_SYS_NUM_WLEN=stale SX_SYS_NUM_QM=stale SX_SYS_NUM_ZR=stale SX_SYS_NUM_MAX=stale SX_SYS_NUM_MIN=stale SX_SYS_NUM_NMAX=stale
     The status should be success
     The stdout should equal "$expected<1><64><<> ' \$><$hole><0>$numeric_expected"
     The stderr should equal ''
@@ -134,8 +134,8 @@ Describe '大域変数の個別展開と初期化'
       128
     End
     It "$1 bit に対応する数値派生値を参照すること"
-      expected=$(globals_probe constants.sh "printf '<%s>' \"\${SX_NUM_I${1}_WLEN}\" \"\${SX_NUM_I${1}_QM}\" \"\${SX_NUM_I${1}_ZR}\" \"\${SX_NUM_I${1}_MAX}\" \"\${SX_NUM_I${1}_MIN}\"")
-      When run globals_probe full.sh 'printf "<%s>" "$SX_SYS_NUM_WLEN" "$SX_SYS_NUM_QM" "$SX_SYS_NUM_ZR" "$SX_SYS_NUM_MAX" "$SX_SYS_NUM_MIN"' "SX_CFG_NUM_RANGE=$1"
+      expected=$(globals_probe constants.sh "printf '<%s>' \"\${SX_NUM_I${1}_WLEN}\" \"\${SX_NUM_I${1}_QM}\" \"\${SX_NUM_I${1}_ZR}\" \"\${SX_NUM_I${1}_MAX}\" \"\${SX_NUM_I${1}_MIN}\" \"\${SX_NUM_I${1}_NMAX}\"")
+      When run globals_probe full.sh 'printf "<%s>" "$SX_SYS_NUM_WLEN" "$SX_SYS_NUM_QM" "$SX_SYS_NUM_ZR" "$SX_SYS_NUM_MAX" "$SX_SYS_NUM_MIN" "$SX_SYS_NUM_NMAX"' "SX_CFG_NUM_RANGE=$1"
       The status should be success
       The stdout should equal "$expected"
       The stderr should equal ''
@@ -143,11 +143,11 @@ Describe '大域変数の個別展開と初期化'
   End
 
   It '数値域の変更ではリビジョンを戻さず、一意名の連番を維持すること'
-    expected=$(globals_probe constants.sh 'printf "<%s>" "$SX_NUM_I32_WLEN" "$SX_NUM_I32_QM" "$SX_NUM_I32_ZR" "$SX_NUM_I32_MAX" "$SX_NUM_I32_MIN"')
+    expected=$(globals_probe constants.sh 'printf "<%s>" "$SX_NUM_I32_WLEN" "$SX_NUM_I32_QM" "$SX_NUM_I32_ZR" "$SX_NUM_I32_MAX" "$SX_NUM_I32_MIN" "$SX_NUM_I32_NMAX"')
     When run globals_probe full.sh '
       sx_fn_anon first ":"
       sx_cfg_set NUM_RANGE=32
-      printf "<%s>" "$SX_SYS_REV" "$SX_SYS_NUM_WLEN" "$SX_SYS_NUM_QM" "$SX_SYS_NUM_ZR" "$SX_SYS_NUM_MAX" "$SX_SYS_NUM_MIN"
+      printf "<%s>" "$SX_SYS_REV" "$SX_SYS_NUM_WLEN" "$SX_SYS_NUM_QM" "$SX_SYS_NUM_ZR" "$SX_SYS_NUM_MAX" "$SX_SYS_NUM_MIN" "$SX_SYS_NUM_NMAX"
       sx_fn_anon second ":"
       printf "<%s>" "$first" "$second" "$SX_SYS_REV"
     ' SX_CFG_NUM_RANGE=64

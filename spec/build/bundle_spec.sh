@@ -84,6 +84,37 @@ Describe 'make による全体版・部分版の生成'
     End
   End
 
+  Context '数値の -MAX だけを選択した生成物'
+    Parameters
+      32
+      64
+      128
+    End
+
+    It "数値域 $1 で必要な定数を参照でき、最大値・最小値を含まないこと"
+      build_bundle SYMBOLS=SX_SYS_NUM_NMAX OUT=selected.sh
+      When run build_probe '
+        case $SX_CFG_NUM_RANGE in
+          32) expected=$SX_NUM_I32_NMAX;;
+          64) expected=$SX_NUM_I64_NMAX;;
+          128) expected=$SX_NUM_I128_NMAX;;
+        esac
+        [ "$SX_SYS_NUM_NMAX" = "$expected" ]
+      ' "$1"
+      The status should be success
+      The stdout should equal ''
+      The stderr should equal ''
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_SYS_NUM_MAX='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_SYS_NUM_MIN='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I32_MAX='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I64_MAX='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I128_MAX='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I32_MIN='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I64_MIN='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I128_MIN='
+    End
+  End
+
   Context '選択引数の指定方法と全体生成の一致'
     Parameters
       未指定

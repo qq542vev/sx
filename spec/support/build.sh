@@ -71,7 +71,7 @@ build_shell_env() (
   unset ENV BASH_ENV SXTEST_LOAD_MOD
   unset SX_CFG_SIG_ARR SX_CFG_SKIP_CHK SX_CFG_NUM_RANGE SX_CFG_SEP
   unset SX_CFG_ARR_HOLE
-  unset SX_SYS_REV SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX SX_SYS_NUM_MIN
+  unset SX_SYS_REV SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX SX_SYS_NUM_MIN SX_SYS_NUM_NMAX
   while [ "$1" != ::: ]; do
     # shellcheck disable=SC2163 # 名前=値を引数として受け取り、環境へ設定する。
     export "$1"

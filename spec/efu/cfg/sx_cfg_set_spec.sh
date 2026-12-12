@@ -32,6 +32,7 @@ Describe 'sx_cfg_set -efu 環境検証'
       'SX_CFG_SIG_ARR'
       'SX_CFG_ARR_HOLE'
       'SX_SYS_NUM_MIN'
+      'SX_SYS_NUM_NMAX'
     End
 
     It "$1 が readonly ならシェルを異常終了させず77を返すこと"

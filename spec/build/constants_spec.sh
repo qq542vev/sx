@@ -317,6 +317,12 @@ M_CONST_ESC([|TEST_VALUE|])'
     The output should equal 'readonly SX_NUM_I128_MIN=-170141183460469231731687303715884105728'
   End
 
+  It '数値定数 SX_NUM_I128_NMAX は -MAX として算術評価せず宣言すること'
+    When run quote_source 'M_CONST([|NUM_I128_NMAX|])'
+    The status should be success
+    The output should equal 'readonly SX_NUM_I128_NMAX=-170141183460469231731687303715884105727'
+  End
+
   It '句読点の集合をカンマ・括弧を含めて復元できること'
     expected='!"#$%&'\''()*+,-./:;<=>?@[\]^_`{|}~'
     When call load_declaration 'M_CONST([|STR_PUNCT|])'
