@@ -8,7 +8,7 @@
 Describe 'sx_num_add1_arith -efu 環境検証'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_add1_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   It '正常な入力に1を加算すること'
     When run efu_run sx_num_add1_arith result -0x10
@@ -42,31 +42,31 @@ Describe 'sx_num_add1_arith -efu 環境検証'
     Skip if '32bit算術シェル専用のため' arith_not32
 
     Parameters
-      -2147483648
-      -020000000000
-      -0x80000000
+      -2147483647
+      -017777777777
+      -0x7fffffff
     End
 
-    It "最小値 $1 に1を加算して結果を検証すること"
-      When run efu_run add1_min_check_value "$1" -2147483647
+    It "対称範囲下限 $1 に1を加算して結果を検証すること"
+      When run efu_run add1_min_check_value "$1" -2147483646
       The status should be success
       The stdout should equal ''
       The stderr should equal ''
     End
   End
 
-  Context '64ビット設定の最小値'
+  Context '64ビット設定の対称範囲下限'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Parameters
-      -9223372036854775808
-      -01000000000000000000000
-      -0x8000000000000000
+      -9223372036854775807
+      -0777777777777777777777
+      -0x7fffffffffffffff
     End
 
-    It "最小値 $1 に1を加算して結果を検証すること"
-      When run efu_run add1_min_check_value "$1" -9223372036854775807
+    It "対称範囲下限 $1 に1を加算して結果を検証すること"
+      When run efu_run add1_min_check_value "$1" -9223372036854775806
       The status should be success
       The stdout should equal ''
       The stderr should equal ''

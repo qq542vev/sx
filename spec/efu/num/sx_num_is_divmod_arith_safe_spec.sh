@@ -6,20 +6,21 @@
 Describe 'sx_num_is_divmod_arith_safe -efu 環境検証'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_is_divmod_arith_safe.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '除算可能性'
     Parameters
       0
-      0 -2147483648 1
-      0 -2147483648 -2147483648
+      0 -2147483647 1
+      0 -2147483647 -2147483647
       0 +010 -0x3
       1 7 -0x0
-      1 -2147483648 -1
-      1 -0x80000000 -01
+      0 -2147483647 -1
+      0 -0x7fffffff -01
       64 08 2
       64 7 abc
       64 2147483648 1
+      64 -2147483648 -1
     End
 
     It "引数列 $* の安全性を-e下で判定すること"
@@ -43,7 +44,7 @@ Describe 'sx_num_is_divmod_arith_safe -efu 環境検証'
 
     Parameters
       1 7 -0x0
-      1 -2147483648 -1
+      0 -2147483647 -1
     End
 
     It "引数列 $* の安全判定を省略しないこと"
@@ -57,10 +58,10 @@ Describe 'sx_num_is_divmod_arith_safe -efu 環境検証'
 
   Context '32bit算術シェル専用の算術域境界'
     Skip if '32bit算術シェル専用のため' arith_not32
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
     Parameters
-      -2147483648 3
+      -2147483647 3
       2147483647 -1
     End
 
@@ -74,14 +75,15 @@ Describe 'sx_num_is_divmod_arith_safe -efu 環境検証'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Parameters
-      0 -9223372036854775808 3
+      0 -9223372036854775807 3
       0 9223372036854775807 -1
-      1 -9223372036854775808 -1
-      1 -0x8000000000000000 -01
+      0 -9223372036854775807 -1
+      0 -0x7fffffffffffffff -01
       64 9223372036854775808 1
+      64 -9223372036854775808 -1
     End
 
     It "引数列 $* を64ビット幅で判定すること"

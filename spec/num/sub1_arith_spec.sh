@@ -8,7 +8,7 @@ eval "$(shellspec - -c) exit 1"
 Describe 'sx_num_sub1_arith'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_sub1_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '符号・基数と32ビットの境界値'
     Parameters
@@ -24,9 +24,7 @@ Describe 'sx_num_sub1_arith'
       -00 -1
       +0 -1
       2147483647 2147483646
-      -2147483647 -2147483648
-      -017777777777 -2147483648
-      -0x7fffffff -2147483648
+      -2147483646 -2147483647
     End
 
     It "入力 $1 から1を減算して10進表記で格納すること"
@@ -37,10 +35,10 @@ Describe 'sx_num_sub1_arith'
   End
 
   It '入力と結果に同じ変数を使えること'
-    result=-2147483647
+    result=-2147483646
     When call sx_num_sub1_arith result "$result"
     The status should be success
-    The variable result should equal -2147483648
+    The variable result should equal -2147483647
   End
 
   It 'numという結果変数も保持すること'
@@ -73,6 +71,9 @@ Describe 'sx_num_sub1_arith'
       -2147483648
       -020000000000
       -0x80000000
+      -2147483647
+      -017777777777
+      -0x7fffffff
       2147483648
       -2147483649
       123456789012345678901234567890
@@ -129,14 +130,12 @@ Describe 'sx_num_sub1_arith'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Context '境界値'
       Parameters
         9223372036854775807 9223372036854775806
-        -9223372036854775807 -9223372036854775808
-        -0777777777777777777777 -9223372036854775808
-        -0x7fffffffffffffff -9223372036854775808
+        -9223372036854775806 -9223372036854775807
       End
 
       It "入力 $1 から1を減算すること"
@@ -148,6 +147,9 @@ Describe 'sx_num_sub1_arith'
 
     Context '最小値からの減算'
       Parameters
+        -9223372036854775807
+        -0777777777777777777777
+        -0x7fffffffffffffff
         -9223372036854775808
         -01000000000000000000000
         -0x8000000000000000
@@ -167,7 +169,7 @@ End
 Describe '__sx_num_sub1_arith'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/__sx_num_sub1_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_NMAX -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '符号・基数と32ビットの境界値'
     Parameters
@@ -183,9 +185,7 @@ Describe '__sx_num_sub1_arith'
       -00 -1
       +0 -1
       2147483647 2147483646
-      -2147483647 -2147483648
-      -017777777777 -2147483648
-      -0x7fffffff -2147483648
+      -2147483646 -2147483647
     End
 
     It "入力 $1 から1を減算して10進表記で格納すること"
@@ -196,10 +196,10 @@ Describe '__sx_num_sub1_arith'
   End
 
   It '入力と結果に同じ変数を使えること'
-    result=-2147483647
+    result=-2147483646
     When call __sx_num_sub1_arith result "$result"
     The status should be success
-    The variable result should equal -2147483648
+    The variable result should equal -2147483647
   End
 
   It 'numという結果変数も保持すること'
@@ -218,13 +218,11 @@ Describe '__sx_num_sub1_arith'
 
   Context '64ビットの境界値'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_NMAX -- "sx_cfg_set NUM_RANGE=64"'
 
     Parameters
       9223372036854775807 9223372036854775806
-      -9223372036854775807 -9223372036854775808
-      -0777777777777777777777 -9223372036854775808
-      -0x7fffffffffffffff -9223372036854775808
+      -9223372036854775806 -9223372036854775807
     End
 
     It "入力 $1 から1を減算すること"

@@ -8,22 +8,22 @@ eval "$(shellspec - -c) exit 1"
 Describe 'sx_num_is_divmod_arith_safe'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_is_divmod_arith_safe.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '除算可能性'
     Parameters
       0
-      0 -2147483648
+      0 -2147483647
       0 '' ''
       0 '' -2
       0 7 ''
       0 -7 -2
       0 +010 -0x3
-      0 -2147483648 1
-      0 -2147483648 2
-      0 -2147483648 -2147483648
+      0 -2147483647 1
+      0 -2147483647 2
+      0 -2147483647 -2147483647
       0 2147483647 -1
-      0 -2147483648 2147483647
+      0 -2147483647 2147483647
       0 7 2 ignored
       1 7 0
       1 7 +0
@@ -32,9 +32,9 @@ Describe 'sx_num_is_divmod_arith_safe'
       1 7 -00
       1 7 +0x0
       1 7 -0X0
-      1 -2147483648 -1
-      1 -0x80000000 -01
-      1 -020000000000 -0X1
+      0 -2147483647 -1
+      0 -0x7fffffff -01
+      0 -017777777777 -0X1
       64 abc 2
       64 7 abc
       64 08 2
@@ -42,6 +42,7 @@ Describe 'sx_num_is_divmod_arith_safe'
       64 0xG 2
       64 2147483648 -1
       64 -2147483649 1
+      64 -2147483648 -1
       64 1 -2147483649
       64 abc 0
       64 -2147483648 invalid
@@ -75,9 +76,9 @@ Describe 'sx_num_is_divmod_arith_safe'
     Before 'sxtest_run SX_CFG_SKIP_CHK -- "sx_cfg_set SKIP_CHK=1"'
 
     Parameters
-      0 -2147483648 2
+      0 -2147483647 2
       1 7 -0x0
-      1 -0x80000000 -01
+      0 -0x7fffffff -01
     End
 
     It "引数列 $* の安全判定を省略しないこと"
@@ -90,16 +91,17 @@ Describe 'sx_num_is_divmod_arith_safe'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Parameters
-      0 -9223372036854775808 1
-      0 -9223372036854775808 -9223372036854775808
+      0 -9223372036854775807 1
+      0 -9223372036854775807 -9223372036854775807
       0 9223372036854775807 -1
-      1 -9223372036854775808 -1
-      1 -0x8000000000000000 -01
-      1 -01000000000000000000000 -0X1
+      0 -9223372036854775807 -1
+      0 -0x7fffffffffffffff -01
+      0 -0777777777777777777777 -0X1
       64 9223372036854775808 1
+      64 -9223372036854775808 -1
       64 1 -9223372036854775809
     End
 

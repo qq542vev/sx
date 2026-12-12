@@ -8,7 +8,7 @@ eval "$(shellspec - -c) exit 1"
 Describe 'sx_num_add1_arith'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_add1_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '符号・基数と32ビットの境界値'
     Parameters
@@ -22,9 +22,9 @@ Describe 'sx_num_add1_arith'
       -0x10 -15
       -00 1
       2147483646 2147483647
-      -2147483648 -2147483647
-      -020000000000 -2147483647
-      -0x80000000 -2147483647
+      -2147483647 -2147483646
+      -017777777777 -2147483646
+      -0x7fffffff -2147483646
     End
 
     It "入力 $1 に1を加算して10進表記で格納すること"
@@ -73,6 +73,7 @@ Describe 'sx_num_add1_arith'
       +0x7fffffff
       2147483648
       -2147483649
+      -2147483648
       123456789012345678901234567890
     End
 
@@ -125,13 +126,13 @@ Describe 'sx_num_add1_arith'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Context '境界値'
       Parameters
-        -9223372036854775808 -9223372036854775807
-        -01000000000000000000000 -9223372036854775807
-        -0x8000000000000000 -9223372036854775807
+        -9223372036854775807 -9223372036854775806
+        -0777777777777777777777 -9223372036854775806
+        -0x7fffffffffffffff -9223372036854775806
         9223372036854775806 9223372036854775807
       End
 

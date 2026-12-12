@@ -14,7 +14,7 @@ pushdef([|CLEANUP|])dnl
 ##
 ## 終了ステータス:
 ##    0  設定幅内で安全に商と余剰を計算できる (SX_EX_OK)
-##    1  ゼロ除算、または被除数がMINで除数が-1
+##    1  ゼロ除算
 ##   64  整数の形式不正または入力値が設定幅の範囲外 (SX_EX_USAGE)
 ##   78  参照する設定値が不正または未設定 (SX_EX_CONFIG)
 sx_num_is_divmod_arith_safe() {

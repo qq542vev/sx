@@ -6,7 +6,7 @@
 Describe 'sx_num_sub_arith -efu 環境検証'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_sub_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '32ビットの減算'
     Parameters
@@ -14,7 +14,7 @@ Describe 'sx_num_sub_arith -efu 環境検証'
       -7 3 10
       4 +010 0x3 01
       0 2147483647 2147483647
-      -2147483647 -2147483648 -1
+      -2147483646 -2147483647 -1
       64 2147483647 -1
       64 -2147483648 1
       64 08
@@ -37,11 +37,11 @@ Describe 'sx_num_sub_arith -efu 環境検証'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Parameters
       0 9223372036854775807 9223372036854775807
-      -9223372036854775807 -9223372036854775808 -1
+      -9223372036854775806 -9223372036854775807 -1
       64 9223372036854775807 -1
       64 -9223372036854775808 1
     End

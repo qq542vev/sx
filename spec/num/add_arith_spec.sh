@@ -8,7 +8,7 @@ eval "$(shellspec - -c) exit 1"
 Describe 'sx_num_add_arith'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_add_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   It '数値省略時は0を格納すること'
     When call sx_num_add_arith result
@@ -47,11 +47,11 @@ Describe 'sx_num_add_arith'
   Context '32ビットの境界値'
     Parameters
       2147483647 2147483647
-      -2147483648 -2147483648
+      -2147483647 -2147483647
       017777777777 2147483647
-      -020000000000 -2147483648
+      -017777777777 -2147483647
       +0x7fffffff 2147483647
-      -0X80000000 -2147483648
+      -0X7fffffff -2147483647
     End
 
     It "境界値 $1 を10進表記で格納すること"
@@ -61,21 +61,21 @@ Describe 'sx_num_add_arith'
     End
   End
 
-  It '最小値を含む加算で符号反転を必要としないこと'
-    When call sx_num_add_arith result -020000000000 +0x7fffffff 1
+  It '対称範囲下限を含む加算で符号反転を必要としないこと'
+    When call sx_num_add_arith result -017777777777 +0x7fffffff 1
     The status should be success
-    The variable result should equal 0
+    The variable result should equal 1
   End
 
   Context '32ビットの桁溢れ'
     Parameters
       2147483647 1
-      -2147483648 -1
+      -2147483647 -1
       2147483647 1 -1
-      -2147483648 -1 1
+      -2147483647 -1 1
       017777777777 01
-      -0x80000000 -0x1
-      -1 -2147483648
+      -0x7fffffff -0x1
+      -1 -2147483647
     End
 
     It "引数列 $* の桁溢れを64で拒否し、結果変数を変更しないこと"
@@ -102,6 +102,7 @@ Describe 'sx_num_add_arith'
       0xG
       2147483648
       -2147483649
+      -2147483648
       020000000000
       -020000000001
       0x80000000
@@ -167,16 +168,16 @@ Describe 'sx_num_add_arith'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Context '境界値'
       Parameters
         9223372036854775807 9223372036854775807
-        -9223372036854775808 -9223372036854775808
+        -9223372036854775807 -9223372036854775807
         0777777777777777777777 9223372036854775807
-        -01000000000000000000000 -9223372036854775808
+        -0777777777777777777777 -9223372036854775807
         0x7fffffffffffffff 9223372036854775807
-        -0X8000000000000000 -9223372036854775808
+        -0X7fffffffffffffff -9223372036854775807
       End
 
       It "境界値 $1 を10進表記で格納すること"
@@ -186,18 +187,18 @@ Describe 'sx_num_add_arith'
       End
     End
 
-    It '最小値を含む加算ができること'
-      When call sx_num_add_arith result -0x8000000000000000 0x7fffffffffffffff 1
+    It '対称範囲下限を含む加算ができること'
+      When call sx_num_add_arith result -0x7fffffffffffffff 0x7fffffffffffffff 1
       The status should be success
-      The variable result should equal 0
+      The variable result should equal 1
     End
 
     Context '桁溢れ'
       Parameters
         9223372036854775807 1
-        -9223372036854775808 -1
+        -9223372036854775807 -1
         9223372036854775807 1 -1
-        -9223372036854775808 -1 1
+        -9223372036854775807 -1 1
       End
 
       It "引数列 $* の桁溢れを64で拒否し、結果変数を変更しないこと"

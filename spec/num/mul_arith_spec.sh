@@ -8,19 +8,19 @@ eval "$(shellspec - -c) exit 1"
 Describe 'sx_num_mul_arith'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_mul_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '安全な乗算'
     Parameters
       1
-      0 0 -2147483648
-      -2147483648 -2147483648 1
+      0 0 -2147483647
+      -2147483647 -2147483647 1
       -64 +010 0x4 -2
       9 -3 -3
       2147395600 46340 46340
       -2147395600 -46340 46340
       2147483647 2147483647 1 1
-      0 2147483647 1 0 -2147483648
+      0 2147483647 1 0 -2147483647
       0 0 2147483647 2
     End
 
@@ -38,15 +38,15 @@ Describe 'sx_num_mul_arith'
   Context '桁溢れ'
     Parameters
       2147483647 2
-      -2147483648 -1
-      -1 -2147483648
+      -2147483647 -2
+      -2 -2147483647
       46341 46341
       -46341 46341
       2147483647 1 2
       2147483647 2 0
-      -2147483648 1 -1
+      -2147483647 1 -2
       0x7fffffff 02
-      -0x80000000 -01
+      -0x7fffffff -02
     End
 
     It "引数列 $* を64で拒否し、結果変数を変更しないこと"
@@ -68,6 +68,7 @@ Describe 'sx_num_mul_arith'
       08
       0xG
       2147483648
+      -2147483648
     End
 
     It "入力 $1 を64で拒否すること"
@@ -113,11 +114,11 @@ Describe 'sx_num_mul_arith'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Parameters
       9223372036854775807 9223372036854775807 1
-      -9223372036854775808 -9223372036854775808 1
+      -9223372036854775807 -9223372036854775807 1
       9223372030926249001 3037000499 3037000499
       -9223372030926249001 -3037000499 3037000499
     End

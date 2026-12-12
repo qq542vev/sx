@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_SYS_NUM_MAX SX_SYS_NUM_MIN|])dnl
+M_REQUIRE([|SX_SYS_NUM_MAX SX_SYS_NUM_NMAX|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_mul_arith_safe - 引数順の乗算で桁溢れしないか確認する（内部用）
@@ -8,8 +8,10 @@ M_RENAME_QI([|dnl
 ##
 ## 説明:
 ##   sx_num_is_mul_arith_safe の内部実装。引数チェックは行わない。
-##   前提: 設定と派生値が有効で、各入力値が設定幅内の整数であること。
-##   符号別に MAX または MIN を乗数で除した境界と比較し、積が安全な場合のみ乗算する。
+##   前提: 設定と派生値が有効で、各入力値が対称範囲
+##   [-MAX, MAX] (NMAX から MAX) の整数であること。前提違反時の動作は未定義。
+##   途中経過を含む結果も対称範囲に収まる場合のみ安全と判定する。
+##   符号別に MAX または NMAX を乗数で除した境界と比較し、積が安全な場合のみ乗算する。
 ##   ゼロ乗算は常に安全と判定し、ゼロを検出した時点で成功終了する。
 ##
 ## 終了ステータス:
@@ -33,13 +35,13 @@ __sx_num_is_mul_arith_safe() {
 						esac
 						;;
 					10)
-						case "$((Q_arg < SX_SYS_NUM_MIN / Q_acc))" in 1)
+						case "$((Q_arg < SX_SYS_NUM_NMAX / Q_acc))" in 1)
 							unset CLEANUP
 							return 1
 						esac
 						;;
 					01)
-						case "$((Q_acc < SX_SYS_NUM_MIN / Q_arg))" in 1)
+						case "$((Q_acc < SX_SYS_NUM_NMAX / Q_arg))" in 1)
 							unset CLEANUP
 							return 1
 						esac

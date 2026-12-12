@@ -6,13 +6,13 @@
 Describe 'sx_num_mul_arith -efu 環境検証'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_mul_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '32ビットの乗算'
     Parameters
       1
-      0 0 -2147483648
-      -2147483648 -2147483648 1
+      0 0 -2147483647
+      -2147483647 -2147483647 1
       -64 +010 0x4 -2
       2147395600 46340 46340
       64 2147483647 2
@@ -46,7 +46,7 @@ Describe 'sx_num_mul_arith -efu 環境検証'
 
   Context '32bit算術シェル専用の算術域境界'
     Skip if '32bit算術シェル専用のため' arith_not32
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
     It '負数を含む最大値付近の積と内部変数の解放を-e下で検証すること'
       When run efu_run mul_boundary_check_value
@@ -58,10 +58,10 @@ Describe 'sx_num_mul_arith -efu 環境検証'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Parameters
-      -9223372036854775808 -9223372036854775808 1
+      -9223372036854775807 -9223372036854775807 1
       -9223372030926249001 -3037000499 3037000499
       64 9223372036854775807 2
       64 -9223372036854775808 -1

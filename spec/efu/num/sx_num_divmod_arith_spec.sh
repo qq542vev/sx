@@ -6,7 +6,7 @@
 Describe 'sx_num_divmod_arith -efu 環境検証'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_divmod_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX SX_SYS_NUM_MIN SX_SYS_NUM_NMAX -- "sx_cfg_set NUM_RANGE=32"'
 
   divmod_check_values() {
     expected_q="$1" expected_r="$2"
@@ -23,8 +23,9 @@ Describe 'sx_num_divmod_arith -efu 環境検証'
       7 0 7 ''
       -3 -1 -7 2
       -2 -2 -010 0x3
-      -2147483648 0 -2147483648 1
-      -715827882 -2 -2147483648 3
+      -2147483647 0 -2147483647 1
+      -715827882 -1 -2147483647 3
+      2147483647 0 -2147483647 -1
     End
 
     It "引数列 $* の結果を-e下で検証すること"
@@ -73,10 +74,10 @@ Describe 'sx_num_divmod_arith -efu 環境検証'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX SX_SYS_NUM_MIN SX_SYS_NUM_NMAX -- "sx_cfg_set NUM_RANGE=64"'
 
-    It '最小値の安全な除算ができること'
-      When run efu_run divmod_check_values -3074457345618258602 -2 -9223372036854775808 3
+    It '対称範囲下限の安全な除算ができること'
+      When run efu_run divmod_check_values -3074457345618258602 -1 -9223372036854775807 3
       The status should be success
       The stderr should equal ''
     End

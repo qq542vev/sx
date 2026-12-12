@@ -8,7 +8,7 @@ eval "$(shellspec - -c) exit 1"
 Describe 'sx_num_divmod_arith'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_divmod_arith.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '商と余り'
     Parameters
@@ -28,14 +28,17 @@ Describe 'sx_num_divmod_arith'
       2 2 +010 0x3
       -2 -2 -010 +0X3
       3 1 7 2 ignored
-      -2147483648 0 -2147483648 1
-      -1073741824 0 -2147483648 2
-      -715827882 -2 -2147483648 3
-      1 0 -2147483648 -2147483648
-      -1 -1 -2147483648 2147483647
-      0 2147483647 2147483647 -2147483648
+      -2147483647 0 -2147483647 1
+      -1073741823 -1 -2147483647 2
+      -715827882 -1 -2147483647 3
+      1 0 -2147483647 -2147483647
+      -1 0 -2147483647 2147483647
+      -1 0 2147483647 -2147483647
       -2147483647 0 2147483647 -1
-      -1073741824 0 -0x80000000 +02
+      -1073741823 -1 -0x7fffffff +02
+      2147483647 0 -2147483647 -1
+      2147483647 0 -0x7fffffff -01
+      2147483647 0 -017777777777 -0X1
     End
 
     It "引数列 $* の商が $1、余りが $2 になること"
@@ -88,6 +91,7 @@ Describe 'sx_num_divmod_arith'
       '1;q=changed'
       2147483648
       -2147483649
+      -2147483648
       0x80000000
       -020000000001
     End
@@ -179,7 +183,7 @@ Describe 'sx_num_divmod_arith'
       -7 2
       7 -2
       -7 -2
-      -2147483648 3
+      -2147483647 3
       2147483647 -1
     End
 
@@ -220,16 +224,17 @@ Describe 'sx_num_divmod_arith'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Context '商と余り'
       Parameters
-        -9223372036854775808 0 -9223372036854775808 1
-        -3074457345618258602 -2 -9223372036854775808 3
-        1 0 -9223372036854775808 -9223372036854775808
-        -1 -1 -9223372036854775808 9223372036854775807
+        -9223372036854775807 0 -9223372036854775807 1
+        -3074457345618258602 -1 -9223372036854775807 3
+        1 0 -9223372036854775807 -9223372036854775807
+        -1 0 -9223372036854775807 9223372036854775807
         -9223372036854775807 0 9223372036854775807 -1
-        -4611686018427387904 0 -0x8000000000000000 02
+        9223372036854775807 0 -9223372036854775807 -1
+        -4611686018427387903 -1 -0x7fffffffffffffff 02
       End
 
       It "引数列 $* の商が $1、余りが $2 になること"

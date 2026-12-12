@@ -8,30 +8,31 @@ eval "$(shellspec - -c) exit 1"
 Describe 'sx_num_is_mul_arith_safe'
   Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_is_mul_arith_safe.sh
-  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
+  Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=32"'
 
   Context '32ビットの乗算可能性'
     Parameters
       0
       0 1
-      0 0 -2147483648
-      0 -2147483648
+      0 0 -2147483647
+      0 -2147483647
       0 +010 0x4 -2
       0 -3 -3
       0 46340 46340
       0 -46340 46340
       0 2147483647 1 1
-      0 2147483647 1 0 -2147483648
+      0 2147483647 1 0 -2147483647
       1 2147483647 2
-      1 -2147483648 -1
-      1 -1 -2147483648
+      0 -2147483647 -1
+      0 -1 -2147483647
       1 46341 46341
       1 -46341 46341
       1 2147483647 1 2
       1 2147483647 2 0
-      1 -2147483648 1 -1
+      0 -2147483647 1 -1
       64 abc
       64 2147483648
+      64 -2147483648
       64 2147483647 2 abc
     End
 
@@ -75,15 +76,15 @@ Describe 'sx_num_is_mul_arith_safe'
 
   Context '64ビット設定'
     Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
-    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_MAX SX_SYS_NUM_NMAX SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=64"'
 
     Parameters
-      0 -9223372036854775808 1
+      0 -9223372036854775807 1
       0 -3037000499 3037000499
       0 0 9223372036854775807
       1 9223372036854775807 2
-      1 -9223372036854775808 -1
-      1 -1 -9223372036854775808
+      0 -9223372036854775807 -1
+      0 -1 -9223372036854775807
       1 3037000500 3037000500
       0 9223372036854775807 1 0
       64 9223372036854775808
