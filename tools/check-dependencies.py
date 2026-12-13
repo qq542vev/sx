@@ -24,7 +24,7 @@ DYNAMIC_FUNCTION = re.compile(r'"(__sx_num_[a-z0-9_]+_|__sx_str_find_emit|__sx_a
 DYNAMIC_NUM_RANGE_FUNCTION = re.compile(
     r'"(?P<prefix>__sx_num_is_(?:int|pint|nint|npint|nnint|nzint))'
     r'\$\{(?P<expression>[^}]+)\}(?P<sym>sym)?'
-    r'(?:_base(?P<base>8or10|8or16|10or16|8|10|16)|(?P<range>_range))?"'
+    r'(?:_base(?P<base>8or10|8or16|10or16|8|10|16)(?P<base_range>_range)?|(?P<range>_range))?"'
 )
 DYNAMIC_CONSTANT = re.compile(r"(?<![A-Za-z0-9_])(SX_[A-Z0-9_]*)\$\{")
 DYNAMIC_CONSTS = re.compile(
@@ -104,7 +104,8 @@ def references(path, owners, generated=False):
     for dynamic in DYNAMIC_NUM_RANGE_FUNCTION.finditer(code):
         # ビット幅集合 32|64|128 は M_CFG_META_ACCEPT_NUM_RANGE と同期させます。
         suffix = (
-            f"_base{dynamic.group('base')}" if dynamic.group("base")
+            f"_base{dynamic.group('base')}{dynamic.group('base_range') or ''}"
+            if dynamic.group("base")
             else dynamic.group("range") or ""
         )
         matches = set()
