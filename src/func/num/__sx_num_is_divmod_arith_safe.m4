@@ -18,18 +18,10 @@ M_RENAME_QI([|dnl
 ##    0  設定幅内で安全に商と余剰を計算できる (SX_EX_OK)
 ##    1  ゼロ除算
 
-define([|CLEANUP|], [|Q_u Q_v|])dnl
+define([|CLEANUP|], [||])dnl
 
 __sx_num_is_divmod_arith_safe() {
-	Q_u="${1:-0}"
-	Q_v="${2:-1}"
-
-	case "$((Q_v == 0))" in 1)
-		unset CLEANUP
-		return 1
-	esac
-
-	unset CLEANUP
+	return "$((${2:-1} == 0))"
 }
 |], [|num_is_divmod_arith_safe|])dnl
 popdef([|CLEANUP|])dnl

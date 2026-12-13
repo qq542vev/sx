@@ -25,9 +25,8 @@ __sx_num_is_sub_arith_safe() {
 		return M_EX_OK
 	esac
 
-	Q_arg="${1}"
+	Q_acc="${1}"
 	shift
-	Q_acc=$((Q_arg))
 
 	for Q_arg in "${@}"; do
 		case "$((Q_arg > 0 ? Q_acc < SX_SYS_NUM_NMAX + Q_arg :
