@@ -23,8 +23,8 @@ DYNAMIC_FUNCTION = re.compile(r'"(__sx_num_[a-z0-9_]+_|__sx_str_find_emit|__sx_a
 # ビット幅集合 32|64|128 は M_CFG_META_ACCEPT_NUM_RANGE（m4/const/cfg.m4）と同期させます。
 DYNAMIC_NUM_RANGE_FUNCTION = re.compile(
     r'"(?P<prefix>__sx_num_is_(?:int|pint|nint|npint|nnint|nzint))'
-    r'\$\{(?P<expression>[^}]+)\}(?P<sym>sym)?_base'
-    r'(?P<base>8or10|8or16|10or16|8|10|16)"'
+    r'\$\{(?P<expression>[^}]+)\}(?P<sym>sym)?'
+    r'(?:_base(?P<base>8or10|8or16|10or16|8|10|16)|(?P<range>_range))?"'
 )
 DYNAMIC_CONSTANT = re.compile(r"(?<![A-Za-z0-9_])(SX_[A-Z0-9_]*)\$\{")
 DYNAMIC_CONSTS = re.compile(
@@ -103,12 +103,18 @@ def references(path, owners, generated=False):
         refs.update(matches)
     for dynamic in DYNAMIC_NUM_RANGE_FUNCTION.finditer(code):
         # ビット幅集合 32|64|128 は M_CFG_META_ACCEPT_NUM_RANGE と同期させます。
-        matches = {
-            f"{dynamic.group('prefix')}{width}{dynamic.group('sym') or ''}_base{dynamic.group('base')}"
-            for width in ("32", "64", "128")
-            if f"{dynamic.group('prefix')}{width}{dynamic.group('sym') or ''}_base{dynamic.group('base')}"
-            in names
-        }
+        suffix = (
+            f"_base{dynamic.group('base')}" if dynamic.group("base")
+            else dynamic.group("range") or ""
+        )
+        matches = set()
+        for width in ("32", "64", "128"):
+            candidate = (
+                f"{dynamic.group('prefix')}{width}"
+                f"{dynamic.group('sym') or ''}{suffix}"
+            )
+            if candidate in names:
+                matches.add(candidate)
         if not matches:
             raise ValueError(f"動的な関数名の提供元がありません: {path}: {dynamic.group(0)}")
         refs.update(matches)
