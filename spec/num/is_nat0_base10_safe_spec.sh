@@ -1,0 +1,137 @@
+#!/bin/sh
+# shellcheck disable=SC2016 # CMD内の変数は準備用シェルで展開する。
+
+eval "$(shellspec - -c) exit 1"
+
+Describe 'sx_num_is_nat0_base10_safe'
+  Include ./spec/support/run.sh
+  sxtest_load ./build/modules/sx_num_is_nat0_base10_safe.sh
+
+  Context 'デフォルト (32ビット)'
+    It '10進の最大値（2147483647）を受理すること'
+      When call sx_num_is_nat0_base10_safe "2147483647"
+      The status should be success
+    End
+
+    It '10進の最大値+1（2147483648）を拒否すること'
+      When call sx_num_is_nat0_base10_safe "2147483648"
+      The status should be failure
+    End
+
+    It '10進のゼロ（0）を受理すること'
+      When call sx_num_is_nat0_base10_safe "0"
+      The status should be success
+    End
+
+    It '10進の最小値（-2147483648）を拒否すること'
+      When call sx_num_is_nat0_base10_safe "-2147483648"
+      The status should be failure
+    End
+
+    It '先行する0がある形式を拒否すること'
+      When call sx_num_is_nat0_base10_safe "01"
+      The status should be failure
+    End
+
+    It 'ゼロを複数桁で書いた形式を拒否すること'
+      When call sx_num_is_nat0_base10_safe "00"
+      The status should be failure
+    End
+
+    It '16進形式を拒否すること'
+      When call sx_num_is_nat0_base10_safe "0x10"
+      The status should be failure
+    End
+
+    It '空文字列を拒否すること'
+      When call sx_num_is_nat0_base10_safe ""
+      The status should be failure
+    End
+
+    It '引数なしで成功を返すこと'
+      When call sx_num_is_nat0_base10_safe
+      The status should be success
+    End
+
+    It '複数引数中の1件が不正な場合は拒否すること'
+      When call sx_num_is_nat0_base10_safe "1" "-2147483648" "2"
+      The status should be failure
+    End
+  End
+
+  Context '64ビット設定'
+    Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
+    Before 'sxtest_run SX_CFG_NUM_RANGE -- "sx_cfg_set NUM_RANGE=64"'
+    It '10進の64ビット最大値（9223372036854775807）を受理すること'
+      When call sx_num_is_nat0_base10_safe "9223372036854775807"
+      The status should be success
+    End
+
+    It '64ビットの最大値+1（9223372036854775808）を拒否すること'
+      When call sx_num_is_nat0_base10_safe "9223372036854775808"
+      The status should be failure
+    End
+
+    It '64ビットの最小値（-9223372036854775808）を拒否すること'
+      When call sx_num_is_nat0_base10_safe "-9223372036854775808"
+      The status should be failure
+    End
+  End
+
+  Context '128ビット設定'
+    Before 'sxtest_run SX_CFG_NUM_RANGE -- "sx_cfg_set NUM_RANGE=128"'
+    It '10進の128ビット最大値（170141183460469231731687303715884105727）を受理すること'
+      When call sx_num_is_nat0_base10_safe "170141183460469231731687303715884105727"
+      The status should be success
+    End
+
+    It '128ビットの最大値+1（170141183460469231731687303715884105728）を拒否すること'
+      When call sx_num_is_nat0_base10_safe "170141183460469231731687303715884105728"
+      The status should be failure
+    End
+
+    It '128ビットの最小値（-170141183460469231731687303715884105728）を拒否すること'
+      When call sx_num_is_nat0_base10_safe "-170141183460469231731687303715884105728"
+      The status should be failure
+    End
+  End
+
+  Context 'SKIP_CHK フラグ'
+    Before 'SX_CFG_SKIP_CHK=1'
+    It '引数の検証自体は行われること'
+      When call sx_num_is_nat0_base10_safe "abc"
+      The status should be failure
+    End
+
+    It '正常な引数では成功すること'
+      When call sx_num_is_nat0_base10_safe "2147483647"
+      The status should be success
+    End
+  End
+
+  Context '無効な設定（空または不正）'
+    Context '空の場合'
+      Before 'SX_CFG_NUM_RANGE='
+      It '設定エラーで失敗すること'
+        When call sx_num_is_nat0_base10_safe "1"
+        The status should equal 78
+      End
+    End
+
+    Context '非数値の場合'
+      Before 'SX_CFG_NUM_RANGE=abc'
+      It '設定エラーで失敗すること'
+        When call sx_num_is_nat0_base10_safe "1"
+        The status should equal 78
+      End
+    End
+
+    Context '未知のビット幅の場合'
+      Before 'SX_CFG_NUM_RANGE=9'
+      It '設定エラーで失敗すること'
+        When call sx_num_is_nat0_base10_safe "1"
+        The status should equal 78
+      End
+    End
+  End
+End
