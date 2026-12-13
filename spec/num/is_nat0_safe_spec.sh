@@ -22,6 +22,32 @@ Describe 'sx_num_is_nat0_safe'
     End
   End
 
+  Context '64ビット'
+    Before 'SX_CFG_NUM_RANGE=64'
+    It '64ビットの正の境界値を検証すること'
+      When call sx_num_is_nat0_safe "9223372036854775807" "0"
+      The status should be success
+    End
+
+    It '64ビットのオーバーフローを検出すること'
+      When call sx_num_is_nat0_safe "9223372036854775808"
+      The status should be failure
+    End
+  End
+
+  Context '128ビット'
+    Before 'SX_CFG_NUM_RANGE=128'
+    It '128ビットの正の境界値を検証すること'
+      When call sx_num_is_nat0_safe "170141183460469231731687303715884105727" "0"
+      The status should be success
+    End
+
+    It '128ビットのオーバーフローを検出すること'
+      When call sx_num_is_nat0_safe "170141183460469231731687303715884105728"
+      The status should be failure
+    End
+  End
+
   Context 'SKIP_CHK フラグ'
     Before 'SX_CFG_SKIP_CHK=1'
     It '引数の検証自体は行われること'
