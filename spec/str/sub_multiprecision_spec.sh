@@ -144,8 +144,8 @@ Describe 'sx_str_sub 多倍長対応'
 
     It '有限上限と省略上限を守ること'
       load_subject sx_str_sub
-      __sx_num_is_int_fit_dec() {
-        case "${#}:${2-}" in 2:5 | 2:6 | 3:5 | 3:6) return 1;; esac
+      __sx_num_is_int_base10_safe() {
+        case "${#}:${1-}" in 1:5 | 1:6 | 2:5 | 2:6) return 1;; esac
         return 0
       }
       __sx_num_add1_arith() { return 64; }
@@ -157,58 +157,7 @@ Describe 'sx_str_sub 多倍長対応'
     End
   End
 
-  Context '8bit範囲の最大文字列長の前後'
-    Parameters
-      126 a 0
-      127 a 0
-      128 a 0
-      128 '[a]' 1
-      126 a 2
-      127 a 2
-      128 a 2
-      128 '[a]' 3
-    End
 
-    It '元文字列長までカウンタを増やせること'
-      load_subject __sx_str_sub
-      sxtest_run str -- 'sx_str_rep "$@"' str a "$1"
-      sxtest_run expected -- 'sx_str_rep "$@"' expected X "$1"
-      # 公開設定の対象外である8bit幅を内部実装の境界検証に使う。
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      case "$1" in
-        128) __sx_num_add1_arith() { return 64; };;
-        *) __sx_num_add1_nat0() { return 64; };;
-      esac
-      case "$3" in 0 | 1) rep=X;; *) rep=cb_replace;; esac
-      When call __sx_str_sub res:cnt "$str" "$2" "$rep" '' "$3"
-      The status should be success
-      The variable res should equal "$expected"
-      The variable cnt should equal "'$1'"
-    End
-  End
-
-  Context '空パターンで8bit範囲の最大文字列長+1回置換'
-    Parameters
-      '' '' 0
-      -999999999999999999999999999999 '*' 1
-      '' '' 2
-      -9223372036854775808 '**' 3
-    End
-
-    It '両端を含む128回を多倍長経路で数えること'
-      load_subject __sx_str_sub
-      sxtest_run str -- 'sx_str_rep "$@"' str a 127
-      sxtest_run expected -- 'sx_str_rep "$@"' expected aX 127
-      expected="X${expected}"
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      __sx_num_add1_arith() { return 64; }
-      case "$3" in 0 | 1) rep=X;; *) rep=cb_replace;; esac
-      When call __sx_str_sub res:cnt "$str" "$2" "$rep" "$1" "$3"
-      The status should be success
-      The variable res should equal "$expected"
-      The variable cnt should equal "'128'"
-    End
-  End
 
   Context '多倍長経路でのコールバック中断'
     Parameters
@@ -224,8 +173,8 @@ Describe 'sx_str_sub 多倍長対応'
 
     It '失敗した回を数えず未処理の元文字列と終了状態を保持すること'
       load_subject sx_str_sub
-      __sx_num_is_int_fit_dec() {
-        case "${#}:${2-}" in 2:5 | 2:6 | 3:5 | 3:6) return 1;; esac
+      __sx_num_is_int_base10_safe() {
+        case "${#}:${1-}" in 1:5 | 1:6 | 2:5 | 2:6) return 1;; esac
         return 0
       }
       __sx_num_add1_arith() { return 64; }
@@ -251,8 +200,8 @@ Describe 'sx_str_sub 多倍長対応'
 
     It '内外で同じバインド先を使っても結果と回数を保持すること'
       load_subject sx_str_sub
-      __sx_num_is_int_fit_dec() {
-        case "${#}:${2-}" in 2:5 | 2:6 | 3:5 | 3:6) return 1;; esac
+      __sx_num_is_int_base10_safe() {
+        case "${#}:${1-}" in 1:5 | 1:6 | 2:5 | 2:6) return 1;; esac
         return 0
       }
       cb_outer() {

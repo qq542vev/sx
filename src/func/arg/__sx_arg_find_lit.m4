@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_arg_find_emit4 __sx_arg_find_emit16 __sx_arg_find_emit20 __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_fit_dec|])dnl
+M_REQUIRE([|__sx_arg_find_emit4 __sx_arg_find_emit16 __sx_arg_find_emit20 __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_base10_safe|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_find_lit - 引数リストから指定された値を探す（内部用: リテラル/glob照合）
@@ -36,7 +36,7 @@ __sx_arg_find_lit() {
 
 	shift 3
 
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${#}"; then
+	if __sx_num_is_int_base10_safe "${#}"; then
 		Q_type=arith
 	else
 		Q_type=nat0

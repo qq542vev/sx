@@ -22,7 +22,7 @@ Describe 'sx_arg_rfold -efu 環境検証'
 
     It '結果変数への再入でも逆順の添字と値を保持する'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_sub1_arith() { return 64; }
       inner_cb() { sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=${2}[${4}:${3}]"; }
       cb() { sx_arg_rfold "$1" inner_cb "${2}|${4}" "$3"; }
@@ -37,7 +37,7 @@ Describe 'sx_arg_rfold -efu 環境検証'
 
     It '非0のコールバック終了状態をそのまま返す'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       cb() { sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=discard"; return 77; }
       When run efu_run sx_arg_rfold res cb init a b
       The status should equal 77
@@ -45,7 +45,7 @@ Describe 'sx_arg_rfold -efu 環境検証'
 
     It '空リストでは数値経路を判定せず初期値を返す'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 64; }
+      __sx_num_is_int_base10_safe() { return 64; }
       res=''
       verify() {
         sx_arg_rfold res cb 'init value'

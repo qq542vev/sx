@@ -46,8 +46,8 @@ Describe 'sx_str_rfind'
 
 		It '算術経路を使わずに末尾から位置0まで検索できること'
 			# 巨大な文字列を作らず、rfind の経路判定を多倍長側に固定する。
-			__sx_num_is_int_fit_dec() {
-				case "${#}:${2-}" in 2:3) return 1;; esac
+			__sx_num_is_int_base10_safe() {
+				case "${#}:${1-}" in 1:3) return 1;; esac
 				return 0
 			}
 			__sx_num_sub_arith() { return 64; }
@@ -58,7 +58,7 @@ Describe 'sx_str_rfind'
 	End
 
 	It '多倍長経路でも空文字列の位置0を返すこと'
-		__sx_num_is_int_fit_dec() { return 1; }
+		__sx_num_is_int_base10_safe() { return 1; }
 		When call sx_str_rfind res '' ''
 		The status should be success
 		The variable res should equal '0:0'

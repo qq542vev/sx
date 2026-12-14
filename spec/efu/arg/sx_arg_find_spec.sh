@@ -70,7 +70,7 @@ Describe 'sx_arg_find -efu 環境検証'
     It '再入とバインド枯渇時も状態を保持する'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       __sx_num_is_nat0_safe() { return 0; }
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
       calls='' res='' nested_result=''
       inner_cb() { return 0; }
@@ -91,7 +91,7 @@ Describe 'sx_arg_find -efu 環境検証'
     It '全件不一致なら終了状態1を返す'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       __sx_num_is_nat0_safe() { return 0; }
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       cb() { return 77; }
       When run efu_run sx_arg_find res cb 2 ::: a b
       The status should equal 1
@@ -100,7 +100,7 @@ Describe 'sx_arg_find -efu 環境検証'
     It 'NOT 指定でも再入時に状態を保持する'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       __sx_num_is_nat0_safe() { return 0; }
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
       res='' nested_result=''
       inner_cb() { return 0; }

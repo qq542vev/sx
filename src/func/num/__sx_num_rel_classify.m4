@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_int_fit_dec|])dnl
+M_REQUIRE([|__sx_num_is_int_base10_safe|])dnl
 pushdef([|CLEANUP|])dnl
 ### __sx_num_rel_classify - 比較方式を分類する（内部用）
 ##
@@ -12,7 +12,7 @@ __sx_num_rel_classify() {
 		*.* | *[Ee]*) return 3;;
 	esac
 
-	__sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${1}" || return 2
+	__sx_num_is_int_base10_safe "${1}" || return 2
 
 	return 1
 }

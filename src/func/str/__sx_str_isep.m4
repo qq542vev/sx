@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE SX_SYS_NUM_MAX __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_fit_dec __sx_str_isep_cb __sx_str_isep_lit __sx_str_qm __sx_var_bind __sx_var_bind_init|])dnl
+M_REQUIRE([|SX_SYS_NUM_MAX __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_base10_safe __sx_str_isep_cb __sx_str_isep_lit __sx_str_qm __sx_var_bind __sx_var_bind_init|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_str_isep - 挿入方向・上限・数値経路とパターンを準備する（内部用）
@@ -33,7 +33,7 @@ __sx_str_isep() {
 	Q_abs="${4#[+-]}"
 	Q_dir=$((${4%%"${Q_abs}"}1 < 0))
 
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_len}" "${Q_abs}" && M_STR_NE([|"${Q_len}"|], [|"${SX_SYS_NUM_MAX}"|]); then
+	if __sx_num_is_int_base10_safe "${Q_len}" "${Q_abs}" && M_STR_NE([|"${Q_len}"|], [|"${SX_SYS_NUM_MAX}"|]); then
 		Q_type=arith
 	else
 		Q_type=nat0

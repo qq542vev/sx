@@ -538,8 +538,8 @@ c"
 
     It '小さな文字列で多倍長の比較・減算・余り処理を検証すること'
       # 初期の文字列長と回数だけを範囲外とし、下位演算は通常の小整数で処理する。
-      __sx_num_is_int_fit_dec() {
-        case "${2-}:${3-}" in 7:20) return 1;; esac
+      __sx_num_is_int_base10_safe() {
+        case "${1-}:${2-}" in 7:20) return 1;; esac
         return 0
       }
       When call sx_str_chunk res abcdefg "$1" 20 "$2"

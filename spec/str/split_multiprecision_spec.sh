@@ -251,7 +251,7 @@ Describe 'sx_str_split 多倍長対応'
     It '短い入力で多倍長経路を強制しても同じ結果になること'
       load_subject __sx_str_split
       native_calls=0
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       # shellcheck disable=SC2329
       __sx_num_sub1_arith() { native_calls=$((native_calls + 1)); return 64; }
       When call __sx_str_split res "$1" "$2" "$3" "$4"
@@ -302,117 +302,8 @@ Describe 'sx_str_split 多倍長対応'
     End
   End
 
-  Context '8bit範囲の空区切りの有限上限'
-    Parameters
-      126 0 126 0
-      127 0 127 0
-      128 0 0 128
-      126 2 126 0
-      127 2 127 0
-      128 2 0 128
-    End
 
-    It '文字数と等しい上限では文末を切らず、最大値までは通常の算術を使うこと'
-      load_subject __sx_str_split
-      sxtest_run str -- 'sx_str_rep "$@"' str A "$1"
-      case "$2" in
-        0)
-          sxtest_run expected -- 'sx_str_rep "$@"' expected "'A' " "$1"
-          expected="'' ${expected% }"
-          ;;
-        *)
-          count="$1"
-          count=$((count - 1))
-          sxtest_run expected -- 'sx_str_rep "$@"' expected "'A' '' " "$count"
-          expected="'' '' $expected'A'"
-          ;;
-      esac
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      native_calls=0 multiprecision_calls=0
-      # shellcheck disable=SC2329
-      __sx_num_sub1_arith() {
-        native_calls=$((native_calls + 1))
-        __sx_num_sub_nat0 "$1" "$2" 1
-      }
-      # shellcheck disable=SC2329
-      __sx_num_sub1_nat0() {
-        multiprecision_calls=$((multiprecision_calls + 1))
-        __sx_num_sub_nat0 "$1" "$2" 1
-      }
-      When call __sx_str_split res "$str" '' "$1" "$2"
-      The status should be success
-      The variable res should equal "$expected"
-      The variable native_calls should equal "$3"
-      The variable multiprecision_calls should equal "$4"
-    End
-  End
 
-  Context '8bit範囲の文字数と境界数'
-    Parameters
-      126 0
-      127 0
-      128 0
-      126 2
-      127 2
-      128 2
-    End
-
-    It '文字数+1が算術域を越えても全境界を分割すること'
-      load_subject __sx_str_split
-      str='' expected=''
-      sxtest_run str -- 'sx_str_rep "$@"' str A "$1"
-      case "$2" in
-        0)
-          sxtest_run expected -- 'sx_str_rep "$@"' expected "'A' " "$1"
-          expected="'' $expected''"
-          ;;
-        *)
-          sxtest_run expected -- 'sx_str_rep "$@"' expected "'A' '' " "$1"
-          expected="'' '' $expected''"
-          ;;
-      esac
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      native_calls=0
-      case "$1" in 127 | 128)
-        # shellcheck disable=SC2329
-        __sx_num_sub1_arith() { native_calls=$((native_calls + 1)); return 64; }
-      esac
-      When call __sx_str_split res "$str" '' 999999999999999999999999 "$2"
-      The status should be success
-      The variable res should equal "$expected"
-      The variable native_calls should equal 0
-    End
-  End
-
-  Context '8bit範囲の非空区切りの分割回数'
-    Parameters
-      127 1
-      128 1
-      129 1
-      127 -1
-      128 -1
-      129 -1
-    End
-
-    It '分割回数が最大値を越えても全要素を保持すること'
-      load_subject __sx_str_split
-      str='' expected=''
-      sxtest_run str -- 'sx_str_rep "$@"' str 'A:' "$1"
-      sxtest_run expected -- 'sx_str_rep "$@"' expected "'A' " "$1"
-      expected="$expected''"
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      native_calls=0
-      __sx_num_sub1_arith() { native_calls=$((native_calls + 1)); return 64; }
-      case "$2" in
-        1) set -- 999999999999999999999999;;
-        *) set -- -999999999999999999999999;;
-      esac
-      When call __sx_str_split res "$str" : "$1"
-      The status should be success
-      The variable res should equal "$expected"
-      The variable native_calls should equal 0
-    End
-  End
 
   Context '後方分割のパターン生成'
     Parameters

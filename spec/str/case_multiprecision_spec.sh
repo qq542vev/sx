@@ -73,9 +73,9 @@ Describe '命名規則・タイトルケース変換の多倍長対応'
     It '中間文字列を含め多倍長の回数・位置演算で変換すること'
       load_subject "$1"
       # 入力と中間文字列の長さだけを範囲外とし、下位演算の実装は維持する。
-      __sx_num_is_int_fit_dec() {
-        case "${#}:${2-}" in
-          2:9 | 2:10 | 2:11 | 2:12 | 5:9 | 5:10 | 5:11 | 5:12) return 1;;
+      __sx_num_is_int_base10_safe() {
+        case "${#}:${1-}" in
+          1:9 | 1:10 | 1:11 | 1:12 | 4:9 | 4:10 | 4:11 | 4:12) return 1;;
         esac
         return 0
       }
@@ -87,83 +87,7 @@ Describe '命名規則・タイトルケース変換の多倍長対応'
     End
   End
 
-  Context '8bit範囲の最大文字列長の前後'
-    Parameters
-      __sx_str_words 126
-      __sx_str_words 127
-      __sx_str_words 128
-      __sx_str_title 126
-      __sx_str_title 127
-      __sx_str_title 128
-      __sx_str_camel 126
-      __sx_str_camel 127
-      __sx_str_camel 128
-      __sx_str_pascal 126
-      __sx_str_pascal 127
-      __sx_str_pascal 128
-    End
 
-    It '前置文字や単語境界を加えた中間文字列も処理できること'
-      load_subject "$1"
-      str='' expected=''
-      sxtest_run str -- 'sx_str_rep "$@"' str A "$2"
-      sxtest_run expected -- 'sx_str_rep "$@"' expected a "$2"
-      case "$1" in
-        __sx_str_title | __sx_str_pascal) expected="A${expected#?}";;
-      esac
-      # 公開設定の対象外である8bit幅を内部実装の境界検証に使う。
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      When call "$1" res "$str"
-      The status should be success
-      The variable res should equal "$expected"
-    End
-  End
-
-  Context '8bit範囲の最大変換回数の前後'
-    Parameters
-      __sx_str_words 126
-      __sx_str_words 127
-      __sx_str_words 128
-      __sx_str_title 126
-      __sx_str_title 127
-      __sx_str_title 128
-      __sx_str_camel 126
-      __sx_str_camel 127
-      __sx_str_camel 128
-      __sx_str_pascal 126
-      __sx_str_pascal 127
-      __sx_str_pascal 128
-    End
-
-    It '全単語を変換して回数カウンタの境界を越えられること'
-      load_subject "$1"
-      str='' expected=''
-      case "$1" in
-        __sx_str_words | __sx_str_title) sxtest_run str -- 'sx_str_rep "$@"' str aB_ "$2";;
-        *) sxtest_run str -- 'sx_str_rep "$@"' str A_ "$2";;
-      esac
-      case "$1" in
-        __sx_str_words)
-          sxtest_run expected -- 'sx_str_rep "$@"' expected 'a b ' "$2"
-          expected="${expected% }"
-          ;;
-        __sx_str_title) sxtest_run expected -- 'sx_str_rep "$@"' expected Ab_ "$2";;
-        __sx_str_camel)
-          sxtest_run expected -- 'sx_str_rep "$@"' expected A "$2"
-          expected="a${expected#?}"
-          ;;
-        __sx_str_pascal) sxtest_run expected -- 'sx_str_rep "$@"' expected A "$2";;
-      esac
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      case "$1" in
-        __sx_str_title) set -- "$1" res "$str" _;;
-        *) set -- "$1" res "$str";;
-      esac
-      When call "$@"
-      The status should be success
-      The variable res should equal "$expected"
-    End
-  End
 
   It 'title は英字の区切り文字を保持し、次の単語を大文字化すること'
     load_subject sx_str_title

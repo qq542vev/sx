@@ -19,7 +19,7 @@ Describe 'sx_arg_rquote -efu 環境検証'
 
     It '空要素を保持して逆順に取得しバインド枯渇時に終了する'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_sub1_arith() { return 64; }
       res=''
       verify() {
@@ -33,7 +33,7 @@ Describe 'sx_arg_rquote -efu 環境検証'
 
     It '空入力では結果を初期化して成功する'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 64; }
+      __sx_num_is_int_base10_safe() { return 64; }
       __sx_num_sub1_arith() { return 64; }
       __sx_num_sub1_nat0() { return 64; }
       res=old

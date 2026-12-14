@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE SX_CFG_SEP __sx_arg_quote __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_divceil_nat0 __sx_num_is_int_fit_dec __sx_num_mul_nat0 __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_arith __sx_num_sub_nat0 __sx_str_sub __sx_var_bind __sx_var_bind_init|])dnl
+M_REQUIRE([|SX_CFG_SEP __sx_arg_quote __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_divceil_nat0 __sx_num_is_int_base10_safe __sx_num_mul_nat0 __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_arith __sx_num_sub_nat0 __sx_str_sub __sx_var_bind __sx_var_bind_init|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_resize - 引数リストをリサイズする（内部用）
@@ -69,7 +69,7 @@ __sx_arg_resize() {
 		done
 	esac
 	Q_type=nat0
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_total}" "${Q_outer}" "${Q_block}" "${#}"; then
+	if __sx_num_is_int_base10_safe "${Q_total}" "${Q_outer}" "${Q_block}" "${#}"; then
 		Q_type=arith
 	fi
 	Q_left=0

@@ -26,7 +26,7 @@ Describe 'sx_arg_find 多倍長対応'
       nat0)
         # フラグ検証からの範囲判定を分離し、検索の経路だけを切り替える。
         __sx_num_is_nat0_safe() { return 0; }
-        __sx_num_is_int_fit_dec() { return 1; }
+        __sx_num_is_int_base10_safe() { return 1; }
         __sx_num_add1_arith() { return 64; }
         ;;
     esac
@@ -114,8 +114,8 @@ Describe 'sx_arg_find 多倍長対応'
 
   It '再入呼び出しが別の数値経路を選んでも外側の経路を保持する'
     load_subject sx_arg_find
-    __sx_num_is_int_fit_dec() {
-      case "${#}:${2-}" in 2:7) return 1;; esac
+    __sx_num_is_int_base10_safe() {
+      case "${#}:${1-}" in 1:7) return 1;; esac
       return 0
     }
     calls=
@@ -165,7 +165,7 @@ Describe 'sx_arg_find 多倍長対応'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       fit_called=0 called=0 res=old
       __sx_num_is_nat0_safe() { return 0; }
-      __sx_num_is_int_fit_dec() { fit_called=1; return 1; }
+      __sx_num_is_int_base10_safe() { fit_called=1; return 1; }
       cb() { called=1; }
       case "$2" in '') set -- '' ::: a b;; *) set -- res cb 2 :::;; esac
       When call sx_arg_find "$@"
@@ -250,40 +250,4 @@ Describe 'sx_arg_find 多倍長対応'
     End
   End
 
-  Context '8bit範囲の境界'
-    Parameters:matrix
-      124 127 128
-      0 1 2
-    End
-
-    It '算術域の前後で最後の添字と一致数まで更新する'
-      load_subject __sx_arg_find
-      expected_idx="$1" flags="$2"
-      expected_count=$((expected_idx - 1))
-      args=
-      sxtest_run args -- 'sx_str_rep "$@"' args "'x' " "$expected_idx"
-      eval "set -- $args"
-      expected='' idx=0
-      while [ "$idx" -lt "$expected_idx" ]; do
-        idx=$((idx + 1))
-        expected="${expected}${expected:+ }${idx}"
-      done
-      # 公開設定の対象外である8bit幅を内部実装の境界検証に使う。
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      case "${expected_idx}:${flags}" in
-        124:* | 127:*) __sx_num_add1_nat0() { return 64; };;
-        *) __sx_num_add1_arith() { return 64; };;
-      esac
-      last_idx=0 last_count=0
-      cb() { last_idx="$2"; last_count="$3"; }
-      case "$flags" in 2) target=cb;; *) target=x;; esac
-      When call __sx_arg_find res "$target" "$flags" ::: "$@"
-      The status should be success
-      The variable res should equal "$expected"
-      case "$flags" in 2)
-        The variable last_idx should equal "$expected_idx"
-        The variable last_count should equal "$expected_count"
-      esac
-    End
-  End
 End

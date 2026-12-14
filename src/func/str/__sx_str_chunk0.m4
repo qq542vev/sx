@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_fit_dec __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_arith __sx_num_sub_nat0 __sx_str_qm __sx_var_bind __sx_var_bind_init|])dnl
+M_REQUIRE([|__sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_base10_safe __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_arith __sx_num_sub_nat0 __sx_str_qm __sx_var_bind __sx_var_bind_init|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_str_chunk0 - 基準方向を指定して文字列を一定の長さで区切る（内部用）
@@ -32,7 +32,7 @@ __sx_str_chunk0() {
 	Q_flg="${5:-0}"
 	Q_dir="${6}"
 
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_len}" ${Q_lim:+"${Q_lim}"}; then
+	if __sx_num_is_int_base10_safe "${Q_len}" ${Q_lim:+"${Q_lim}"}; then
 		Q_type=arith
 	else
 		Q_type=nat0
@@ -51,7 +51,7 @@ __sx_str_chunk0() {
 		esac
 
 		case "${Q_type}" in arith)
-			__sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_abs}" || Q_type=nat0
+			__sx_num_is_int_base10_safe "${Q_abs}" || Q_type=nat0
 		esac
 
 		Q_qm=

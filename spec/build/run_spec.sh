@@ -242,10 +242,10 @@ diagnostic'
     End
   End
 
-  It '内部境界試験用の設定値を公開APIで再検査せず復元すること'
-    When call sxtest_run SX_CFG_NUM_RANGE -- '__sx_cfg_set NUM_RANGE=8'
+  It '内部セッタで設定した値が復元されること'
+    When call sxtest_run SX_CFG_NUM_RANGE -- '__sx_cfg_set NUM_RANGE=64'
     The status should be success
-    The variable SX_CFG_NUM_RANGE should equal 8
+    The variable SX_CFG_NUM_RANGE should equal 64
     The stdout should equal ''
     The stderr should equal ''
   End

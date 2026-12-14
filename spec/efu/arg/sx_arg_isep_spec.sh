@@ -21,7 +21,7 @@ Describe 'sx_arg_isep -efu 環境検証'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       direction="$2" res=''
       __sx_num_is_nat0_safe() { return 0; }
-      __sx_num_is_int_fit_dec() { case "$#" in 2) return 0;; *) return 1;; esac; }
+      __sx_num_is_int_base10_safe() { case "$#" in 1) return 0;; *) return 1;; esac; }
       __sx_num_add1_arith() { return 64; }
       __sx_num_sub1_arith() { return 64; }
       cb() { case "$3" in 2) sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=${2}:${3}:${4}";; *) unset "$1";; esac; }

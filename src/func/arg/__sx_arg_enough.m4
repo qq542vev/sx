@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE SX_CFG_SEP __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_fit_dec __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_nat0|])dnl
+M_REQUIRE([|SX_CFG_SEP __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_base10_safe __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_nat0|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_enough - 引数リストから callback の条件を満たす要素が指定数以上あるか確認する（内部用）
@@ -64,7 +64,7 @@ __sx_arg_enough() {
 		return 1
 	esac
 
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_left}" "${Q_need}"; then
+	if __sx_num_is_int_base10_safe "${Q_left}" "${Q_need}"; then
 		Q_type=arith
 	else
 		Q_type=nat0

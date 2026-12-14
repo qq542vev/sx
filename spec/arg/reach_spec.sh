@@ -144,7 +144,7 @@ Describe 'sx_arg_reach'
           case "$1" in
             arith) __sx_num_sub1_nat0() { return 64; };;
             nat0)
-              __sx_num_is_int_fit_dec() { return 1; }
+              __sx_num_is_int_base10_safe() { return 1; }
               __sx_num_add1_arith() { return 64; }
               ;;
           esac
@@ -159,8 +159,8 @@ Describe 'sx_arg_reach'
 
       It '再入呼び出しが別の数値経路を選んでも外側の経路を保持する'
         load_subject sx_arg_reach
-        __sx_num_is_int_fit_dec() {
-          case "${#}:${2-}" in 2:10) return 1;; esac
+        __sx_num_is_int_base10_safe() {
+          case "${#}:${1-}" in 1:10) return 1;; esac
           return 0
         }
         result=''
@@ -173,36 +173,6 @@ Describe 'sx_arg_reach'
     End
   End
 
-  Context '8bit範囲の境界'
-    Parameters
-      126
-      127
-      128
-    End
-
-    It '算術域の前後で全要素を処理し末尾から元の添字を渡す'
-      load_subject __sx_arg_reach
-      count="$1"
-      args=
-      sxtest_run args -- 'sx_str_rep "$@"' args "'x' " "$count"
-      expected=
-      sxtest_run expected -- 'sx_str_rep "$@"' expected x "$count"
-      eval "set -- $args"
-      # 公開設定の対象外である8bit幅を内部実装の境界検証に使う。
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      result='' first_idx=0 last_idx=0
-      cb() {
-        case "$first_idx" in 0) first_idx="$2";; esac
-        result="${result}${1}"
-        last_idx="$2"
-      }
-      When call __sx_arg_reach cb "$@"
-      The status should be success
-      The variable result should equal "$expected"
-      The variable first_idx should equal "$count"
-      The variable last_idx should equal 1
-    End
-  End
 
   Describe '内部関数 (__sx_arg_reach)'
     It '__sx_arg_reach が正しく動作すること'

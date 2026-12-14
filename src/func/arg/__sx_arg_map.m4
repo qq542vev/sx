@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_fit_dec __sx_var_bind_init __sx_var_ubind|])dnl
+M_REQUIRE([|__sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_base10_safe __sx_var_bind_init __sx_var_ubind|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_map - 引数リストの各要素にコールバック関数を適用する（内部用）
@@ -32,7 +32,7 @@ __sx_arg_map() {
 	shift 2
 
 	# $1: 添字、$2: 数値経路、$3: 残りのバインド、$4: コールバック、$5: 現在の値
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${#}"; then
+	if __sx_num_is_int_base10_safe "${#}"; then
 		Q_type=arith
 	else
 		Q_type=nat0

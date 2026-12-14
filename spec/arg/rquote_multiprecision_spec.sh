@@ -24,7 +24,7 @@ Describe 'sx_arg_rquote 多倍長対応'
     case "$1" in
       arith) __sx_num_sub1_nat0() { return 64; };;
       nat0)
-        __sx_num_is_int_fit_dec() { return 1; }
+        __sx_num_is_int_base10_safe() { return 1; }
         __sx_num_sub1_arith() { return 64; }
         ;;
     esac
@@ -93,7 +93,7 @@ Describe 'sx_arg_rquote 多倍長対応'
       load_subject sx_arg_rquote
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       bind="$2" res=old fit_called=0
-      __sx_num_is_int_fit_dec() { fit_called=1; return 1; }
+      __sx_num_is_int_base10_safe() { fit_called=1; return 1; }
       __sx_num_sub1_arith() { return 64; }
       __sx_num_sub1_nat0() { return 64; }
       case "$bind" in '') expected=old; set -- '' a b;; *) expected=''; set -- res;; esac
@@ -111,34 +111,6 @@ Describe 'sx_arg_rquote 多倍長対応'
     The variable res should equal "'d' ''"
   End
 
-  Context '8bit範囲の境界'
-    Parameters
-      99
-      100
-      127
-      128
-    End
-
-    It '算術域の前後と桁の借りで全要素を逆順に取得する'
-      load_subject __sx_arg_rquote
-      count="$1" idx=0 expected=''
-      set --
-      while [ "$idx" -lt "$count" ]; do
-        idx=$((idx + 1))
-        set -- "$@" "value$idx"
-        expected="'value$idx'${expected:+ }${expected}"
-      done
-      # 公開設定の対象外である8bit幅を内部実装の境界検証に使う。
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      case "$count" in
-        128) __sx_num_sub1_arith() { return 64; };;
-        *) __sx_num_sub1_nat0() { return 64; };;
-      esac
-      When call __sx_arg_rquote res "$@"
-      The status should be success
-      The variable res should equal "$expected"
-    End
-  End
 
   It '不正な数値範囲設定は引き続き拒否する'
     load_subject sx_arg_rquote

@@ -25,7 +25,7 @@ Describe 'sx_arg_map'
     case "$1" in
       arith) __sx_num_add1_nat0() { return 64; };;
       nat0)
-        __sx_num_is_int_fit_dec() { return 1; }
+        __sx_num_is_int_base10_safe() { return 1; }
         __sx_num_add1_arith() { return 64; }
         ;;
     esac
@@ -114,8 +114,8 @@ Describe 'sx_arg_map'
   It '再入呼び出しが別の数値経路を選んでも外側の経路を保持する'
     load_subject sx_arg_map
     # 外側は5引数で多倍長、内側は3引数で算術を選ぶ。
-    __sx_num_is_int_fit_dec() {
-      case "${#}:${2-}" in 2:5) return 1;; esac
+    __sx_num_is_int_base10_safe() {
+      case "${#}:${1-}" in 1:5) return 1;; esac
       return 0
     }
     inner_cb() { sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=${3}:${2}"; }
@@ -130,38 +130,11 @@ Describe 'sx_arg_map'
     The variable res should equal '(1:1:ax) (2:1:bx) (3:1:cx)'
   End
 
-  Context '8bit範囲の境界'
-    Parameters
-      125
-      126
-      127
-      128
-    End
-
-    It '算術域の前後で全要素を変換し最後の添字を渡す'
-      load_subject __sx_arg_map
-      expected_idx="$1"
-      args=
-      sxtest_run args -- 'sx_str_rep "$@"' args "'x' " "$expected_idx"
-      expected=
-      sxtest_run expected -- 'sx_str_rep "$@"' expected 'x ' "$expected_idx"
-      expected="${expected% }"
-      eval "set -- $args"
-      # 公開設定の対象外である8bit幅を内部実装の境界検証に使う。
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      last_idx=0
-      cb() { sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=${2}"; last_idx="$3"; }
-      When call __sx_arg_map res cb "$@"
-      The status should be success
-      The variable res should equal "$expected"
-      The variable last_idx should equal "$expected_idx"
-    End
-  End
 
   It '空リストでは数値経路を判定せず結果を初期化する'
     load_subject sx_arg_map
     fit_called=0 called=0 res=old
-    __sx_num_is_int_fit_dec() { fit_called=1; return 1; }
+    __sx_num_is_int_base10_safe() { fit_called=1; return 1; }
     cb() { called=1; }
     When call sx_arg_map res cb
     The status should be success

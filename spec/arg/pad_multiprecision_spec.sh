@@ -28,7 +28,7 @@ Describe 'sx_arg_pad 多倍長対応'
       nat0)
         # フラグ検証からの範囲判定を分離し、処理の経路だけを切り替える。
         __sx_num_is_int_safe() { return 0; }
-        __sx_num_is_int_fit_dec() { return 1; }
+        __sx_num_is_int_base10_safe() { return 1; }
         __sx_num_add1_arith() { return 64; }
         __sx_num_sub1_arith() { return 64; }
         ;;
@@ -166,8 +166,8 @@ Describe 'sx_arg_pad 多倍長対応'
 
   It '再入呼び出しが別の数値経路を選んでも外側のカウンタを保持する'
     load_subject sx_arg_pad
-    __sx_num_is_int_fit_dec() {
-      case "${#}:${2-}:${3-}" in 3:4:2) return 1;; esac
+    __sx_num_is_int_base10_safe() {
+      case "${#}:${1-}:${2-}" in 2:4:2) return 1;; esac
       return 0
     }
     calls=''
@@ -299,91 +299,6 @@ Describe 'sx_arg_pad 多倍長対応'
     End
   End
 
-  Context '8bit範囲の境界'
-    Parameters:matrix
-      127 128 129
-      left right
-      0 1
-    End
 
-    It '算術域の前後で末尾の余分な加算をせず全スロットを埋める'
-      load_subject __sx_arg_pad
-      count="$1" side="$2" flag="$3" expected='' idx=0
-      while [ "$idx" -lt "$count" ]; do
-        idx=$((idx + 1))
-        expected="${expected}${expected:+ }'p'"
-      done
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      case "$count" in
-        127) __sx_num_add1_nat0() { return 64; }; __sx_num_sub1_nat0() { return 64; };;
-        *) __sx_num_add1_arith() { return 64; }; __sx_num_sub1_arith() { return 64; };;
-      esac
-      last_idx=0 last_cnt=0 last_skip=0
-      cb() { last_idx="$2"; last_cnt="$3"; last_skip="$4"; sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=p"; }
-      case "$side" in left) len="-$count";; *) len="$count";; esac
-      case "$flag" in 0) val=p;; *) val=cb;; esac
-      When call __sx_arg_pad res "$len" "$val" "$flag" :::
-      The status should be success
-      The variable res should equal "$expected"
-      case "$flag" in 1)
-        The variable last_idx should equal "$count"
-        The variable last_cnt should equal "$count"
-        The variable last_skip should equal 0
-      esac
-    End
-  End
 
-  Context '元の個数が算術域の上端付近'
-    Parameters:matrix
-      127 128
-      left right
-    End
-
-    It '元の値を保持し必要な場合だけ1スロットを追加する'
-      load_subject __sx_arg_pad
-      count="$1" side="$2" expected='' idx=0
-      set --
-      while [ "$idx" -lt "$count" ]; do
-        idx=$((idx + 1))
-        set -- "$@" a
-        expected="${expected}${expected:+ }'a'"
-      done
-      case "$count:$side" in
-        127:left) len=-128 expected="'p' $expected" expected_calls=1 expected_idx=1;;
-        127:right) len=128 expected="$expected 'p'" expected_calls=1 expected_idx=128;;
-        128:left) len=-127 expected_calls=0 expected_idx=0;;
-        128:right) len=127 expected_calls=0 expected_idx=0;;
-      esac
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      __sx_num_add1_arith() { return 64; }
-      __sx_num_sub1_arith() { return 64; }
-      calls=0 last_idx=0
-      cb() { calls=$((calls + 1)); last_idx="$2"; sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=p"; }
-      When call __sx_arg_pad res "$len" cb 1 ::: "$@"
-      The status should be success
-      The variable res should equal "$expected"
-      The variable calls should equal "$expected_calls"
-      The variable last_idx should equal "$expected_idx"
-    End
-  End
-
-  Context 'スキップ数が算術域を超える場合'
-    Parameters
-      # shellcheck disable=SC2215
-      -129
-      129
-    End
-
-    It 'スキップ数128とスロット番号129を正しく渡す'
-      load_subject __sx_arg_pad
-      len="$1"
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      __sx_num_add1_arith() { return 64; }
-      __sx_num_sub1_arith() { return 64; }
-      cb() { case "$3" in 129) sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=${2}:${3}:${4}";; *) unset "$1";; esac; }
-      When call __sx_arg_pad res "$len" cb 1 :::
-      The status should be success
-      The variable res should equal "'1:129:128'"
-    End
-  End
 End

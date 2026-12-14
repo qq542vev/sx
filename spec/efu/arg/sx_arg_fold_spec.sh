@@ -17,7 +17,7 @@ Describe 'sx_arg_fold -efu 環境検証'
 
     It '検証の有無によらず-efu下で全要素を畳み込む'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
       When run efu_run sx_arg_fold res cb_sum 0 1 2 3
       The status should be success
@@ -25,7 +25,7 @@ Describe 'sx_arg_fold -efu 環境検証'
 
     It '-efu下でコールバックの失敗ステータスを返す'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
       cb() {
         case "$4" in 2) return 77;; esac
@@ -37,7 +37,7 @@ Describe 'sx_arg_fold -efu 環境検証'
 
     It '-efu下で結果変数への再入呼び出しを扱う'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
       inner_cb() { sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=${2}${3}"; }
       outer_cb() { sx_arg_fold "$1" inner_cb "$2" "$3" x; }

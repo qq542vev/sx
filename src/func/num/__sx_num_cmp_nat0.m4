@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE SX_SYS_NUM_QM __sx_num_cmp_arith __sx_num_is_int_fit_dec|])dnl
+M_REQUIRE([|SX_SYS_NUM_QM __sx_num_cmp_arith __sx_num_is_int_base10_safe|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_cmp_nat0 - 符号なし10進整数文字列を比較する（内部用）
@@ -38,7 +38,7 @@ __sx_num_cmp_nat0() {
 	__sx_num_cmp_arith "1${1}" "1${2}" || return
 	esac
 
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_l}" "${Q_r}"; then
+	if __sx_num_is_int_base10_safe "${Q_l}" "${Q_r}"; then
 		__sx_num_cmp_arith "${Q_l}" "${Q_r}"
 	else
 		__sx_num_cmp_nat0 "${Q_l}" "${Q_r}"

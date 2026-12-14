@@ -27,7 +27,7 @@ Describe 'sx_arg_enough 多倍長対応'
         __sx_num_sub1_nat0() { return 64; }
         ;;
       nat0)
-        __sx_num_is_int_fit_dec() { return 1; }
+        __sx_num_is_int_base10_safe() { return 1; }
         __sx_num_add1_arith() { return 64; }
         __sx_num_sub1_arith() { return 64; }
         ;;
@@ -120,8 +120,8 @@ Describe 'sx_arg_enough 多倍長対応'
 
   It '再入呼び出しが別の数値経路を選んでも外側の経路を保持する'
     load_subject sx_arg_enough
-    __sx_num_is_int_fit_dec() {
-      case "${#}:${2-}:${3-}" in 3:4:2) return 1;; esac
+    __sx_num_is_int_base10_safe() {
+      case "${#}:${1-}:${2-}" in 2:4:2) return 1;; esac
       return 0
     }
     calls=''
@@ -147,7 +147,7 @@ Describe 'sx_arg_enough 多倍長対応'
       load_subject sx_arg_enough
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       fit_called=0 called=0
-      __sx_num_is_int_fit_dec() { fit_called=1; return 1; }
+      __sx_num_is_int_base10_safe() { fit_called=1; return 1; }
       cb() { called=1; }
       When call sx_arg_enough cb 0 ::: a b
       The status should be success
@@ -166,7 +166,7 @@ Describe 'sx_arg_enough 多倍長対応'
       load_subject sx_arg_enough
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       fit_called=0 called=0
-      __sx_num_is_int_fit_dec() { fit_called=1; return 1; }
+      __sx_num_is_int_base10_safe() { fit_called=1; return 1; }
       cb() { called=1; }
       When call sx_arg_enough cb 1 :::
       The status should equal 1
@@ -332,52 +332,4 @@ Describe 'sx_arg_enough 多倍長対応'
     End
   End
 
-  Context '8bit範囲の境界'
-    Parameters
-      127 127 0 127 arith
-      128 128 0 128 nat0
-      127 128 1 0 nat0
-      128 127 0 127 nat0
-      128 default 0 128 nat0
-      127 -1 0 126 arith
-      128 -1 0 127 nat0
-      127 -126 0 1 arith
-      128 -127 0 1 nat0
-      128 -128 0 0 nat0
-      128 -129 0 0 nat0
-    End
-
-    It '算術域の前後で正しい添字と必要数で短絡終了する'
-      load_subject __sx_arg_enough
-      count="$1" need="$2" expected_status="$3" expected_calls="$4" path="$5"
-      idx=0
-      set --
-      while [ "$idx" -lt "$count" ]; do
-        idx=$((idx + 1))
-        set -- "$@" x
-      done
-      # 公開設定の対象外である8bit幅を内部実装の境界検証に使う。
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      case "$path" in
-        arith)
-          __sx_num_add1_nat0() { return 64; }
-          __sx_num_sub1_nat0() { return 64; }
-          ;;
-        nat0)
-          __sx_num_add1_arith() { return 64; }
-          __sx_num_sub1_arith() { return 64; }
-          ;;
-      esac
-      calls=0 last_idx=0
-      cb() { calls=$((calls + 1)); last_idx="$2"; return 0; }
-      case "$need" in
-        default) set -- cb "$@";;
-        *) set -- cb "$need" ::: "$@";;
-      esac
-      When call __sx_arg_enough "$@"
-      The status should equal "$expected_status"
-      The variable calls should equal "$expected_calls"
-      The variable last_idx should equal "$expected_calls"
-    End
-  End
 End

@@ -14,9 +14,9 @@ Describe 'sx_str_pascal -efu 環境検証'
   End
 
   It '多倍長経路を -efu 下で検査省略の有無によらず処理できること'
-    __sx_num_is_int_fit_dec() {
-      case "${#}:${2-}" in
-        2:9 | 2:10 | 2:11 | 2:12 | 5:9 | 5:10 | 5:11 | 5:12) return 1;;
+    __sx_num_is_int_base10_safe() {
+      case "${#}:${1-}" in
+        1:9 | 1:10 | 1:11 | 1:12 | 4:9 | 4:10 | 4:11 | 4:12) return 1;;
       esac
       return 0
     }

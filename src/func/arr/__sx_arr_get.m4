@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_arr_bind __sx_arr_bind_commit __sx_arr_to_int __sx_num_add_nat0 __sx_num_cmp_nat0 __sx_num_divmod_nat0 __sx_num_is_int_fit_dec __sx_num_sub1_nat0 __sx_num_sub_int __sx_num_sub_nat0 __sx_var_to_ebind|])dnl
+M_REQUIRE([|__sx_arr_bind __sx_arr_bind_commit __sx_arr_to_int __sx_num_add_nat0 __sx_num_cmp_nat0 __sx_num_divmod_nat0 __sx_num_is_int_base10_safe __sx_num_sub1_nat0 __sx_num_sub_int __sx_num_sub_nat0 __sx_var_to_ebind|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arr_get - 配列から指定要素を順序保持で切り出す（内部用）
@@ -95,7 +95,7 @@ __sx_arr_get() {
 
 					# 高速経路は「配列長・始点・終点・刻みがすべて算術域に収まる」場合だけ使える。
 					# MIN の絶対値は算術域外のため fit 不適合で低速へ回る。
-					if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_len}" "${Q_s}" "${Q_e}" "${Q_t}"; then
+					if __sx_num_is_int_base10_safe "${Q_len}" "${Q_s}" "${Q_e}" "${Q_t}"; then
 						# 始点が len-1 より大きい（定義域より手前）なら、定義域内で
 						# 始点と等しい剰余を持つ最大の値へ引き戻す。
 						# 差分・剰余・加算はいずれも算術域内に収まる。
@@ -179,7 +179,7 @@ __sx_arr_get() {
 					esac
 
 					# 増加方向（t>0）。配列長を含む全値が算術域に収まる場合だけ高速経路を使う。
-					if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_len}" "${Q_s}" "${Q_e}" "${Q_t}"; then
+					if __sx_num_is_int_base10_safe "${Q_len}" "${Q_s}" "${Q_e}" "${Q_t}"; then
 						# 始点が負なら、0 以上で始点と等しい剰余を持つ最小の値へ引き戻す。
 						# クランプは始点の絶対値が MIN で反転できないよう、先に 1 を足してから
 						# 負剰余を加算する（中間溢れ防止）。

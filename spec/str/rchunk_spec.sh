@@ -88,8 +88,8 @@ Describe 'sx_str_rchunk'
     End
 
     It '文字列長が範囲外でも予約分を含めて後方から格納すること'
-      __sx_num_is_int_fit_dec() {
-        case "${#}:${2-}:${3-}" in 3:7:20) return 1;; esac
+      __sx_num_is_int_base10_safe() {
+        case "${#}:${1-}:${2-}" in 2:7:20) return 1;; esac
         return 0
       }
       When call sx_str_rchunk res abcdefg "$1" 20

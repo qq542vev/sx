@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE SX_NUM_QM_1 SX_NUM_QM_10 SX_NUM_QM_11 SX_NUM_QM_12 SX_NUM_QM_13 SX_NUM_QM_14 SX_NUM_QM_15 SX_NUM_QM_16 SX_NUM_QM_17 SX_NUM_QM_18 SX_NUM_QM_19 SX_NUM_QM_2 SX_NUM_QM_20 SX_NUM_QM_21 SX_NUM_QM_22 SX_NUM_QM_23 SX_NUM_QM_24 SX_NUM_QM_25 SX_NUM_QM_26 SX_NUM_QM_27 SX_NUM_QM_28 SX_NUM_QM_29 SX_NUM_QM_3 SX_NUM_QM_30 SX_NUM_QM_31 SX_NUM_QM_32 SX_NUM_QM_33 SX_NUM_QM_34 SX_NUM_QM_35 SX_NUM_QM_36 SX_NUM_QM_37 SX_NUM_QM_4 SX_NUM_QM_5 SX_NUM_QM_6 SX_NUM_QM_7 SX_NUM_QM_8 SX_NUM_QM_9 SX_NUM_ZR_1 SX_NUM_ZR_10 SX_NUM_ZR_11 SX_NUM_ZR_12 SX_NUM_ZR_13 SX_NUM_ZR_14 SX_NUM_ZR_15 SX_NUM_ZR_16 SX_NUM_ZR_17 SX_NUM_ZR_18 SX_NUM_ZR_19 SX_NUM_ZR_2 SX_NUM_ZR_20 SX_NUM_ZR_21 SX_NUM_ZR_22 SX_NUM_ZR_23 SX_NUM_ZR_24 SX_NUM_ZR_25 SX_NUM_ZR_26 SX_NUM_ZR_27 SX_NUM_ZR_28 SX_NUM_ZR_29 SX_NUM_ZR_3 SX_NUM_ZR_30 SX_NUM_ZR_31 SX_NUM_ZR_32 SX_NUM_ZR_33 SX_NUM_ZR_34 SX_NUM_ZR_35 SX_NUM_ZR_36 SX_NUM_ZR_37 SX_NUM_ZR_4 SX_NUM_ZR_5 SX_NUM_ZR_6 SX_NUM_ZR_7 SX_NUM_ZR_8 SX_NUM_ZR_9 SX_SYS_NUM_WLEN SX_SYS_NUM_ZR __sx_num_add1_nat0 __sx_num_cmp_nat0 __sx_num_is_int_fit_dec __sx_str_qm __sx_var_bind_init __sx_var_ubind|])dnl
+M_REQUIRE([|SX_NUM_QM_1 SX_NUM_QM_10 SX_NUM_QM_11 SX_NUM_QM_12 SX_NUM_QM_13 SX_NUM_QM_14 SX_NUM_QM_15 SX_NUM_QM_16 SX_NUM_QM_17 SX_NUM_QM_18 SX_NUM_QM_19 SX_NUM_QM_2 SX_NUM_QM_20 SX_NUM_QM_21 SX_NUM_QM_22 SX_NUM_QM_23 SX_NUM_QM_24 SX_NUM_QM_25 SX_NUM_QM_26 SX_NUM_QM_27 SX_NUM_QM_28 SX_NUM_QM_29 SX_NUM_QM_3 SX_NUM_QM_30 SX_NUM_QM_31 SX_NUM_QM_32 SX_NUM_QM_33 SX_NUM_QM_34 SX_NUM_QM_35 SX_NUM_QM_36 SX_NUM_QM_37 SX_NUM_QM_4 SX_NUM_QM_5 SX_NUM_QM_6 SX_NUM_QM_7 SX_NUM_QM_8 SX_NUM_QM_9 SX_NUM_ZR_1 SX_NUM_ZR_10 SX_NUM_ZR_11 SX_NUM_ZR_12 SX_NUM_ZR_13 SX_NUM_ZR_14 SX_NUM_ZR_15 SX_NUM_ZR_16 SX_NUM_ZR_17 SX_NUM_ZR_18 SX_NUM_ZR_19 SX_NUM_ZR_2 SX_NUM_ZR_20 SX_NUM_ZR_21 SX_NUM_ZR_22 SX_NUM_ZR_23 SX_NUM_ZR_24 SX_NUM_ZR_25 SX_NUM_ZR_26 SX_NUM_ZR_27 SX_NUM_ZR_28 SX_NUM_ZR_29 SX_NUM_ZR_3 SX_NUM_ZR_30 SX_NUM_ZR_31 SX_NUM_ZR_32 SX_NUM_ZR_33 SX_NUM_ZR_34 SX_NUM_ZR_35 SX_NUM_ZR_36 SX_NUM_ZR_37 SX_NUM_ZR_4 SX_NUM_ZR_5 SX_NUM_ZR_6 SX_NUM_ZR_7 SX_NUM_ZR_8 SX_NUM_ZR_9 SX_SYS_NUM_WLEN SX_SYS_NUM_ZR __sx_num_add1_nat0 __sx_num_cmp_nat0 __sx_num_is_int_base10_safe __sx_str_qm __sx_var_bind_init __sx_var_ubind|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_divmod_nat0 - 絶対値の除算で整数商と余剰を同時に求める（内部用）
@@ -89,14 +89,14 @@ __sx_num_divmod_nat0() {
 		#      → 余り = 9 × 100 + 00 = 900（商は縮小の影響を受けない）
 		#   適用条件:
 		#     kz > WLEN（末尾ゼロが 1 語幅を超える）場合のみ縮小する。
-		#     kz は fit_dec によりネイティブ演算の桁数上限に制限される。
+		#     kz は __sx_num_is_int_base10_safe によりネイティブ演算の桁数上限に制限される。
 		Q_btail=
 
 		case "${Q_v}" in *0${SX_SYS_NUM_ZR})
 			Q_zv="${Q_v##*[!0]}"
 			Q_tmp="${#Q_zv}"
 
-			if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_tmp}"; then
+			if __sx_num_is_int_base10_safe "${Q_tmp}"; then
 				__sx_str_qm Q_qm "${Q_tmp}"
 
 				Q_tmp="${Q_u%${Q_qm}}"
@@ -110,7 +110,7 @@ __sx_num_divmod_nat0() {
 	if M_STR_NE([|"${Q_q-}"|], [|''|]); then
 		:
 	# ステップ 5: 高速パス 4 — 被除数全体がネイティブ除算で確定できる場合
-	elif __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_u}"; then
+	elif __sx_num_is_int_base10_safe "${Q_u}"; then
 		Q_q=$((Q_u / Q_v))
 
 		__sx_var_ubind Q_bind "${Q_bind}" "${Q_q}" || {
@@ -129,7 +129,7 @@ __sx_num_divmod_nat0() {
 		#   語幅 c = WLEN - len(v) は約 WLEN/10 + 1 以上に保たれる。c が小さいと反復回数と
 		#   商文字列の連結コスト（O(len(q)^2)）が増え、被除数が長い場合は Knuth D 法に
 		#   逆転される（実測では c = 2 で ulen ~ 500 付近から逆転）ため安全マージンを確保する。
-		__sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_v}" &&
+		__sx_num_is_int_base10_safe "${Q_v}" &&
 		M_NUM_LE([|${#Q_v}|], [|(SX_SYS_NUM_WLEN - 1) * 9 / 10|])
 	then
 		# v の桁数 s に応じて語幅を c = WLEN - s へ拡大する。

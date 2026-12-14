@@ -17,7 +17,7 @@ Describe 'sx_arg_map -efu 環境検証'
 
     It '検証の有無によらず-efu下で全要素を変換する'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
       When run efu_run sx_arg_map res cb_set3 'a b' '' "c'd"
       The status should be success
@@ -25,7 +25,7 @@ Describe 'sx_arg_map -efu 環境検証'
 
     It '-efu下でスキップとバインド枯渇を扱う'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
       cb() { case "$2" in skip) return 0;; esac; sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=${3}"; }
       When run efu_run sx_arg_map '2res:' cb skip a b c
@@ -34,7 +34,7 @@ Describe 'sx_arg_map -efu 環境検証'
 
     It '-efu下で最初の失敗ステータスを返す'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
       cb() { case "$3" in 2) return 77;; esac; sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=${3}"; }
       When run efu_run sx_arg_map res cb a b c

@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_fit_dec|])dnl
+M_REQUIRE([|__sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_base10_safe|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_each - 引数リストの各要素に対してコールバック関数を実行する（内部用）
@@ -26,7 +26,7 @@ __sx_arg_each() {
 	esac
 
 	# $1: 添字、$2: 数値経路、$3: コールバック、$4以降: データ
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${#}"; then
+	if __sx_num_is_int_base10_safe "${#}"; then
 		set -- -3 arith "${@}"
 	else
 		set -- -3 nat0 "${@}"

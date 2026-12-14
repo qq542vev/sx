@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_add_arith __sx_num_add_nat0 __sx_num_is_int_fit_dec __sx_str_find_emit4 __sx_str_find_emit8 __sx_str_find_emit12 __sx_str_find_emit16 __sx_str_find_emit20 __sx_str_find_emit24 __sx_str_find_emit28 __sx_var_bind_init __sx_glob_esc_eq __sx_glob_esc_icase|])dnl
+M_REQUIRE([|__sx_num_add1_arith __sx_num_add1_nat0 __sx_num_add_arith __sx_num_add_nat0 __sx_num_is_int_base10_safe __sx_str_find_emit4 __sx_str_find_emit8 __sx_str_find_emit12 __sx_str_find_emit16 __sx_str_find_emit20 __sx_str_find_emit24 __sx_str_find_emit28 __sx_var_bind_init __sx_glob_esc_eq __sx_glob_esc_icase|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_str_find - 文字列から指定された文字列を前方一致で探す（内部用）
@@ -42,7 +42,7 @@ __sx_str_find() {
 		*) Q_pat="${3}" Q_glob=$((${4} & M_STR_FIND_GLOB));;
 	esac
 
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${#Q_tgt}"; then
+	if __sx_num_is_int_base10_safe "${#Q_tgt}"; then
 		Q_type=arith
 	else
 		Q_type=nat0

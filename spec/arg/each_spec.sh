@@ -48,7 +48,7 @@ Describe 'sx_arg_each'
     # shellcheck disable=SC2329
     force_each_multiprecision() {
       # 少数の引数で多倍長経路を選び、算術経路を使うと失敗させる。
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
     }
 
@@ -103,8 +103,8 @@ Describe 'sx_arg_each'
   It '再入呼び出しが別の数値経路を選んでも外側の経路を保持する'
     load_subject sx_arg_each
     # 外側は4引数で多倍長、内側は3引数で算術を選ぶ。
-    __sx_num_is_int_fit_dec() {
-      case "${#}:${2-}" in 2:4) return 1;; esac
+    __sx_num_is_int_base10_safe() {
+      case "${#}:${1-}" in 1:4) return 1;; esac
       return 0
     }
     result=
@@ -119,35 +119,10 @@ Describe 'sx_arg_each'
     The variable result should equal '1:a[1:x;2:y;]1:a;2:b[1:x;2:y;]2:b;3:c[1:x;2:y;]3:c;'
   End
 
-  Context '8bit範囲の境界'
-    Parameters
-      126
-      127
-      128
-    End
-
-    It '算術域の前後で全要素を処理し最後の添字を渡す'
-      load_subject __sx_arg_each
-      expected_idx="$1"
-      args=
-      sxtest_run args -- 'sx_str_rep "$@"' args "'x' " "$expected_idx"
-      expected=
-      sxtest_run expected -- 'sx_str_rep "$@"' expected x "$expected_idx"
-      eval "set -- $args"
-      # 公開設定の対象外である8bit幅を内部実装の境界検証に使う。
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      result='' last_idx=0
-      cb() { result="${result}${1}"; last_idx="$2"; }
-      When call __sx_arg_each cb "$@"
-      The status should be success
-      The variable result should equal "$expected"
-      The variable last_idx should equal "$expected_idx"
-    End
-  End
 
   It '空リストでは数値経路を判定しない'
     load_subject sx_arg_each
-    __sx_num_is_int_fit_dec() { return 64; }
+    __sx_num_is_int_base10_safe() { return 64; }
     called=0
     cb() { called=1; }
     When call sx_arg_each cb

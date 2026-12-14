@@ -235,8 +235,8 @@ Describe 'sx_str_pad'
     force_pad_multiprecision() {
       # 巨大な実文字列を割り当てず、範囲外判定後の文字列処理を検証する。
       # 3値を検査する経路だけ範囲外とし、下位演算の小さな値は範囲内とする。
-      __sx_num_is_int_fit_dec() {
-        case "${#}" in 4) return 1;; esac
+      __sx_num_is_int_base10_safe() {
+        case "${#}" in 3) return 1;; esac
         return 0
       }
     }

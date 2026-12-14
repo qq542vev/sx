@@ -297,8 +297,8 @@ Describe 'sx_str_center'
     # shellcheck disable=SC2329
     force_center_multiprecision() {
       # 4値の範囲検査だけを範囲外とし、下位演算の小さな値は範囲内とする。
-      __sx_num_is_int_fit_dec() {
-        case "${#}" in 5) return 1;; esac
+      __sx_num_is_int_base10_safe() {
+        case "${#}" in 4) return 1;; esac
         return 0
       }
     }

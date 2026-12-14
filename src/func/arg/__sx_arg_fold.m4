@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_fit_dec|])dnl
+M_REQUIRE([|__sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_base10_safe|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_fold - 引数リストをコールバックで畳み込む（内部用）
@@ -32,7 +32,7 @@ __sx_arg_fold() {
 	shift 3
 
 	# $1: 添字、$2: 数値経路、$3: 結果変数、$4: コールバック、$5: アキュムレータ
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${#}"; then
+	if __sx_num_is_int_base10_safe "${#}"; then
 		Q_type=arith
 	else
 		Q_type=nat0

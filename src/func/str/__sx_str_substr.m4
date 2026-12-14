@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_fit_dec __sx_num_sub_arith __sx_num_sub_nat0 __sx_str_qm|])dnl
+M_REQUIRE([|__sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_is_int_base10_safe __sx_num_sub_arith __sx_num_sub_nat0 __sx_str_qm|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_str_substr - 文字列の部分文字列を取得する（内部用）
@@ -38,7 +38,7 @@ __sx_str_substr() {
 	Q_len_abs="${Q_len#[+-]}"
 
 	# 絶対値で判定し、負の最小値も多倍長演算に回す。
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_slen}" "${Q_off_abs}" ${4:+"${Q_len_abs}"}; then
+	if __sx_num_is_int_base10_safe "${Q_slen}" "${Q_off_abs}" ${4:+"${Q_len_abs}"}; then
 		Q_type=arith
 	else
 		Q_type=nat0

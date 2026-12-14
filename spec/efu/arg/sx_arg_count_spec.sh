@@ -35,7 +35,7 @@ Describe 'sx_arg_count -efu 環境検証'
     It '検証の有無によらずすべての検索モードで件数を返す'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       __sx_num_is_nat0_safe() { return 0; }
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       __sx_num_add1_arith() { return 64; }
       flags="$2" res=''
       cb() { case "$1" in b) return 0;; esac; return 77; }
@@ -62,7 +62,7 @@ Describe 'sx_arg_count -efu 環境検証'
     It '不一致と空入力でも成功して件数0を返す'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       __sx_num_is_nat0_safe() { return 0; }
-      __sx_num_is_int_fit_dec() { return 1; }
+      __sx_num_is_int_base10_safe() { return 1; }
       cb() { return 77; }
       res=''
       verify() {

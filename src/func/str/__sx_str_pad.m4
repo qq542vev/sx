@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_divceil_arith __sx_num_divceil_nat0 __sx_num_is_int_fit_dec __sx_num_sub_arith __sx_num_sub_nat0 __sx_str_rep __sx_str_substr|])dnl
+M_REQUIRE([|__sx_num_cmp_arith __sx_num_cmp_nat0 __sx_num_divceil_arith __sx_num_divceil_nat0 __sx_num_is_int_base10_safe __sx_num_sub_arith __sx_num_sub_nat0 __sx_str_rep __sx_str_substr|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_str_pad - 文字列を指定された長さになるように埋める（内部用）
@@ -30,7 +30,7 @@ __sx_str_pad() {
 	Q_needed="${3#[+-]}"
 
 	# 絶対値で判定し、負の最小値も多倍長演算に回す。
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_slen}" "${Q_plen}" "${Q_needed}"; then
+	if __sx_num_is_int_base10_safe "${Q_slen}" "${Q_plen}" "${Q_needed}"; then
 		Q_type=arith
 	else
 		Q_type=nat0

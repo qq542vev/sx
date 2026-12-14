@@ -29,7 +29,7 @@ Describe 'sx_arg_isep 多倍長対応'
         __sx_num_is_nat0_safe() { return 0; }
         # isep の複数入力の判定だけを範囲外とする。
         # 除算内部の単一値判定は、小さい被演算子に本来の算術経路を使わせる。
-        __sx_num_is_int_fit_dec() { case "$#" in 2) return 0;; *) return 1;; esac; }
+        __sx_num_is_int_base10_safe() { case "$#" in 1) return 0;; *) return 1;; esac; }
         __sx_num_add1_arith() { return 64; }
         __sx_num_sub1_arith() { return 64; }
         ;;
@@ -250,7 +250,7 @@ Describe 'sx_arg_isep 多倍長対応'
       res=old fit_called=0 called=0
       # 公開フラグ検証からの呼び出しを分離する。
       __sx_num_is_nat0_safe() { return 0; }
-      __sx_num_is_int_fit_dec() { fit_called=1; return 1; }
+      __sx_num_is_int_base10_safe() { fit_called=1; return 1; }
       cb() { called=1; return 77; }
       When call sx_arg_isep "$bind" cb 9223372036854775808 "$limit" 7 ::: a b
       The status should be success
@@ -321,51 +321,6 @@ Describe 'sx_arg_isep 多倍長対応'
     The status should equal 78
   End
 
-  Context '8bit算術域の前後'
-    Parameters:matrix
-      126 127 128
-      1 -1
-      lit cb skip
-    End
-
-    It '個数+1の挿入回数とスキップ数を桁溢れさせない'
-      load_subject __sx_arg_isep
-      size="$1" interval="$2" mode="$3" idx=0 expected="'p'"
-      set --
-      while [ "$idx" -lt "$size" ]; do
-        idx=$((idx + 1))
-        set -- "$@" a
-        expected="$expected 'a' 'p'"
-      done
-      expected_count=$((size + 1))
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      case "$size" in
-        126) __sx_num_add1_nat0() { return 64; }; __sx_num_sub1_nat0() { return 64; };;
-        *) __sx_num_add1_arith() { return 64; }; __sx_num_sub1_arith() { return 64; };;
-      esac
-      last_slot=0 last_count=0 last_skip=0
-      cb() {
-        last_slot="$2" last_count="$3" last_skip="$4"
-        case "$mode" in skip) unset "$1";; *) sxtest_run "${1}" -- 'sx_var_set "$@"' "${1}=p";; esac
-      }
-      case "$mode" in
-        lit) sep=p flag=6;;
-        cb) sep=cb flag=7;;
-        skip) sep=cb flag=7; sxtest_run expected -- '__sx_arg_quote "$@"' expected "$@";;
-      esac
-      When call __sx_arg_isep res "$sep" "$interval" '' "$flag" ::: "$@"
-      The status should be success
-      The variable res should equal "$expected"
-      case "$mode" in cb | skip)
-        case "$interval" in 1) expected_slot="$size";; *) expected_slot=0;; esac
-        The variable last_slot should equal "$expected_slot"
-        The variable last_count should equal "$expected_count"
-      esac
-      case "$mode" in skip)
-        The variable last_skip should equal "$size"
-      esac
-    End
-  End
 
   Context '多倍長経路の複数要素ごとの挿入'
     Parameters:matrix

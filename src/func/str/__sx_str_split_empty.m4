@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_cmp_nat0 __sx_num_is_int_fit_dec __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_nat0 __sx_str_qm __sx_var_bind|])dnl
+M_REQUIRE([|__sx_num_cmp_nat0 __sx_num_is_int_base10_safe __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_nat0 __sx_str_qm __sx_var_bind|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_str_split_empty - 空区切りの境界を前方順に直接バインドする（内部用）
@@ -77,7 +77,7 @@ __sx_str_split_empty() {
 	case "${Q_lim:+X}" in X)
 		__sx_num_cmp_nat0 "${Q_lim}" "${Q_len}" || case "${?}" in [12])
 			# この分岐では0 < Q_lim <= Q_len。文字数が算術域内なら、減算対象も安全に扱える。
-			if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_len}"; then
+			if __sx_num_is_int_base10_safe "${Q_len}"; then
 				Q_type=__sx_num_sub1_arith
 			else
 				Q_type=__sx_num_sub1_nat0

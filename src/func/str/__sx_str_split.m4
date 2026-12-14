@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_int_fit_dec __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_str_split_empty __sx_var_bind __sx_var_bind_init __sx_glob_esc_eq __sx_glob_esc_icase|])dnl
+M_REQUIRE([|__sx_num_is_int_base10_safe __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_str_split_empty __sx_var_bind __sx_var_bind_init __sx_glob_esc_eq __sx_glob_esc_icase|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_str_split - 方向・回数を準備して文字列を分割する（内部用）
@@ -70,7 +70,7 @@ __sx_str_split() {
 	# 無制限では : を選び、空のQ_limを更新せずに区切りの有無だけで走査を終える。
 	case "${Q_lim:+X}" in
 		X)
-			if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_lim}"; then
+			if __sx_num_is_int_base10_safe "${Q_lim}"; then
 				Q_type=__sx_num_sub1_arith
 			else
 				Q_type=__sx_num_sub1_nat0

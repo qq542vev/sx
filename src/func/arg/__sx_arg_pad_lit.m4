@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_int_fit_dec __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_arith __sx_num_sub_nat0 __sx_var_bind|])dnl
+M_REQUIRE([|__sx_num_is_int_base10_safe __sx_num_sub1_arith __sx_num_sub1_nat0 __sx_num_sub_arith __sx_num_sub_nat0 __sx_var_bind|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_pad_lit - 引数リストをパディングする（内部用）
@@ -26,7 +26,7 @@ __sx_arg_pad_lit() {
 	shift 4
 	Q_size="${#}"
 
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_len#[+-]}" "${Q_size}"; then
+	if __sx_num_is_int_base10_safe "${Q_len#[+-]}" "${Q_size}"; then
 		Q_type=arith
 	else
 		Q_type=nat0

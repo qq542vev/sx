@@ -26,7 +26,7 @@ Describe 'sx_arg_count 多倍長対応'
       nat0)
         # フラグ検証からの範囲判定を分離し、検索の経路だけを切り替える。
         __sx_num_is_nat0_safe() { return 0; }
-        __sx_num_is_int_fit_dec() { return 1; }
+        __sx_num_is_int_base10_safe() { return 1; }
         __sx_num_add1_arith() { return 64; }
         ;;
     esac
@@ -112,7 +112,7 @@ Describe 'sx_arg_count 多倍長対応'
       sxtest_run SX_CFG_SKIP_CHK -- 'sx_cfg_set "$@"' "SKIP_CHK=$1"
       fit_called=0 called=0 res=old
       __sx_num_is_nat0_safe() { return 0; }
-      __sx_num_is_int_fit_dec() { fit_called=1; return 1; }
+      __sx_num_is_int_base10_safe() { fit_called=1; return 1; }
       cb() { called=1; }
       When call sx_arg_count res cb 2 :::
       The status should be success
@@ -166,35 +166,4 @@ Describe 'sx_arg_count 多倍長対応'
     The variable res should equal old
   End
 
-  Context '8bit範囲の境界'
-    Parameters:matrix
-      124 127 128
-      0 1 2 4 5 6
-    End
-
-    It '算術域の前後で添字と一致数を更新し全件を数える'
-      load_subject __sx_arg_count
-      expected_count="$1" flags="$2"
-      expected_prior=$((expected_count - 1))
-      args=
-      sxtest_run args -- 'sx_str_rep "$@"' args "'x' " "$expected_count"
-      eval "set -- $args"
-      # 公開設定の対象外である8bit幅を内部実装の境界検証に使う。
-      sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_QM SX_SYS_NUM_ZR -- '__sx_cfg_set "$@"' NUM_RANGE=8
-      case "${expected_count}" in
-        128) __sx_num_add1_arith() { return 64; };;
-        *) __sx_num_add1_nat0() { return 64; };;
-      esac
-      last_idx=0 last_count=0
-      cb() { last_idx="$2"; last_count="$3"; }
-      case "$flags" in 2 | 6) target=cb;; *) target=x;; esac
-      When call __sx_arg_count res "$target" "$flags" ::: "$@"
-      The status should be success
-      The variable res should equal "$expected_count"
-      case "$flags" in 2 | 6)
-        The variable last_idx should equal "$expected_count"
-        The variable last_count should equal "$expected_prior"
-      esac
-    End
-  End
 End

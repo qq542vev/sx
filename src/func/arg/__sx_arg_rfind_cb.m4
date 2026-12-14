@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_arg_find_emit4 __sx_arg_find_emit16 __sx_arg_find_emit20 __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_fit_dec __sx_num_sub1_arith __sx_num_sub1_nat0|])dnl
+M_REQUIRE([|__sx_arg_find_emit4 __sx_arg_find_emit16 __sx_arg_find_emit20 __sx_num_add1_arith __sx_num_add1_nat0 __sx_num_is_int_base10_safe __sx_num_sub1_arith __sx_num_sub1_nat0|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_arg_rfind_cb - 引数リストから指定された値をコールバックで検索する（内部用）
@@ -44,7 +44,7 @@ __sx_arg_rfind_cb() {
 	set -- 0 0 0 0 0 "${@}"
 	Q_pos="${#}"
 
-	if __sx_num_is_int_fit_dec "${SX_CFG_NUM_RANGE}" "${Q_pos}"; then
+	if __sx_num_is_int_base10_safe "${Q_pos}"; then
 		Q_type=arith
 	else
 		Q_type=nat0
