@@ -363,10 +363,6 @@ M_UNIT([|__sx_num_is_int_base8or16|], [|src/func/num/__sx_num_is_int_base8or16.m
 M_UNIT([|sx_num_is_int_base10or16|], [|src/func/num/sx_num_is_int_base10or16.m4|])dnl
 M_UNIT([|__sx_num_is_int_base10or16|], [|src/func/num/__sx_num_is_int_base10or16.m4|])dnl
 M_UNIT([|__sx_num_is_int_base16|], [|src/func/num/__sx_num_is_int_base16.m4|])dnl
-M_UNIT([|sx_num_is_int_fit|], [|src/func/num/sx_num_is_int_fit.m4|])dnl
-M_UNIT([|__sx_num_is_int_fit|], [|src/func/num/__sx_num_is_int_fit.m4|])dnl
-M_UNIT([|sx_num_is_int_fit_dec|], [|src/func/num/sx_num_is_int_fit_dec.m4|])dnl
-M_UNIT([|__sx_num_is_int_fit_dec|], [|src/func/num/__sx_num_is_int_fit_dec.m4|])dnl
 M_UNIT([|sx_num_is_add_arith_safe|], [|src/func/num/sx_num_is_add_arith_safe.m4|])dnl
 M_UNIT([|__sx_num_is_add_arith_safe|], [|src/func/num/__sx_num_is_add_arith_safe.m4|])dnl
 M_UNIT([|sx_num_is_sub_arith_safe|], [|src/func/num/sx_num_is_sub_arith_safe.m4|])dnl
@@ -459,8 +455,6 @@ M_UNIT([|sx_num_is_nzint_base8or16_safe|], [|src/func/num/sx_num_is_nzint_base8o
 M_UNIT([|__sx_num_is_nzint_base8or16_safe|], [|src/func/num/__sx_num_is_nzint_base8or16_safe.m4|])dnl
 M_UNIT([|sx_num_is_nzint_base10or16_safe|], [|src/func/num/sx_num_is_nzint_base10or16_safe.m4|])dnl
 M_UNIT([|__sx_num_is_nzint_base10or16_safe|], [|src/func/num/__sx_num_is_nzint_base10or16_safe.m4|])dnl
-M_UNIT([|sx_num_is_int_width|], [|src/func/num/sx_num_is_int_width.m4|])dnl
-M_UNIT([|__sx_num_is_int_width|], [|src/func/num/__sx_num_is_int_width.m4|])dnl
 M_UNIT([|sx_num_is_nat0|], [|src/func/num/sx_num_is_nat0.m4|])dnl
 M_UNIT([|__sx_num_is_nat0|], [|src/func/num/__sx_num_is_nat0.m4|])dnl
 M_UNIT([|sx_num_is_nat0_base|], [|src/func/num/sx_num_is_nat0_base.m4|])dnl
