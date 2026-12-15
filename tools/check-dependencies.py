@@ -20,7 +20,8 @@ RW_LITERAL_NAMES = re.compile(
 )
 DYNAMIC_FUNCTION = re.compile(r'"(__sx_num_[a-z0-9_]+_|__sx_str_find_emit|__sx_arg_find_emit)\$\{')
 # SX_CFG_NUM_RANGE から幅別関数名を組み立てる動的呼び出し。
-# ビット幅集合 32|64|128 は M_CFG_META_ACCEPT_NUM_RANGE（m4/const/cfg.m4）と同期させます。
+# ビット幅集合 32|64|128|256。128 までは M_CFG_META_ACCEPT_NUM_RANGE（m4/const/cfg.m4）と同期し、
+# 256 は ACCEPT 許可（次ステップ）に先行する暫定拡張です。
 DYNAMIC_NUM_RANGE_FUNCTION = re.compile(
     r'"(?P<prefix>__sx_num_is_(?:int|pint|nint|npint|nnint|nzint))'
     r'\$\{(?P<expression>[^}]+)\}(?P<sym>sym)?'
@@ -89,7 +90,7 @@ def references(path, owners, generated=False):
     code = RW_LITERAL_NAMES.sub(r"\g<command>", code)
     names = set(owners)
     # 数値範囲から組み立てる関数名の固定部分をトークン抽出から除く。
-    # 候補は後段で SX_CFG_NUM_RANGE の受理値（32|64|128）から解決する。
+    # 候補は後段で SX_CFG_NUM_RANGE の値域（32|64|128|256、256 は ACCEPT に先行）から解決する。
     token_code = DYNAMIC_NUM_RANGE_FUNCTION.sub(r'"${\g<expression>}"', code)
     refs = set(TOKEN.findall(token_code)) & names
     for prefix in DYNAMIC_FUNCTION.findall(code):
@@ -102,14 +103,14 @@ def references(path, owners, generated=False):
             raise ValueError(f"動的な関数名の提供元がありません: {path}: {prefix}")
         refs.update(matches)
     for dynamic in DYNAMIC_NUM_RANGE_FUNCTION.finditer(code):
-        # ビット幅集合 32|64|128 は M_CFG_META_ACCEPT_NUM_RANGE と同期させます。
+        # ビット幅集合 32|64|128|256（256 は M_CFG_META_ACCEPT_NUM_RANGE への追加に先行）。
         suffix = (
             f"_base{dynamic.group('base')}{dynamic.group('base_range') or ''}"
             if dynamic.group("base")
             else dynamic.group("range") or ""
         )
         matches = set()
-        for width in ("32", "64", "128"):
+        for width in ("32", "64", "128", "256"):
             candidate = (
                 f"{dynamic.group('prefix')}{width}"
                 f"{dynamic.group('sym') or ''}{suffix}"
