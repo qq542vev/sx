@@ -1,0 +1,115 @@
+#!/bin/sh
+
+eval "$(shellspec - -c) exit 1"
+
+Describe 'sx_num_is_nzuint16'
+  sxtest_load ./build/modules/sx_num_is_nzuint16.sh
+
+  Context '有効な入力 - 各基数'
+    It '10進数の範囲内で成功を返すこと'
+      When call sx_num_is_nzuint16 "1" "65535"
+      The status should be success
+    End
+
+    It '8進数の範囲内で成功を返すこと'
+      When call sx_num_is_nzuint16 "01" "0177777"
+      The status should be success
+    End
+
+    It '16進数の範囲内で成功を返すこと'
+      When call sx_num_is_nzuint16 "0x1" "0xFFFF" "0XFFFF"
+      The status should be success
+    End
+
+    It '複数の基数が混在しても成功を返すこと'
+      When call sx_num_is_nzuint16 "01" "0xFFFF"
+      The status should be success
+    End
+
+    It '引数なしで成功を返すこと'
+      When call sx_num_is_nzuint16
+      The status should be success
+    End
+
+  End
+
+  Context '境界値'
+    It '上限を各基数で受理すること'
+      When call sx_num_is_nzuint16 "65535" "0177777" "0xFFFF" "0XFFFF"
+      The status should be success
+    End
+
+    It 'ゼロを各基数で拒否すること'
+      When call sx_num_is_nzuint16 "0" "00" "0x0" "0X0"
+      The status should be failure
+    End
+
+    It '上限直下の値を各基数で受理すること'
+      When call sx_num_is_nzuint16 "65534" "0177776" "0xFFFE" "0xfffe"
+      The status should be success
+    End
+
+    It '上限を超える10進数を拒否すること'
+      When call sx_num_is_nzuint16 "65536"
+      The status should be failure
+    End
+
+    It '上限の桁数を超える10進数を拒否すること'
+      When call sx_num_is_nzuint16 "100000"
+      The status should be failure
+    End
+
+    It '上限の桁数を超える8進数を拒否すること'
+      When call sx_num_is_nzuint16 "01000000"
+      The status should be failure
+    End
+
+    It '上限を超える8進数を拒否すること'
+      When call sx_num_is_nzuint16 "0200000"
+      The status should be failure
+    End
+
+    It '上限を超える16進数を拒否すること'
+      When call sx_num_is_nzuint16 "0x10000"
+      The status should be failure
+    End
+
+  End
+
+  Context '無効な入力 - 符号付きの数値'
+    It '符号付きの数値を拒否すること（nat1 方式では符号を受理しない）'
+      When call sx_num_is_nzuint16 "+1" "-0" "+0" "-1" "+65535" "-0x0" "+0x0"
+      The status should be failure
+    End
+
+  End
+
+  Context '無効な入力'
+    It '整数ではない値を拒否すること'
+      When call sx_num_is_nzuint16 "1.0" "abc" "0x" "0X"
+      The status should be failure
+    End
+
+    It '8進プレフィックス付きの不正な10進数字を拒否すること'
+      When call sx_num_is_nzuint16 "08"
+      The status should be failure
+    End
+
+    It '冗長な先頭ゼロを持つ値を拒否すること'
+      When call sx_num_is_nzuint16 "000" "007" "0x00" "0x01" "0X00"
+      The status should be failure
+    End
+
+    It '空文字列を拒否すること'
+      When call sx_num_is_nzuint16 ""
+      The status should be failure
+    End
+
+    It 'いずれかの引数が範囲外なら失敗すること'
+      When call sx_num_is_nzuint16 "0" "65536"
+      The status should be failure
+    End
+
+  End
+
+End
