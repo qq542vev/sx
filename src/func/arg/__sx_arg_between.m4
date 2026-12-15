@@ -20,7 +20,7 @@ define([|CLEANUP|], [|Q_min Q_max|])dnl
 __sx_arg_between() {
 	case "${1:+X}${2:+Y}" in
 		X) command shift "${1}" && case "${#}" in [01]) ! :; esac;;
-		Y) ! command shift "${2}" || case "${#}" in [3-9] | ??*) ! :;; esac;;
+		Y) ! command shift "${2}" || case "${#}" in [3456789] | ??*) ! :;; esac;;
 		XY)
 			Q_min="${1}"
 			Q_max="${2}"

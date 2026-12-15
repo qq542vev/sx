@@ -30,7 +30,7 @@ sxtest_run() {
 						*) SXTEST_RUN_NAMES="${SXTEST_RUN_NAMES} '${SXTEST_RUN_ARG}'";;
 					esac
 
-					case "${SXTEST_RUN_ARG%%=*}" in '' | [0-9]* | *[!A-Za-z0-9_]* | SXTEST_*)
+					case "${SXTEST_RUN_ARG%%=*}" in '' | [0123456789]* | *[!ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_]* | SXTEST_*)
 						exit 64
 					esac
 					;;

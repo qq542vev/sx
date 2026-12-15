@@ -173,7 +173,7 @@ Describe 'sx_arg_map'
   Describe 'フィルター: ret を unset でスキップ'
     It '数値のみを通す'
       load_subject sx_arg_map
-      filternum() { case $2 in *[!0-9]*) ;; *) sxtest_run "$1" -- 'sx_var_set "$@"' "$1=$2"; esac; }
+      filternum() { case $2 in *[!0123456789]*) ;; *) sxtest_run "$1" -- 'sx_var_set "$@"' "$1=$2"; esac; }
       When call sx_arg_map res filternum a 42 b 7 c
       The status should be success
       The variable res should equal "42 7"

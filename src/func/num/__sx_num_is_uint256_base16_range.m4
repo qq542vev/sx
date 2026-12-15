@@ -20,7 +20,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 __sx_num_is_uint256_base16_range() {
 	for Q_arg in "${@}"; do
 		case "${#Q_arg}:${Q_arg}" in
-			?:* | [1-5]?:* | 6[0-6]:*) continue;;
+			?:* | [12345]?:* | 6[0123456]:*) continue;;
 		esac
 
 		unset CLEANUP
