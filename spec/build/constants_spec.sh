@@ -230,6 +230,12 @@ Describe 'm4 による定数値の生成と引用'
     The variable constant_value should equal '-170141183460469231731687303715884105728'
   End
 
+  It '256ビット整数定数を算術評価せずに置換できること'
+    When call expand_constant 'M_NUM_I256_MIN'
+    The status should be success
+    The variable constant_value should equal '-57896044618658097711785492504343953926634992332820282019728792003956564819968'
+  End
+
   It '制御文字全体のマクロでC0・DELの実文字とC1のエスケープ列を連結すること'
     expected=$(printf '\001\002\003\004\005\006\007\010\011\012\013\014\015\016\017\020\021\022\023\024\025\026\027\030\031\032\033\034\035\036\037\177%s' '\x80\x81\x82\x83\x84\x85\x86\x87\x88\x89\x8A\x8B\x8C\x8D\x8E\x8F\x90\x91\x92\x93\x94\x95\x96\x97\x98\x99\x9A\x9B\x9C\x9D\x9E\x9F')
     When run quote_source 'M_STR_CONTROL'
@@ -321,6 +327,78 @@ M_CONST_ESC([|TEST_VALUE|])'
     When run quote_source 'M_CONST([|NUM_I128_NMAX|])'
     The status should be success
     The output should equal 'readonly SX_NUM_I128_NMAX=-170141183460469231731687303715884105727'
+  End
+
+  It '256ビット数値定数も算術評価せず宣言すること'
+    When run quote_source 'M_CONST([|NUM_I256_MIN|])'
+    The status should be success
+    The output should equal 'readonly SX_NUM_I256_MIN=-57896044618658097711785492504343953926634992332820282019728792003956564819968'
+  End
+
+  It '数値定数 SX_NUM_I256_NMAX は -MAX として算術評価せず宣言すること'
+    When run quote_source 'M_CONST([|NUM_I256_NMAX|])'
+    The status should be success
+    The output should equal 'readonly SX_NUM_I256_NMAX=-57896044618658097711785492504343953926634992332820282019728792003956564819967'
+  End
+
+  It 'SX_NUM_I256_MAX を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I256_MAX|])'
+    The status should be success
+    The variable SX_NUM_I256_MAX should equal '57896044618658097711785492504343953926634992332820282019728792003956564819967'
+  End
+
+  It 'SX_NUM_I256_MIN を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I256_MIN|])'
+    The status should be success
+    The variable SX_NUM_I256_MIN should equal '-57896044618658097711785492504343953926634992332820282019728792003956564819968'
+  End
+
+  It 'SX_NUM_I256_NMAX を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I256_NMAX|])'
+    The status should be success
+    The variable SX_NUM_I256_NMAX should equal '-57896044618658097711785492504343953926634992332820282019728792003956564819967'
+  End
+
+  It 'SX_NUM_I256_WLEN を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I256_WLEN|])'
+    The status should be success
+    The variable SX_NUM_I256_WLEN should equal '76'
+  End
+
+  It 'SX_NUM_I256_QM を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I256_QM|])'
+    The status should be success
+    The variable SX_NUM_I256_QM should equal '????????????????????????????????????????????????????????????????????????????'
+  End
+
+  It 'SX_NUM_I256_ZR を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I256_ZR|])'
+    The status should be success
+    The variable SX_NUM_I256_ZR should equal '0000000000000000000000000000000000000000000000000000000000000000000000000000'
+  End
+
+  It 'SX_NUM_U256_MAX を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_U256_MAX|])'
+    The status should be success
+    The variable SX_NUM_U256_MAX should equal '115792089237316195423570985008687907853269984665640564039457584007913129639935'
+  End
+
+  It 'SX_NUM_U256_WLEN を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_U256_WLEN|])'
+    The status should be success
+    The variable SX_NUM_U256_WLEN should equal '76'
+  End
+
+  It 'SX_NUM_U256_QM を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_U256_QM|])'
+    The status should be success
+    The variable SX_NUM_U256_QM should equal '????????????????????????????????????????????????????????????????????????????'
+  End
+
+  It 'SX_NUM_U256_ZR を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_U256_ZR|])'
+    The status should be success
+    The variable SX_NUM_U256_ZR should equal '0000000000000000000000000000000000000000000000000000000000000000000000000000'
   End
 
   It '句読点の集合をカンマ・括弧を含めて復元できること'

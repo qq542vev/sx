@@ -1,0 +1,2 @@
+M_REQUIRE([||])dnl
+M_CONST([|NUM_U256_QM|])
