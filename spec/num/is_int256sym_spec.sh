@@ -1,0 +1,148 @@
+#!/bin/sh
+
+eval "$(shellspec - -c) exit 1"
+
+Describe 'sx_num_is_int256sym'
+  sxtest_load ./build/modules/sx_num_is_int256sym.sh
+
+  Context '有効な入力 - 各基数'
+    It '対称範囲内の10進数で成功を返すこと'
+      When call sx_num_is_int256sym "0" "+0" "-0" "1" "-1" "57896044618658097711785492504343953926634992332820282019728792003956564819967" "+57896044618658097711785492504343953926634992332820282019728792003956564819967" "-57896044618658097711785492504343953926634992332820282019728792003956564819967"
+      The status should be success
+    End
+
+    It '対称範囲内の8進数で成功を返すこと'
+      When call sx_num_is_int256sym "00" "+00" "-00" "01" "-01" "07777777777777777777777777777777777777777777777777777777777777777777777777777777777777" "+07777777777777777777777777777777777777777777777777777777777777777777777777777777777777" "-07777777777777777777777777777777777777777777777777777777777777777777777777777777777777"
+      The status should be success
+    End
+
+    It '対称範囲内の16進数で成功を返すこと'
+      When call sx_num_is_int256sym "0x0" "+0x0" "-0x0" "0x1" "-0x1" "0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" "+0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" "-0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" "0X7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" "-0X7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      The status should be success
+    End
+
+    It '複数の基数が混在しても成功を返すこと'
+      When call sx_num_is_int256sym "0" "07" "0x7F" "-57896044618658097711785492504343953926634992332820282019728792003956564819967" "-07777777777777777777777777777777777777777777777777777777777777777777777777777777777777" "-0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      The status should be success
+    End
+
+    It '中間値の10進・8進・16進数で成功を返すこと'
+      When call sx_num_is_int256sym 9 25 99 999 123456789 07777777777 0x12345678
+      The status should be success
+    End
+
+    It '引数なしで成功を返すこと'
+      When call sx_num_is_int256sym
+      The status should be success
+    End
+  End
+
+  Context '境界値'
+    It '正の上限を各基数で受理すること'
+      When call sx_num_is_int256sym "57896044618658097711785492504343953926634992332820282019728792003956564819967" "07777777777777777777777777777777777777777777777777777777777777777777777777777777777777" "0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" "0X7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      The status should be success
+    End
+
+    It '負の下限を各基数で受理すること'
+      When call sx_num_is_int256sym "-57896044618658097711785492504343953926634992332820282019728792003956564819967" "-07777777777777777777777777777777777777777777777777777777777777777777777777777777777777" "-0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" "-0X7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      The status should be success
+    End
+
+    It '正の上限を超える10進数を拒否すること'
+      When call sx_num_is_int256sym "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+      The status should be failure
+    End
+
+    It '正の上限を超える8進数を拒否すること'
+      When call sx_num_is_int256sym "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      The status should be failure
+    End
+
+    It '正の上限を超える16進数を拒否すること'
+      When call sx_num_is_int256sym "0x8000000000000000000000000000000000000000000000000000000000000000" "0X8000000000000000000000000000000000000000000000000000000000000000"
+      The status should be failure
+    End
+
+    It '256ビット符号付き整数の最小値（10進）を拒否すること'
+      When call sx_num_is_int256sym "-57896044618658097711785492504343953926634992332820282019728792003956564819968"
+      The status should be failure
+    End
+
+    It '256ビット符号付き整数の最小値（8進）を拒否すること'
+      When call sx_num_is_int256sym "-010000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      The status should be failure
+    End
+
+    It '256ビット符号付き整数の最小値（16進）を拒否すること'
+      When call sx_num_is_int256sym "-0x8000000000000000000000000000000000000000000000000000000000000000" "-0X8000000000000000000000000000000000000000000000000000000000000000"
+      The status should be failure
+    End
+
+    It '負の下限を超える10進数を拒否すること'
+      When call sx_num_is_int256sym "-57896044618658097711785492504343953926634992332820282019728792003956564819969"
+      The status should be failure
+    End
+
+    It '負の下限を超える8進数を拒否すること'
+      When call sx_num_is_int256sym "-010000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+      The status should be failure
+    End
+
+    It '負の下限を超える16進数を拒否すること'
+      When call sx_num_is_int256sym "-0x8000000000000000000000000000000000000000000000000000000000000001"
+      The status should be failure
+    End
+
+    It '範囲外の大きな10進数を拒否すること'
+      When call sx_num_is_int256sym "999999999999999999999999999999999999999999999999999999999999999999999999999999"
+      The status should be failure
+    End
+
+    It '範囲外の大きな8進数を拒否すること'
+      When call sx_num_is_int256sym "077777777777777777777777777777777777777777777777777777777777777777777777777777777777777"
+      The status should be failure
+    End
+
+    It '範囲外の大きな16進数を拒否すること'
+      When call sx_num_is_int256sym "0x10000000000000000000000000000000000000000000000000000000000000000"
+      The status should be failure
+    End
+  End
+
+  Context '無効な入力'
+    It '先頭ゼロが重複する表現を拒否すること'
+      When call sx_num_is_int256sym "000" "007" "0x00" "0x01" "0x000"
+      The status should be failure
+    End
+
+    It '基数に合わない文字を含む場合に拒否すること'
+      When call sx_num_is_int256sym "08" "09" "018" "0xG" "0x1G" "0x7G"
+      The status should be failure
+    End
+
+    It '符号のみ、または複数の符号を拒否すること'
+      When call sx_num_is_int256sym "+" "-" "++1" "--1" "+-1" "-+1"
+      The status should be failure
+    End
+
+    It '整数ではない値を拒否すること'
+      When call sx_num_is_int256sym "1.0" "abc" "0x" "0X"
+      The status should be failure
+    End
+
+    It '空文字列を拒否すること'
+      When call sx_num_is_int256sym ""
+      The status should be failure
+    End
+
+    It 'いずれかの引数が範囲外なら失敗すること'
+      When call sx_num_is_int256sym "0" "57896044618658097711785492504343953926634992332820282019728792003956564819967" "-57896044618658097711785492504343953926634992332820282019728792003956564819968"
+      The status should be failure
+    End
+
+    It 'いずれかの引数が不正なら失敗すること'
+      When call sx_num_is_int256sym "0" "0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" "0x00"
+      The status should be failure
+    End
+  End
+End

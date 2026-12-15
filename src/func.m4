@@ -319,6 +319,8 @@ M_UNIT([|__sx_num_is_int64sym_base16|], [|src/func/num/__sx_num_is_int64sym_base
 M_UNIT([|__sx_num_is_int64sym_base16_range|], [|src/func/num/__sx_num_is_int64sym_base16_range.m4|])dnl
 M_UNIT([|sx_num_is_int128|], [|src/func/num/sx_num_is_int128.m4|])dnl
 M_UNIT([|__sx_num_is_int128|], [|src/func/num/__sx_num_is_int128.m4|])dnl
+M_UNIT([|sx_num_is_int256|], [|src/func/num/sx_num_is_int256.m4|])dnl
+M_UNIT([|__sx_num_is_int256|], [|src/func/num/__sx_num_is_int256.m4|])dnl
 M_UNIT([|sx_num_is_int128_base8|], [|src/func/num/sx_num_is_int128_base8.m4|])dnl
 M_UNIT([|__sx_num_is_int128_base8|], [|src/func/num/__sx_num_is_int128_base8.m4|])dnl
 M_UNIT([|sx_num_is_int128_base10|], [|src/func/num/sx_num_is_int128_base10.m4|])dnl
@@ -328,6 +330,9 @@ M_UNIT([|__sx_num_is_int128_base16|], [|src/func/num/__sx_num_is_int128_base16.m
 M_UNIT([|sx_num_is_int128sym|], [|src/func/num/sx_num_is_int128sym.m4|])dnl
 M_UNIT([|__sx_num_is_int128sym|], [|src/func/num/__sx_num_is_int128sym.m4|])dnl
 M_UNIT([|__sx_num_is_int128sym_range|], [|src/func/num/__sx_num_is_int128sym_range.m4|])dnl
+M_UNIT([|sx_num_is_int256sym|], [|src/func/num/sx_num_is_int256sym.m4|])dnl
+M_UNIT([|__sx_num_is_int256sym|], [|src/func/num/__sx_num_is_int256sym.m4|])dnl
+M_UNIT([|__sx_num_is_int256sym_range|], [|src/func/num/__sx_num_is_int256sym_range.m4|])dnl
 M_UNIT([|sx_num_is_int128sym_base8|], [|src/func/num/sx_num_is_int128sym_base8.m4|])dnl
 M_UNIT([|__sx_num_is_int128sym_base8|], [|src/func/num/__sx_num_is_int128sym_base8.m4|])dnl
 M_UNIT([|__sx_num_is_int128sym_base8_range|], [|src/func/num/__sx_num_is_int128sym_base8_range.m4|])dnl
@@ -609,6 +614,8 @@ M_UNIT([|sx_num_is_pint64|], [|src/func/num/sx_num_is_pint64.m4|])dnl
 M_UNIT([|__sx_num_is_pint64|], [|src/func/num/__sx_num_is_pint64.m4|])dnl
 M_UNIT([|sx_num_is_pint128|], [|src/func/num/sx_num_is_pint128.m4|])dnl
 M_UNIT([|__sx_num_is_pint128|], [|src/func/num/__sx_num_is_pint128.m4|])dnl
+M_UNIT([|sx_num_is_pint256|], [|src/func/num/sx_num_is_pint256.m4|])dnl
+M_UNIT([|__sx_num_is_pint256|], [|src/func/num/__sx_num_is_pint256.m4|])dnl
 M_UNIT([|sx_num_is_npint8|], [|src/func/num/sx_num_is_npint8.m4|])dnl
 M_UNIT([|__sx_num_is_npint8|], [|src/func/num/__sx_num_is_npint8.m4|])dnl
 M_UNIT([|sx_num_is_npint16|], [|src/func/num/sx_num_is_npint16.m4|])dnl
@@ -619,6 +626,8 @@ M_UNIT([|sx_num_is_npint64|], [|src/func/num/sx_num_is_npint64.m4|])dnl
 M_UNIT([|__sx_num_is_npint64|], [|src/func/num/__sx_num_is_npint64.m4|])dnl
 M_UNIT([|sx_num_is_npint128|], [|src/func/num/sx_num_is_npint128.m4|])dnl
 M_UNIT([|__sx_num_is_npint128|], [|src/func/num/__sx_num_is_npint128.m4|])dnl
+M_UNIT([|sx_num_is_npint256|], [|src/func/num/sx_num_is_npint256.m4|])dnl
+M_UNIT([|__sx_num_is_npint256|], [|src/func/num/__sx_num_is_npint256.m4|])dnl
 M_UNIT([|sx_num_is_npint8sym|], [|src/func/num/sx_num_is_npint8sym.m4|])dnl
 M_UNIT([|__sx_num_is_npint8sym|], [|src/func/num/__sx_num_is_npint8sym.m4|])dnl
 M_UNIT([|sx_num_is_npint16sym|], [|src/func/num/sx_num_is_npint16sym.m4|])dnl
@@ -639,6 +648,8 @@ M_UNIT([|sx_num_is_nnint64|], [|src/func/num/sx_num_is_nnint64.m4|])dnl
 M_UNIT([|__sx_num_is_nnint64|], [|src/func/num/__sx_num_is_nnint64.m4|])dnl
 M_UNIT([|sx_num_is_nnint128|], [|src/func/num/sx_num_is_nnint128.m4|])dnl
 M_UNIT([|__sx_num_is_nnint128|], [|src/func/num/__sx_num_is_nnint128.m4|])dnl
+M_UNIT([|sx_num_is_nnint256|], [|src/func/num/sx_num_is_nnint256.m4|])dnl
+M_UNIT([|__sx_num_is_nnint256|], [|src/func/num/__sx_num_is_nnint256.m4|])dnl
 M_UNIT([|sx_num_is_uint8|], [|src/func/num/sx_num_is_uint8.m4|])dnl
 M_UNIT([|__sx_num_is_uint8|], [|src/func/num/__sx_num_is_uint8.m4|])dnl
 M_UNIT([|__sx_num_is_uint8_range|], [|src/func/num/__sx_num_is_uint8_range.m4|])dnl
@@ -754,6 +765,8 @@ M_UNIT([|sx_num_is_nint64|], [|src/func/num/sx_num_is_nint64.m4|])dnl
 M_UNIT([|__sx_num_is_nint64|], [|src/func/num/__sx_num_is_nint64.m4|])dnl
 M_UNIT([|sx_num_is_nint128|], [|src/func/num/sx_num_is_nint128.m4|])dnl
 M_UNIT([|__sx_num_is_nint128|], [|src/func/num/__sx_num_is_nint128.m4|])dnl
+M_UNIT([|sx_num_is_nint256|], [|src/func/num/sx_num_is_nint256.m4|])dnl
+M_UNIT([|__sx_num_is_nint256|], [|src/func/num/__sx_num_is_nint256.m4|])dnl
 M_UNIT([|sx_num_is_nint8sym|], [|src/func/num/sx_num_is_nint8sym.m4|])dnl
 M_UNIT([|__sx_num_is_nint8sym|], [|src/func/num/__sx_num_is_nint8sym.m4|])dnl
 M_UNIT([|sx_num_is_nint16sym|], [|src/func/num/sx_num_is_nint16sym.m4|])dnl
@@ -774,6 +787,8 @@ M_UNIT([|sx_num_is_nzint64|], [|src/func/num/sx_num_is_nzint64.m4|])dnl
 M_UNIT([|__sx_num_is_nzint64|], [|src/func/num/__sx_num_is_nzint64.m4|])dnl
 M_UNIT([|sx_num_is_nzint128|], [|src/func/num/sx_num_is_nzint128.m4|])dnl
 M_UNIT([|__sx_num_is_nzint128|], [|src/func/num/__sx_num_is_nzint128.m4|])dnl
+M_UNIT([|sx_num_is_nzint256|], [|src/func/num/sx_num_is_nzint256.m4|])dnl
+M_UNIT([|__sx_num_is_nzint256|], [|src/func/num/__sx_num_is_nzint256.m4|])dnl
 M_UNIT([|sx_num_is_nzint8sym|], [|src/func/num/sx_num_is_nzint8sym.m4|])dnl
 M_UNIT([|__sx_num_is_nzint8sym|], [|src/func/num/__sx_num_is_nzint8sym.m4|])dnl
 M_UNIT([|sx_num_is_nzint16sym|], [|src/func/num/sx_num_is_nzint16sym.m4|])dnl
@@ -813,6 +828,7 @@ M_UNIT([|__sx_num_is_int64_base8or10_range|], [|src/func/num/__sx_num_is_int64_b
 M_UNIT([|__sx_num_is_int64_base8or16_range|], [|src/func/num/__sx_num_is_int64_base8or16_range.m4|])dnl
 M_UNIT([|__sx_num_is_int64_base10or16_range|], [|src/func/num/__sx_num_is_int64_base10or16_range.m4|])dnl
 M_UNIT([|__sx_num_is_int128_range|], [|src/func/num/__sx_num_is_int128_range.m4|])dnl
+M_UNIT([|__sx_num_is_int256_range|], [|src/func/num/__sx_num_is_int256_range.m4|])dnl
 M_UNIT([|__sx_num_is_int128_base8_range|], [|src/func/num/__sx_num_is_int128_base8_range.m4|])dnl
 M_UNIT([|__sx_num_is_int128_base10_range|], [|src/func/num/__sx_num_is_int128_base10_range.m4|])dnl
 M_UNIT([|__sx_num_is_int128_base16_range|], [|src/func/num/__sx_num_is_int128_base16_range.m4|])dnl
