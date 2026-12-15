@@ -128,6 +128,8 @@ M_UNIT([|SX_STR_GR|], [|src/const/str/SX_STR_GR.m4|])dnl
 M_UNIT([|SX_STR_GR_ARGS|], [|src/const/str/SX_STR_GR_ARGS.m4|])dnl
 M_UNIT([|SX_STR_BIN|], [|src/const/str/SX_STR_BIN.m4|])dnl
 M_UNIT([|SX_STR_BIN_ARGS|], [|src/const/str/SX_STR_BIN_ARGS.m4|])dnl
+M_UNIT([|SX_STR_NZBIN|], [|src/const/str/SX_STR_NZBIN.m4|])dnl
+M_UNIT([|SX_STR_NZBIN_ARGS|], [|src/const/str/SX_STR_NZBIN_ARGS.m4|])dnl
 M_UNIT([|SX_STR_OCT|], [|src/const/str/SX_STR_OCT.m4|])dnl
 M_UNIT([|SX_STR_OCT_ARGS|], [|src/const/str/SX_STR_OCT_ARGS.m4|])dnl
 M_UNIT([|SX_STR_NZOCT|], [|src/const/str/SX_STR_NZOCT.m4|])dnl

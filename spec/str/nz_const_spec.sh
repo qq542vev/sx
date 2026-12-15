@@ -10,6 +10,8 @@ Describe 'SX_STR_NZ* 定数'
 
   case "${SXTEST_LOAD_MOD+x}" in
     '')
+      sxtest_load ./build/modules/SX_STR_NZBIN.sh
+      sxtest_load ./build/modules/SX_STR_NZBIN_ARGS.sh
       sxtest_load ./build/modules/SX_STR_NZOCT.sh
       sxtest_load ./build/modules/SX_STR_NZOCT_ARGS.sh
       sxtest_load ./build/modules/SX_STR_NZDIGIT.sh
@@ -19,8 +21,9 @@ Describe 'SX_STR_NZ* 定数'
       ;;
   esac
 
-  It 'NZOCT / NZDIGIT / NZXDIGIT を ASCII 順の非ゼロ集合として保持すること'
+  It 'NZBIN / NZOCT / NZDIGIT / NZXDIGIT を ASCII 順の非ゼロ集合として保持すること'
     When call :
+    The variable SX_STR_NZBIN should equal '1'
     The variable SX_STR_NZOCT should equal '1234567'
     The variable SX_STR_NZDIGIT should equal '123456789'
     The variable SX_STR_NZXDIGIT should equal '123456789ABCDEFabcdef'
@@ -28,6 +31,7 @@ Describe 'SX_STR_NZ* 定数'
 
   It '*_ARGS を単一引用符区切りの引数列として保持すること'
     When call :
+    The variable SX_STR_NZBIN_ARGS should equal "'1'"
     The variable SX_STR_NZOCT_ARGS should equal "'1' '2' '3' '4' '5' '6' '7'"
     The variable SX_STR_NZDIGIT_ARGS should equal "'1' '2' '3' '4' '5' '6' '7' '8' '9'"
     The variable SX_STR_NZXDIGIT_ARGS should equal "'1' '2' '3' '4' '5' '6' '7' '8' '9' 'A' 'B' 'C' 'D' 'E' 'F' 'a' 'b' 'c' 'd' 'e' 'f'"
@@ -35,6 +39,7 @@ Describe 'SX_STR_NZ* 定数'
 
   It 'すべての定数が readonly であること'
     When call sx_var_is_ro \
+      SX_STR_NZBIN SX_STR_NZBIN_ARGS \
       SX_STR_NZOCT SX_STR_NZOCT_ARGS \
       SX_STR_NZDIGIT SX_STR_NZDIGIT_ARGS \
       SX_STR_NZXDIGIT SX_STR_NZXDIGIT_ARGS

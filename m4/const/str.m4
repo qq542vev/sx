@@ -79,6 +79,8 @@ define([|M_STR_CONTROL|], [|M_STR_CNTRL()M_STR_C1()|])dnl
 define([|M_STR_CONTROL_ARGS|], [|M_STR_CNTRL_ARGS() M_STR_C1_ARGS()|])dnl
 define([|M_STR_BIN|], [|01|])dnl
 define([|M_STR_BIN_ARGS|], [|'0' '1'|])dnl
+define([|M_STR_NZBIN|], [|1|])dnl
+define([|M_STR_NZBIN_ARGS|], [|'1'|])dnl
 define([|M_STR_OCT|], [|01234567|])dnl
 define([|M_STR_OCT_ARGS|], [|'0' '1' '2' '3' '4' '5' '6' '7'|])dnl
 define([|M_STR_NZOCT|], [|1234567|])dnl
