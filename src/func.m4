@@ -1598,8 +1598,8 @@ M_UNIT([|sx_str_is_graphic|], [|src/func/str/sx_str_is_graphic.m4|])dnl
 M_UNIT([|__sx_str_is_graphic|], [|src/func/str/__sx_str_is_graphic.m4|])dnl
 M_UNIT([|sx_str_is_gr|], [|src/func/str/sx_str_is_gr.m4|])dnl
 M_UNIT([|__sx_str_is_gr|], [|src/func/str/__sx_str_is_gr.m4|])dnl
-M_UNIT([|sx_str_is_hex|], [|src/func/str/sx_str_is_hex.m4|])dnl
-M_UNIT([|__sx_str_is_hex|], [|src/func/str/__sx_str_is_hex.m4|])dnl
+M_UNIT([|sx_str_is_xdigit|], [|src/func/str/sx_str_is_xdigit.m4|])dnl
+M_UNIT([|__sx_str_is_xdigit|], [|src/func/str/__sx_str_is_xdigit.m4|])dnl
 M_UNIT([|sx_str_is_lower|], [|src/func/str/sx_str_is_lower.m4|])dnl
 M_UNIT([|__sx_str_is_lower|], [|src/func/str/__sx_str_is_lower.m4|])dnl
 M_UNIT([|sx_str_is_nonascii|], [|src/func/str/sx_str_is_nonascii.m4|])dnl
