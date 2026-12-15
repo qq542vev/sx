@@ -1578,6 +1578,8 @@ M_UNIT([|sx_str_is_ascii|], [|src/func/str/sx_str_is_ascii.m4|])dnl
 M_UNIT([|__sx_str_is_ascii|], [|src/func/str/__sx_str_is_ascii.m4|])dnl
 M_UNIT([|sx_str_is_bin|], [|src/func/str/sx_str_is_bin.m4|])dnl
 M_UNIT([|__sx_str_is_bin|], [|src/func/str/__sx_str_is_bin.m4|])dnl
+M_UNIT([|sx_str_is_nzbin|], [|src/func/str/sx_str_is_nzbin.m4|])dnl
+M_UNIT([|__sx_str_is_nzbin|], [|src/func/str/__sx_str_is_nzbin.m4|])dnl
 M_UNIT([|sx_str_is_blank|], [|src/func/str/sx_str_is_blank.m4|])dnl
 M_UNIT([|__sx_str_is_blank|], [|src/func/str/__sx_str_is_blank.m4|])dnl
 M_UNIT([|sx_str_is_byte|], [|src/func/str/sx_str_is_byte.m4|])dnl
@@ -1592,6 +1594,8 @@ M_UNIT([|sx_str_is_control|], [|src/func/str/sx_str_is_control.m4|])dnl
 M_UNIT([|__sx_str_is_control|], [|src/func/str/__sx_str_is_control.m4|])dnl
 M_UNIT([|sx_str_is_digit|], [|src/func/str/sx_str_is_digit.m4|])dnl
 M_UNIT([|__sx_str_is_digit|], [|src/func/str/__sx_str_is_digit.m4|])dnl
+M_UNIT([|sx_str_is_nzdigit|], [|src/func/str/sx_str_is_nzdigit.m4|])dnl
+M_UNIT([|__sx_str_is_nzdigit|], [|src/func/str/__sx_str_is_nzdigit.m4|])dnl
 M_UNIT([|sx_str_is_graph|], [|src/func/str/sx_str_is_graph.m4|])dnl
 M_UNIT([|__sx_str_is_graph|], [|src/func/str/__sx_str_is_graph.m4|])dnl
 M_UNIT([|sx_str_is_graphic|], [|src/func/str/sx_str_is_graphic.m4|])dnl
@@ -1600,6 +1604,8 @@ M_UNIT([|sx_str_is_gr|], [|src/func/str/sx_str_is_gr.m4|])dnl
 M_UNIT([|__sx_str_is_gr|], [|src/func/str/__sx_str_is_gr.m4|])dnl
 M_UNIT([|sx_str_is_xdigit|], [|src/func/str/sx_str_is_xdigit.m4|])dnl
 M_UNIT([|__sx_str_is_xdigit|], [|src/func/str/__sx_str_is_xdigit.m4|])dnl
+M_UNIT([|sx_str_is_nzxdigit|], [|src/func/str/sx_str_is_nzxdigit.m4|])dnl
+M_UNIT([|__sx_str_is_nzxdigit|], [|src/func/str/__sx_str_is_nzxdigit.m4|])dnl
 M_UNIT([|sx_str_is_lower|], [|src/func/str/sx_str_is_lower.m4|])dnl
 M_UNIT([|__sx_str_is_lower|], [|src/func/str/__sx_str_is_lower.m4|])dnl
 M_UNIT([|sx_str_is_nonascii|], [|src/func/str/sx_str_is_nonascii.m4|])dnl
@@ -1608,6 +1614,8 @@ M_UNIT([|sx_str_is_nonempty|], [|src/func/str/sx_str_is_nonempty.m4|])dnl
 M_UNIT([|__sx_str_is_nonempty|], [|src/func/str/__sx_str_is_nonempty.m4|])dnl
 M_UNIT([|sx_str_is_oct|], [|src/func/str/sx_str_is_oct.m4|])dnl
 M_UNIT([|__sx_str_is_oct|], [|src/func/str/__sx_str_is_oct.m4|])dnl
+M_UNIT([|sx_str_is_nzoct|], [|src/func/str/sx_str_is_nzoct.m4|])dnl
+M_UNIT([|__sx_str_is_nzoct|], [|src/func/str/__sx_str_is_nzoct.m4|])dnl
 M_UNIT([|sx_str_is_of|], [|src/func/str/sx_str_is_of.m4|])dnl
 M_UNIT([|__sx_str_is_of|], [|src/func/str/__sx_str_is_of.m4|])dnl
 M_UNIT([|sx_str_is_print|], [|src/func/str/sx_str_is_print.m4|])dnl
