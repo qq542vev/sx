@@ -62,6 +62,7 @@ Describe 'make による全体版・部分版の生成'
       32
       64
       128
+      256
     End
 
     It "数値域 $1 で必要な定数を参照でき、最小値を含まないこと"
@@ -71,6 +72,7 @@ Describe 'make による全体版・部分版の生成'
           32) expected=$SX_NUM_I32_MAX;;
           64) expected=$SX_NUM_I64_MAX;;
           128) expected=$SX_NUM_I128_MAX;;
+          256) expected=$SX_NUM_I256_MAX;;
         esac
         [ "$SX_SYS_NUM_MAX" = "$expected" ]
       ' "$1"
@@ -81,6 +83,7 @@ Describe 'make による全体版・部分版の生成'
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I32_MIN='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I64_MIN='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I128_MIN='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I256_MIN='
     End
   End
 
@@ -89,6 +92,7 @@ Describe 'make による全体版・部分版の生成'
       32
       64
       128
+      256
     End
 
     It "数値域 $1 で必要な定数を参照でき、最大値・最小値を含まないこと"
@@ -98,6 +102,7 @@ Describe 'make による全体版・部分版の生成'
           32) expected=$SX_NUM_I32_NMAX;;
           64) expected=$SX_NUM_I64_NMAX;;
           128) expected=$SX_NUM_I128_NMAX;;
+          256) expected=$SX_NUM_I256_NMAX;;
         esac
         [ "$SX_SYS_NUM_NMAX" = "$expected" ]
       ' "$1"
@@ -109,9 +114,11 @@ Describe 'make による全体版・部分版の生成'
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I32_MAX='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I64_MAX='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I128_MAX='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I256_MAX='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I32_MIN='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I64_MIN='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I128_MIN='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I256_MIN='
     End
   End
 

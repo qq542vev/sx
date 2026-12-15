@@ -261,7 +261,7 @@ Describe 'sx_const_check'
     When call :
     The variable SX_CFG_META_ACCEPT_SIG_ARR should equal '?*'
     The variable SX_CFG_META_ACCEPT_SKIP_CHK should equal '[01]'
-    The variable SX_CFG_META_ACCEPT_NUM_RANGE should equal '32|64|128'
+    The variable SX_CFG_META_ACCEPT_NUM_RANGE should equal '32|64|128|256'
     The variable SX_CFG_META_ACCEPT_SEP should equal '?*'
     The variable SX_CFG_META_ACCEPT_ARR_HOLE should equal '*'
     The variable SX_CFG_META_ACCEPT_NUM_FLOAT_EXP_MAX should equal '*'

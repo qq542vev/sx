@@ -189,6 +189,19 @@ Describe 'sx_cfg_set()'
 		The variable SX_CFG_NUM_RANGE should equal 64
 	End
 
+	It 'NUM_RANGE=256 で数値派生値も更新すること'
+		load_subject sx_cfg_set
+		When call sx_cfg_set "NUM_RANGE=256"
+		The status should be success
+		The variable SX_CFG_NUM_RANGE should equal 256
+		The variable SX_SYS_NUM_WLEN should equal "${SX_NUM_I256_WLEN}"
+		The variable SX_SYS_NUM_QM should equal "${SX_NUM_I256_QM}"
+		The variable SX_SYS_NUM_ZR should equal "${SX_NUM_I256_ZR}"
+		The variable SX_SYS_NUM_MAX should equal "${SX_NUM_I256_MAX}"
+		The variable SX_SYS_NUM_MIN should equal "${SX_NUM_I256_MIN}"
+		The variable SX_SYS_NUM_NMAX should equal "${SX_NUM_I256_NMAX}"
+	End
+
 	It '値をデフォルトにリセットできること'
 		load_subject sx_cfg_set
 		SX_CFG_NUM_RANGE=64

@@ -14,6 +14,7 @@ Describe 'sx_cfg_is_valid -efu 環境検証'
       'NUM_RANGE=32' 0
       'NUM_RANGE=64' 0
       'NUM_RANGE=128' 0
+      'NUM_RANGE=256' 0
       'NUM_FLOAT_EXP_MAX=1' 0
       'NUM_FLOAT_EXP_MAX=10000' 0
       'NUM_FLOAT_EXP_MAX=0' 0
