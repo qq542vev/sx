@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_SYS_NUM_MIN __sx_num_add_int __sx_num_cmp_fixed __sx_num_divmod_int __sx_num_is_int_base10_safe __sx_num_sub_int __sx_var_bind_init __sx_var_ubind|])dnl
+M_REQUIRE([|__sx_num_add_int __sx_num_cmp_fixed __sx_num_divmod_int __sx_num_is_int_base10_safe __sx_num_sub_int __sx_var_bind_init __sx_var_ubind|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_range - 数値の範囲を生成する（内部用）
@@ -54,10 +54,10 @@ __sx_num_range() {
 			+*) Q_t="${Q_t#+}";;
 		esac
 
-		# 高速経路: 全入力が設定幅に収まり、増分が最小値でない場合。
-		# 最小値の増分は絶対値化で溢れるため低速経路に回す。
+		# 高速経路: 全入力が符号対称範囲に収まる場合。
+		# 最小値は定義域外であり、増分の絶対値化で溢れない。
 		# 幅と増分の組み合わせは新しい入力のみで判定する。
-		if __sx_num_is_int_base10_safe "${Q_s}" "${Q_e}" "${Q_t}" && M_STR_NE([|"${Q_t}"|], [|"${SX_SYS_NUM_MIN}"|]); then
+		if __sx_num_is_int_base10_safe "${Q_s}" "${Q_e}" "${Q_t}"; then
 			case "$((Q_s == Q_e || (Q_s < Q_e && Q_t < 0) || (Q_e < Q_s && 0 < Q_t)))" in 1)
 				continue
 			esac
