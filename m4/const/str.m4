@@ -129,6 +129,10 @@ define([|M_STR_NZDIGIT|], [|123456789|])dnl
 define([|M_STR_NZDIGIT_ARGS|], [|'1' '2' '3' '4' '5' '6' '7' '8' '9'|])dnl
 define([|M_STR_XDIGIT|], [|0123456789ABCDEFabcdef|])dnl
 define([|M_STR_XDIGIT_ARGS|], [|'0' '1' '2' '3' '4' '5' '6' '7' '8' '9' 'A' 'B' 'C' 'D' 'E' 'F' 'a' 'b' 'c' 'd' 'e' 'f'|])dnl
+define([|M_STR_UXDIGIT|], [|0123456789ABCDEF|])dnl
+define([|M_STR_UXDIGIT_ARGS|], [|'0' '1' '2' '3' '4' '5' '6' '7' '8' '9' 'A' 'B' 'C' 'D' 'E' 'F'|])dnl
+define([|M_STR_LXDIGIT|], [|0123456789abcdef|])dnl
+define([|M_STR_LXDIGIT_ARGS|], [|'0' '1' '2' '3' '4' '5' '6' '7' '8' '9' 'a' 'b' 'c' 'd' 'e' 'f'|])dnl
 define([|M_STR_NZXDIGIT|], [|123456789ABCDEFabcdef|])dnl
 define([|M_STR_NZXDIGIT_ARGS|], [|'1' '2' '3' '4' '5' '6' '7' '8' '9' 'A' 'B' 'C' 'D' 'E' 'F' 'a' 'b' 'c' 'd' 'e' 'f'|])dnl
 define([|M_STR_UPPER|], [|ABCDEFGHIJKLMNOPQRSTUVWXYZ|])dnl

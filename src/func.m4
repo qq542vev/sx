@@ -1690,6 +1690,10 @@ M_UNIT([|sx_str_is_gr94|], [|src/func/str/sx_str_is_gr94.m4|])dnl
 M_UNIT([|__sx_str_is_gr94|], [|src/func/str/__sx_str_is_gr94.m4|])dnl
 M_UNIT([|sx_str_is_xdigit|], [|src/func/str/sx_str_is_xdigit.m4|])dnl
 M_UNIT([|__sx_str_is_xdigit|], [|src/func/str/__sx_str_is_xdigit.m4|])dnl
+M_UNIT([|sx_str_is_uxdigit|], [|src/func/str/sx_str_is_uxdigit.m4|])dnl
+M_UNIT([|__sx_str_is_uxdigit|], [|src/func/str/__sx_str_is_uxdigit.m4|])dnl
+M_UNIT([|sx_str_is_lxdigit|], [|src/func/str/sx_str_is_lxdigit.m4|])dnl
+M_UNIT([|__sx_str_is_lxdigit|], [|src/func/str/__sx_str_is_lxdigit.m4|])dnl
 M_UNIT([|sx_str_is_nzxdigit|], [|src/func/str/sx_str_is_nzxdigit.m4|])dnl
 M_UNIT([|__sx_str_is_nzxdigit|], [|src/func/str/__sx_str_is_nzxdigit.m4|])dnl
 M_UNIT([|sx_str_is_lower|], [|src/func/str/sx_str_is_lower.m4|])dnl

@@ -172,6 +172,10 @@ M_UNIT([|SX_STR_NZDIGIT|], [|src/const/str/SX_STR_NZDIGIT.m4|])dnl
 M_UNIT([|SX_STR_NZDIGIT_ARGS|], [|src/const/str/SX_STR_NZDIGIT_ARGS.m4|])dnl
 M_UNIT([|SX_STR_XDIGIT|], [|src/const/str/SX_STR_XDIGIT.m4|])dnl
 M_UNIT([|SX_STR_XDIGIT_ARGS|], [|src/const/str/SX_STR_XDIGIT_ARGS.m4|])dnl
+M_UNIT([|SX_STR_UXDIGIT|], [|src/const/str/SX_STR_UXDIGIT.m4|])dnl
+M_UNIT([|SX_STR_UXDIGIT_ARGS|], [|src/const/str/SX_STR_UXDIGIT_ARGS.m4|])dnl
+M_UNIT([|SX_STR_LXDIGIT|], [|src/const/str/SX_STR_LXDIGIT.m4|])dnl
+M_UNIT([|SX_STR_LXDIGIT_ARGS|], [|src/const/str/SX_STR_LXDIGIT_ARGS.m4|])dnl
 M_UNIT([|SX_STR_NZXDIGIT|], [|src/const/str/SX_STR_NZXDIGIT.m4|])dnl
 M_UNIT([|SX_STR_NZXDIGIT_ARGS|], [|src/const/str/SX_STR_NZXDIGIT_ARGS.m4|])dnl
 M_UNIT([|SX_STR_UPPER|], [|src/const/str/SX_STR_UPPER.m4|])dnl
