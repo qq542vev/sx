@@ -61,6 +61,40 @@ define([|M_STR_OSC|], [|\x9D|])dnl
 define([|M_STR_PM|], [|\x9E|])dnl
 define([|M_STR_APC|], [|\x9F|])dnl
 
+dnl C1制御文字の7ビット表現 (ESC Fe)。2バイト列であり、ブラケット式の文字集合には使えない。
+dnl PAD (ESC @)・HOP (ESC A)・SGCI (ESC Y) は予約位置のため含まない。
+dnl INDは8ビット側に対応する単一定数がないため、7ビット表現のみを追加する。
+define([|M_STR_BPH_7BIT|], [|M_STR_ESC()B|])dnl
+define([|M_STR_NBH_7BIT|], [|M_STR_ESC()C|])dnl
+define([|M_STR_IND_7BIT|], [|M_STR_ESC()D|])dnl
+define([|M_STR_NEL_7BIT|], [|M_STR_ESC()E|])dnl
+define([|M_STR_SSA_7BIT|], [|M_STR_ESC()F|])dnl
+define([|M_STR_ESA_7BIT|], [|M_STR_ESC()G|])dnl
+define([|M_STR_HTS_7BIT|], [|M_STR_ESC()H|])dnl
+define([|M_STR_HTJ_7BIT|], [|M_STR_ESC()I|])dnl
+define([|M_STR_VTS_7BIT|], [|M_STR_ESC()J|])dnl
+define([|M_STR_PLD_7BIT|], [|M_STR_ESC()K|])dnl
+define([|M_STR_PLU_7BIT|], [|M_STR_ESC()L|])dnl
+define([|M_STR_RI_7BIT|], [|M_STR_ESC()M|])dnl
+define([|M_STR_SS2_7BIT|], [|M_STR_ESC()N|])dnl
+define([|M_STR_SS3_7BIT|], [|M_STR_ESC()O|])dnl
+define([|M_STR_DCS_7BIT|], [|M_STR_ESC()P|])dnl
+define([|M_STR_PU1_7BIT|], [|M_STR_ESC()Q|])dnl
+define([|M_STR_PU2_7BIT|], [|M_STR_ESC()R|])dnl
+define([|M_STR_STS_7BIT|], [|M_STR_ESC()S|])dnl
+define([|M_STR_CCH_7BIT|], [|M_STR_ESC()T|])dnl
+define([|M_STR_MW_7BIT|], [|M_STR_ESC()U|])dnl
+define([|M_STR_SPA_7BIT|], [|M_STR_ESC()V|])dnl
+define([|M_STR_EPA_7BIT|], [|M_STR_ESC()W|])dnl
+define([|M_STR_SOS_7BIT|], [|M_STR_ESC()X|])dnl
+define([|M_STR_SCI_7BIT|], [|M_STR_ESC()Z|])dnl
+dnl CSIの最終文字は引用終端と重なるため、M_STR_B5B()で表す。
+define([|M_STR_CSI_7BIT|], [|M_STR_ESC()M_STR_B5B()|])dnl
+define([|M_STR_ST_7BIT|], [|M_STR_ESC()\|])dnl
+define([|M_STR_OSC_7BIT|], [|M_STR_ESC()]|])dnl
+define([|M_STR_PM_7BIT|], [|M_STR_ESC()^|])dnl
+define([|M_STR_APC_7BIT|], [|M_STR_ESC()_|])dnl
+
 define([|M_STR_C1|], [|\x80\x81\x82\x83\x84\x85\x86\x87\x88\x89\x8A\x8B\x8C\x8D\x8E\x8F\x90\x91\x92\x93\x94\x95\x96\x97\x98\x99\x9A\x9B\x9C\x9D\x9E\x9F|])dnl
 
 define([|M_STR_GR|], [|\xA0\xA1\xA2\xA3\xA4\xA5\xA6\xA7\xA8\xA9\xAA\xAB\xAC\xAD\xAE\xAF\xB0\xB1\xB2\xB3\xB4\xB5\xB6\xB7\xB8\xB9\xBA\xBB\xBC\xBD\xBE\xBF\xC0\xC1\xC2\xC3\xC4\xC5\xC6\xC7\xC8\xC9\xCA\xCB\xCC\xCD\xCE\xCF\xD0\xD1\xD2\xD3\xD4\xD5\xD6\xD7\xD8\xD9\xDA\xDB\xDC\xDD\xDE\xDF\xE0\xE1\xE2\xE3\xE4\xE5\xE6\xE7\xE8\xE9\xEA\xEB\xEC\xED\xEE\xEF\xF0\xF1\xF2\xF3\xF4\xF5\xF6\xF7\xF8\xF9\xFA\xFB\xFC\xFD\xFE\xFF|])dnl

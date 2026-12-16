@@ -34,33 +34,62 @@ Describe 'sx_const_check'
       sxtest_load ./build/modules/SX_STR_NONASCII.sh
       sxtest_load ./build/modules/SX_STR_BYTE.sh
       sxtest_load ./build/modules/SX_STR_BPH.sh
+      sxtest_load ./build/modules/SX_STR_BPH_7BIT.sh
       sxtest_load ./build/modules/SX_STR_NBH.sh
+      sxtest_load ./build/modules/SX_STR_NBH_7BIT.sh
+      sxtest_load ./build/modules/SX_STR_IND_7BIT.sh
       sxtest_load ./build/modules/SX_STR_NEL.sh
+      sxtest_load ./build/modules/SX_STR_NEL_7BIT.sh
       sxtest_load ./build/modules/SX_STR_SSA.sh
+      sxtest_load ./build/modules/SX_STR_SSA_7BIT.sh
       sxtest_load ./build/modules/SX_STR_ESA.sh
+      sxtest_load ./build/modules/SX_STR_ESA_7BIT.sh
       sxtest_load ./build/modules/SX_STR_HTS.sh
+      sxtest_load ./build/modules/SX_STR_HTS_7BIT.sh
       sxtest_load ./build/modules/SX_STR_HTJ.sh
+      sxtest_load ./build/modules/SX_STR_HTJ_7BIT.sh
       sxtest_load ./build/modules/SX_STR_VTS.sh
+      sxtest_load ./build/modules/SX_STR_VTS_7BIT.sh
       sxtest_load ./build/modules/SX_STR_PLD.sh
+      sxtest_load ./build/modules/SX_STR_PLD_7BIT.sh
       sxtest_load ./build/modules/SX_STR_PLU.sh
+      sxtest_load ./build/modules/SX_STR_PLU_7BIT.sh
       sxtest_load ./build/modules/SX_STR_RI.sh
+      sxtest_load ./build/modules/SX_STR_RI_7BIT.sh
       sxtest_load ./build/modules/SX_STR_SS2.sh
+      sxtest_load ./build/modules/SX_STR_SS2_7BIT.sh
       sxtest_load ./build/modules/SX_STR_SS3.sh
+      sxtest_load ./build/modules/SX_STR_SS3_7BIT.sh
       sxtest_load ./build/modules/SX_STR_DCS.sh
+      sxtest_load ./build/modules/SX_STR_DCS_7BIT.sh
       sxtest_load ./build/modules/SX_STR_PU1.sh
+      sxtest_load ./build/modules/SX_STR_PU1_7BIT.sh
       sxtest_load ./build/modules/SX_STR_PU2.sh
+      sxtest_load ./build/modules/SX_STR_PU2_7BIT.sh
       sxtest_load ./build/modules/SX_STR_STS.sh
+      sxtest_load ./build/modules/SX_STR_STS_7BIT.sh
       sxtest_load ./build/modules/SX_STR_CCH.sh
+      sxtest_load ./build/modules/SX_STR_CCH_7BIT.sh
       sxtest_load ./build/modules/SX_STR_MW.sh
+      sxtest_load ./build/modules/SX_STR_MW_7BIT.sh
       sxtest_load ./build/modules/SX_STR_SPA.sh
+      sxtest_load ./build/modules/SX_STR_SPA_7BIT.sh
       sxtest_load ./build/modules/SX_STR_EPA.sh
+      sxtest_load ./build/modules/SX_STR_EPA_7BIT.sh
       sxtest_load ./build/modules/SX_STR_SOS.sh
+      sxtest_load ./build/modules/SX_STR_SOS_7BIT.sh
       sxtest_load ./build/modules/SX_STR_SCI.sh
+      sxtest_load ./build/modules/SX_STR_SCI_7BIT.sh
       sxtest_load ./build/modules/SX_STR_CSI.sh
+      sxtest_load ./build/modules/SX_STR_CSI_7BIT.sh
       sxtest_load ./build/modules/SX_STR_ST.sh
+      sxtest_load ./build/modules/SX_STR_ST_7BIT.sh
       sxtest_load ./build/modules/SX_STR_OSC.sh
+      sxtest_load ./build/modules/SX_STR_OSC_7BIT.sh
       sxtest_load ./build/modules/SX_STR_PM.sh
+      sxtest_load ./build/modules/SX_STR_PM_7BIT.sh
       sxtest_load ./build/modules/SX_STR_APC.sh
+      sxtest_load ./build/modules/SX_STR_APC_7BIT.sh
       sxtest_load ./build/modules/SX_STR_C1.sh
       sxtest_load ./build/modules/SX_STR_C0.sh
       sxtest_load ./build/modules/SX_STR_CONTROL.sh
@@ -228,6 +257,50 @@ Describe 'sx_const_check'
     End
 
     It '対応する8ビット表現の値を保持すること'
+      When call :
+      The variable "$1" should equal "$2"
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro "$1"
+      The status should be success
+    End
+  End
+
+  Context 'C1制御コードの7ビット表現（INDを含む。8ビット側に対応定数はない）'
+    Parameters
+      SX_STR_BPH_7BIT $'\033B'
+      SX_STR_NBH_7BIT $'\033C'
+      SX_STR_IND_7BIT $'\033D'
+      SX_STR_NEL_7BIT $'\033E'
+      SX_STR_SSA_7BIT $'\033F'
+      SX_STR_ESA_7BIT $'\033G'
+      SX_STR_HTS_7BIT $'\033H'
+      SX_STR_HTJ_7BIT $'\033I'
+      SX_STR_VTS_7BIT $'\033J'
+      SX_STR_PLD_7BIT $'\033K'
+      SX_STR_PLU_7BIT $'\033L'
+      SX_STR_RI_7BIT $'\033M'
+      SX_STR_SS2_7BIT $'\033N'
+      SX_STR_SS3_7BIT $'\033O'
+      SX_STR_DCS_7BIT $'\033P'
+      SX_STR_PU1_7BIT $'\033Q'
+      SX_STR_PU2_7BIT $'\033R'
+      SX_STR_STS_7BIT $'\033S'
+      SX_STR_CCH_7BIT $'\033T'
+      SX_STR_MW_7BIT $'\033U'
+      SX_STR_SPA_7BIT $'\033V'
+      SX_STR_EPA_7BIT $'\033W'
+      SX_STR_SOS_7BIT $'\033X'
+      SX_STR_SCI_7BIT $'\033Z'
+      SX_STR_CSI_7BIT $'\033['
+      SX_STR_ST_7BIT $'\033\\'
+      SX_STR_OSC_7BIT $'\033]'
+      SX_STR_PM_7BIT $'\033^'
+      SX_STR_APC_7BIT $'\033_'
+    End
+
+    It 'ESCと最終文字からなる7ビット表現の値を保持すること'
       When call :
       The variable "$1" should equal "$2"
     End

@@ -15,6 +15,11 @@ Describe '番号付き単一文字のマクロと定数宣言'
     m4 -- m4/common.m4 "src/const/str/SX_STR_B$1.m4"
   }
 
+  c1_7bit_macro_source() {
+    # LFが末尾改行として除去されないよう、値の前後に印を付ける。
+    printf ':M_STR_%s_7BIT:\n' "$1" | m4 -- m4/common.m4 -
+  }
+
   Context '7ビット側のマクロ値'
     Parameters
       01 $'\001'
@@ -51,6 +56,23 @@ Describe '番号付き単一文字のマクロと定数宣言'
 
     It '非ASCII文字を埋め込まずエスケープ列で展開すること'
       When run byte_macro_source "$1"
+      The status should be success
+      The output should equal ":$2:"
+    End
+  End
+
+  Context 'C1制御コード7ビット表現のマクロ値'
+    Parameters
+      IND $'\033D'
+      CSI $'\033['
+      ST $'\033\\'
+      OSC $'\033]'
+      PM $'\033^'
+      APC $'\033_'
+    End
+
+    It '引用に注意が必要な最終文字も実バイトで展開すること'
+      When run c1_7bit_macro_source "$1"
       The status should be success
       The output should equal ":$2:"
     End

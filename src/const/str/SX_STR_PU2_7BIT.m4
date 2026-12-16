@@ -1,0 +1,2 @@
+M_REQUIRE([||])dnl
+M_CONST([|STR_PU2_7BIT|])
