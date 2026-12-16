@@ -1,11 +1,11 @@
 # shellcheck disable=SC3003 # 高位バイトにはPOSIX.1-2024のドル単一引用符を使用する。
 
-Describe 'sx_str_is_gr / __sx_str_is_gr -efu 環境検証'
-  sxtest_load ./build/modules/sx_str_is_gr.sh
+Describe 'sx_str_is_gr96 / __sx_str_is_gr96 -efu 環境検証'
+  sxtest_load ./build/modules/sx_str_is_gr96.sh
 
   Parameters
-    sx_str_is_gr
-    __sx_str_is_gr
+    sx_str_is_gr96
+    __sx_str_is_gr96
   End
 
   It 'GR領域のバイトのみの場合、0を返すこと'

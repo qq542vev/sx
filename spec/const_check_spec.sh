@@ -94,7 +94,8 @@ Describe 'sx_const_check'
       sxtest_load ./build/modules/SX_STR_C1.sh
       sxtest_load ./build/modules/SX_STR_C0.sh
       sxtest_load ./build/modules/SX_STR_CONTROL.sh
-      sxtest_load ./build/modules/SX_STR_GR.sh
+      sxtest_load ./build/modules/SX_STR_GR96.sh
+      sxtest_load ./build/modules/SX_STR_GR94.sh
       sxtest_load ./build/modules/SX_STR_BIN.sh
       sxtest_load ./build/modules/SX_STR_BLANK.sh
       sxtest_load ./build/modules/SX_STR_CNTRL.sh
@@ -171,20 +172,30 @@ Describe 'sx_const_check'
     The status should be success
   End
 
-  It 'GR集合が0xA0～0xFFの96値を昇順に含むこと'
+  It 'GR96集合が0xA0～0xFFの96値を昇順に含むこと'
     When call :
-    The variable SX_STR_GR should equal $'\240\241\242\243\244\245\246\247\250\251\252\253\254\255\256\257\260\261\262\263\264\265\266\267\270\271\272\273\274\275\276\277\300\301\302\303\304\305\306\307\310\311\312\313\314\315\316\317\320\321\322\323\324\325\326\327\330\331\332\333\334\335\336\337\340\341\342\343\344\345\346\347\350\351\352\353\354\355\356\357\360\361\362\363\364\365\366\367\370\371\372\373\374\375\376\377'
-    The variable SX_STR_NONASCII should equal "${SX_STR_C1}${SX_STR_GR}"
+    The variable SX_STR_GR96 should equal $'\240\241\242\243\244\245\246\247\250\251\252\253\254\255\256\257\260\261\262\263\264\265\266\267\270\271\272\273\274\275\276\277\300\301\302\303\304\305\306\307\310\311\312\313\314\315\316\317\320\321\322\323\324\325\326\327\330\331\332\333\334\335\336\337\340\341\342\343\344\345\346\347\350\351\352\353\354\355\356\357\360\361\362\363\364\365\366\367\370\371\372\373\374\375\376\377'
+    The variable SX_STR_NONASCII should equal "${SX_STR_C1}${SX_STR_GR96}"
   End
 
-  It 'GR集合が読み取り専用であること'
-    When call sx_var_is_ro SX_STR_GR
+  It 'GR96集合が読み取り専用であること'
+    When call sx_var_is_ro SX_STR_GR96
     The status should be success
   End
 
-  It '図形集合をASCIIの94値、GRの96値の順に保持すること'
+  It 'GR94集合が0xA1～0xFEの94値を昇順に含むこと'
     When call :
-    The variable SX_STR_GRAPHIC should equal "${SX_STR_GRAPH}${SX_STR_GR}"
+    The variable SX_STR_GR94 should equal $'\241\242\243\244\245\246\247\250\251\252\253\254\255\256\257\260\261\262\263\264\265\266\267\270\271\272\273\274\275\276\277\300\301\302\303\304\305\306\307\310\311\312\313\314\315\316\317\320\321\322\323\324\325\326\327\330\331\332\333\334\335\336\337\340\341\342\343\344\345\346\347\350\351\352\353\354\355\356\357\360\361\362\363\364\365\366\367\370\371\372\373\374\375\376'
+  End
+
+  It 'GR94集合が読み取り専用であること'
+    When call sx_var_is_ro SX_STR_GR94
+    The status should be success
+  End
+
+  It '図形集合をASCIIの94値、GR96の96値の順に保持すること'
+    When call :
+    The variable SX_STR_GRAPHIC should equal "${SX_STR_GRAPH}${SX_STR_GR96}"
     The variable SX_STR_PRINTABLE should equal " ${SX_STR_GRAPHIC}"
   End
 
@@ -193,9 +204,9 @@ Describe 'sx_const_check'
     The status should be success
   End
 
-  It '印字集合をASCIIの95値、GRの96値の順に保持すること'
+  It '印字集合をASCIIの95値、GR96の96値の順に保持すること'
     When call :
-    The variable SX_STR_PRINTABLE should equal "${SX_STR_PRINT}${SX_STR_GR}"
+    The variable SX_STR_PRINTABLE should equal "${SX_STR_PRINT}${SX_STR_GR96}"
   End
 
   It '印字集合が読み取り専用であること'

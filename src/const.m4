@@ -154,8 +154,10 @@ M_UNIT([|SX_STR_C1|], [|src/const/str/SX_STR_C1.m4|])dnl
 M_UNIT([|SX_STR_C1_ARGS|], [|src/const/str/SX_STR_C1_ARGS.m4|])dnl
 M_UNIT([|SX_STR_CONTROL|], [|src/const/str/SX_STR_CONTROL.m4|])dnl
 M_UNIT([|SX_STR_CONTROL_ARGS|], [|src/const/str/SX_STR_CONTROL_ARGS.m4|])dnl
-M_UNIT([|SX_STR_GR|], [|src/const/str/SX_STR_GR.m4|])dnl
-M_UNIT([|SX_STR_GR_ARGS|], [|src/const/str/SX_STR_GR_ARGS.m4|])dnl
+M_UNIT([|SX_STR_GR96|], [|src/const/str/SX_STR_GR96.m4|])dnl
+M_UNIT([|SX_STR_GR96_ARGS|], [|src/const/str/SX_STR_GR96_ARGS.m4|])dnl
+M_UNIT([|SX_STR_GR94|], [|src/const/str/SX_STR_GR94.m4|])dnl
+M_UNIT([|SX_STR_GR94_ARGS|], [|src/const/str/SX_STR_GR94_ARGS.m4|])dnl
 M_UNIT([|SX_STR_BIN|], [|src/const/str/SX_STR_BIN.m4|])dnl
 M_UNIT([|SX_STR_BIN_ARGS|], [|src/const/str/SX_STR_BIN_ARGS.m4|])dnl
 M_UNIT([|SX_STR_NZBIN|], [|src/const/str/SX_STR_NZBIN.m4|])dnl
