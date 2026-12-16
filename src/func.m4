@@ -194,6 +194,16 @@ M_UNIT([|sx_num_edivmod_int|], [|src/func/num/sx_num_edivmod_int.m4|])dnl
 M_UNIT([|__sx_num_edivmod_int|], [|src/func/num/__sx_num_edivmod_int.m4|])dnl
 M_UNIT([|sx_num_is_fixed|], [|src/func/num/sx_num_is_fixed.m4|])dnl
 M_UNIT([|__sx_num_is_fixed|], [|src/func/num/__sx_num_is_fixed.m4|])dnl
+M_UNIT([|sx_num_is_pfixed|], [|src/func/num/sx_num_is_pfixed.m4|])dnl
+M_UNIT([|__sx_num_is_pfixed|], [|src/func/num/__sx_num_is_pfixed.m4|])dnl
+M_UNIT([|sx_num_is_nfixed|], [|src/func/num/sx_num_is_nfixed.m4|])dnl
+M_UNIT([|__sx_num_is_nfixed|], [|src/func/num/__sx_num_is_nfixed.m4|])dnl
+M_UNIT([|sx_num_is_nnfixed|], [|src/func/num/sx_num_is_nnfixed.m4|])dnl
+M_UNIT([|__sx_num_is_nnfixed|], [|src/func/num/__sx_num_is_nnfixed.m4|])dnl
+M_UNIT([|sx_num_is_npfixed|], [|src/func/num/sx_num_is_npfixed.m4|])dnl
+M_UNIT([|__sx_num_is_npfixed|], [|src/func/num/__sx_num_is_npfixed.m4|])dnl
+M_UNIT([|sx_num_is_nzfixed|], [|src/func/num/sx_num_is_nzfixed.m4|])dnl
+M_UNIT([|__sx_num_is_nzfixed|], [|src/func/num/__sx_num_is_nzfixed.m4|])dnl
 M_UNIT([|sx_num_is_float|], [|src/func/num/sx_num_is_float.m4|])dnl
 M_UNIT([|__sx_num_is_float|], [|src/func/num/__sx_num_is_float.m4|])dnl
 M_UNIT([|sx_num_is_float_safe|], [|src/func/num/sx_num_is_float_safe.m4|])dnl

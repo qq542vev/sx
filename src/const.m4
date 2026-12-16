@@ -725,6 +725,14 @@ M_UNIT([|SX_NUM_REJECT_NPINT|], [|src/const/num/SX_NUM_REJECT_NPINT.m4|])dnl
 M_UNIT([|SX_NUM_REJECT_PINT|], [|src/const/num/SX_NUM_REJECT_PINT.m4|])dnl
 M_UNIT([|SX_NUM_REJECT_NINT|], [|src/const/num/SX_NUM_REJECT_NINT.m4|])dnl
 M_UNIT([|SX_NUM_REJECT_FIXED|], [|src/const/num/SX_NUM_REJECT_FIXED.m4|])dnl
+M_UNIT([|SX_NUM_REJECT_PFIXED|], [|src/const/num/SX_NUM_REJECT_PFIXED.m4|])dnl
+M_UNIT([|SX_NUM_REJECT_NFIXED|], [|src/const/num/SX_NUM_REJECT_NFIXED.m4|])dnl
+M_UNIT([|SX_NUM_REJECT_NNFIXED|], [|src/const/num/SX_NUM_REJECT_NNFIXED.m4|])dnl
+M_UNIT([|SX_NUM_REJECT_NPFIXED|], [|src/const/num/SX_NUM_REJECT_NPFIXED.m4|])dnl
+M_UNIT([|SX_NUM_REJECT_NZFIXED|], [|src/const/num/SX_NUM_REJECT_NZFIXED.m4|])dnl
+M_UNIT([|SX_NUM_ACCEPT_PFIXED|], [|src/const/num/SX_NUM_ACCEPT_PFIXED.m4|])dnl
+M_UNIT([|SX_NUM_ACCEPT_NFIXED|], [|src/const/num/SX_NUM_ACCEPT_NFIXED.m4|])dnl
+M_UNIT([|SX_NUM_ACCEPT_NZFIXED|], [|src/const/num/SX_NUM_ACCEPT_NZFIXED.m4|])dnl
 M_UNIT([|SX_NUM_REJECT_FLOAT|], [|src/const/num/SX_NUM_REJECT_FLOAT.m4|])dnl
 M_UNIT([|SX_NUM_REJECT_UFIXED|], [|src/const/num/SX_NUM_REJECT_UFIXED.m4|])dnl
 M_UNIT([|SX_NUM_REJECT_UFLOAT|], [|src/const/num/SX_NUM_REJECT_UFLOAT.m4|])dnl

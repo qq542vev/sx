@@ -1,0 +1,25 @@
+M_REQUIRE([|SX_CFG_SKIP_CHK __sx_num_is_nzfixed|])dnl
+### sx_num_is_nzfixed - すべての引数が 0 でない 10 進の実数表記（固定小数点形式）であるか確認する
+##
+## 使い方:
+##   sx_num_is_nzfixed [文字列1 [文字列2 ...]]
+##
+## 説明:
+##   実処理は内部関数 __sx_num_is_nzfixed に委譲する。
+##   任意で符号（+ または -）を持つ 10 進の固定小数点表記のうち、
+##   数値として 0 でない（正または負）であるかを確認する。
+##   整数部は先頭ゼロを許容せず、小数点を含む場合は小数部に 1 文字以上の数字を要求する。
+##   したがって、"1.0" は許可されるが "1." や ".1" は許可されない。
+##   0, +0, -0, 0.0 などの値がゼロの表記は受理しない。
+##
+## 終了ステータス:
+##    0  すべて 0 でない 10 進の実数表記である (SX_EX_OK)
+##    1  0 でない 10 進の実数表記ではない値が含まれる
+
+sx_num_is_nzfixed() {
+	case "${SX_CFG_SKIP_CHK-}" in 1) __sx_num_is_nzfixed "${@}" || return; return;; esac
+
+	M_CFG_CHECK([|sx_num_is_nzfixed|])
+
+	__sx_num_is_nzfixed "${@}" || return
+}
