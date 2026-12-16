@@ -9,7 +9,7 @@ RUN \
 	: == APTで必要なものをインストール == : && \
 	export DEBIAN_FRONTEND=noninteractive && \
 	apt-get update && \
-	apt-get install -y --no-install-recommends ca-certificates curl git m4 make && \
+	apt-get install -y --no-install-recommends ca-certificates curl git m4 make python3 && \
 	: == 一般ユーザーと作業ディレクトリを作成 == : && \
 	groupadd -g "${USER_GID}" agent && \
 	useradd -m -u "${USER_UID}" -g agent -s /bin/bash agent && \

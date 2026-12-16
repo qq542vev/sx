@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_pint_base10|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_pfixed - すべての引数が正の 10 進の実数表記（固定小数点形式）であるか確認する（内部用）
@@ -21,6 +21,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_pfixed() {
+	case "${*}" in *.*) ;; *)
+		__sx_num_is_pint_base10 "${@}" || return
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in
 			M_NUM_REJECT_PFIXED) ;;
