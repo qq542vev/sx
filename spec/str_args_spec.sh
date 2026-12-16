@@ -75,7 +75,7 @@ EOF
     C0 31 0
     C1 0 32
     CONTROL 32 32
-    GR 0 96
+    GR96 0 96
     BIN 2 0
     OCT 8 0
     DIGIT 10 0
