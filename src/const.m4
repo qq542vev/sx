@@ -88,6 +88,7 @@ M_UNIT([|SX_STR_BPH|], [|src/const/str/SX_STR_BPH.m4|])dnl
 M_UNIT([|SX_STR_BPH_7BIT|], [|src/const/str/SX_STR_BPH_7BIT.m4|])dnl
 M_UNIT([|SX_STR_NBH|], [|src/const/str/SX_STR_NBH.m4|])dnl
 M_UNIT([|SX_STR_NBH_7BIT|], [|src/const/str/SX_STR_NBH_7BIT.m4|])dnl
+M_UNIT([|SX_STR_IND|], [|src/const/str/SX_STR_IND.m4|])dnl
 M_UNIT([|SX_STR_IND_7BIT|], [|src/const/str/SX_STR_IND_7BIT.m4|])dnl
 M_UNIT([|SX_STR_NEL|], [|src/const/str/SX_STR_NEL.m4|])dnl
 M_UNIT([|SX_STR_NEL_7BIT|], [|src/const/str/SX_STR_NEL_7BIT.m4|])dnl

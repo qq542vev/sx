@@ -37,6 +37,7 @@ Describe 'sx_const_check'
       sxtest_load ./build/modules/SX_STR_BPH_7BIT.sh
       sxtest_load ./build/modules/SX_STR_NBH.sh
       sxtest_load ./build/modules/SX_STR_NBH_7BIT.sh
+      sxtest_load ./build/modules/SX_STR_IND.sh
       sxtest_load ./build/modules/SX_STR_IND_7BIT.sh
       sxtest_load ./build/modules/SX_STR_NEL.sh
       sxtest_load ./build/modules/SX_STR_NEL_7BIT.sh
@@ -227,6 +228,7 @@ Describe 'sx_const_check'
     Parameters
       SX_STR_BPH $'\202'
       SX_STR_NBH $'\203'
+      SX_STR_IND $'\204'
       SX_STR_NEL $'\205'
       SX_STR_SSA $'\206'
       SX_STR_ESA $'\207'

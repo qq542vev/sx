@@ -34,6 +34,7 @@ define([|M_STR_DEL|], [|format([|%c|], 127)|])dnl
 
 define([|M_STR_BPH|], [|\x82|])dnl
 define([|M_STR_NBH|], [|\x83|])dnl
+define([|M_STR_IND|], [|\x84|])dnl
 define([|M_STR_NEL|], [|\x85|])dnl
 define([|M_STR_SSA|], [|\x86|])dnl
 define([|M_STR_ESA|], [|\x87|])dnl
@@ -62,8 +63,8 @@ define([|M_STR_PM|], [|\x9E|])dnl
 define([|M_STR_APC|], [|\x9F|])dnl
 
 dnl C1制御文字の7ビット表現 (ESC Fe)。2バイト列であり、ブラケット式の文字集合には使えない。
-dnl PAD (ESC @)・HOP (ESC A)・SGCI (ESC Y) は予約位置のため含まない。
-dnl INDは8ビット側に対応する単一定数がないため、7ビット表現のみを追加する。
+dnl PAD (ESC @)・HOP (ESC A)・SGCI (ESC Y) は標準化されたことがない予約位置のため含まない。
+dnl IND (ESC D) は旧版ECMA-48/ISO 6429で標準化されていた (現行版では削除) ため、8ビット形式と7ビット形式の両方を定義する。
 define([|M_STR_BPH_7BIT|], [|M_STR_ESC()B|])dnl
 define([|M_STR_NBH_7BIT|], [|M_STR_ESC()C|])dnl
 define([|M_STR_IND_7BIT|], [|M_STR_ESC()D|])dnl
