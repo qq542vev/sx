@@ -164,6 +164,8 @@ define([|M_NUM_REJECT_NINT_BASE10OR16|], [|''|*[!M_STR_XDIGIT()]|[!-]*|*[!M_STR_
 
 define([|M_NUM_REJECT_FIXED|], [|''|*[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()+-][!.]*|*?[!M_STR_DIGIT().]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()]*|])dnl
 define([|M_NUM_REJECT_UFIXED|], [|''|*[!M_STR_DIGIT()]|*[!M_STR_DIGIT().]*|[!M_STR_NZDIGIT()][!.]*|*[!M_STR_DIGIT()]*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_REJECT_NZUFIXED|], [|M_NUM_REJECT_UFIXED|])dnl
+define([|M_NUM_ACCEPT_NZUFIXED|], [|*[M_STR_NZDIGIT()]*|])dnl
 define([|M_NUM_REJECT_PFIXED|], [|''|*[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()+][!.]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|*?*[!M_STR_DIGIT().]*|*[!M_STR_DIGIT()+]*[!M_STR_DIGIT()]*|])dnl
 define([|M_NUM_REJECT_NFIXED|], [|''|*[!M_STR_DIGIT()]|[!-]*|*?*[!M_STR_DIGIT().]*|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()][!.]*|*[!M_STR_DIGIT()-]*[!M_STR_DIGIT()]*|])dnl
 define([|M_NUM_REJECT_NNFIXED|], [|''|*[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()+-][!.]*|*?[!M_STR_DIGIT().]*|[!M_STR_DIGIT()+]*[!0.]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()]*|])dnl
