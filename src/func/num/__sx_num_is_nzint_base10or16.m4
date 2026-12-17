@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_nat1_base10or16|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_nzint_base10or16 - すべての引数が 0 以外の整数 であるか確認する（基数 10or16 / 内部用）
@@ -16,6 +16,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_nzint_base10or16() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_nat1_base10or16 "${@}" || return
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in M_NUM_REJECT_NZINT_BASE10OR16)
 			unset CLEANUP

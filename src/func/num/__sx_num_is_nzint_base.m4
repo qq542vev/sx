@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_int_base|])dnl
+M_REQUIRE([|__sx_num_is_int_base __sx_num_is_nat1_base|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_nzint_base - 指定された基数で 0 以外の整数か確認する（内部用）
@@ -12,6 +12,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_rad Q_arg|])dnl
 
 __sx_num_is_nzint_base() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_nat1_base "${@}" || return
+		return
+	esac
+
 	Q_rad="${1}"
 	shift
 

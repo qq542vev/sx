@@ -1,4 +1,5 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_nat1|])dnl
+
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_nzint - すべての引数が 0 以外の整数であるか確認する（内部用）
@@ -17,6 +18,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_nzint() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_nat1 "${@}" || return
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in M_NUM_REJECT_NZINT)
 			unset CLEANUP
