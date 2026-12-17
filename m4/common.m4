@@ -1,4 +1,5 @@
 dnl 定義と依存宣言はこのファイルで管理する。
+divert(-1)dnl
 changequote([|, |])dnl
 changecom()dnl
 
@@ -107,7 +108,6 @@ dnl   判定は a (accept) か r (reject)。パターンは case のパターン
 dnl   ルールには例外だけを書き、一致しなかった場合の判定（デフォルト）は利用側で指定する。
 dnl   別ルールの末尾へ連結できるよう、リスト自体には終端の * を含めない。
 dnl   パターンにはカンマ・不釣り合いな括弧・m4 の引用符を含めない。
-divert(-1)dnl
 define([|M_RULE_DEF|], [|define([|M_RULE_$1|], [|shift($@)|])|])dnl
 dnl M_SH_QUOTE は引数を展開せず保護するため、パターン中のマクロ（M_STR_DIGIT() など）は先に 1 回展開する。
 define([|__M_RULE_EXPAND|], [|$1|])dnl
@@ -140,7 +140,6 @@ define([|__M_RULE_CASE|], [|ifelse(
 	[|__M_RULE_FLUSH([|$1|], [|$2|], [|$3|], [|$4|])__M_RULE_CASE([|$1|], [|$2|], [|$5|], [|$4|]|__M_RULE_PAT([|$6|]), shift(shift(shift(shift(shift(shift($@)))))))|])|])dnl
 define([|__M_RULE_FLUSH|], [|	$4) ifelse([|$3|], [|a|], [|$1|], [|$2|]);;
 |])dnl
-divert(0)dnl
 
 define([|M_STR_EQ|], [|dnl
 { case $1 in $2);; *) ! :;; esac ifelse(eval(2 < $#), 1, [|&& __M_STR_EQ_REST(shift($@))|]); }dnl
