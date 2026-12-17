@@ -106,13 +106,27 @@ define([|M_NUM_REJECT_NAT0_BASE8OR10|], [|''|*[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT(
 define([|M_NUM_REJECT_NAT0_BASE8OR16|], [|''|?|?[!M_STR_OCT()]|[!0]*|?[!M_STR_NZOCT()Xx]?*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]?*|?[!Xx]*[!M_STR_OCT()]*|*?*?[!M_STR_XDIGIT()]*|])dnl
 define([|M_NUM_REJECT_NAT0_BASE10OR16|], [|''|?[!M_STR_DIGIT()]|[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()][!Xx]*|[!0]*[!M_STR_DIGIT()]*|*[!0]*[!M_STR_XDIGIT()]*|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*?|])dnl
 
-define([|M_NUM_REJECT_NAT1|], [|''|[!M_STR_NZDIGIT()]|?[!M_STR_DIGIT()]|[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*|[!0]*[!M_STR_DIGIT()]*|*[!0]*[!M_STR_XDIGIT()]*|[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|])dnl
-define([|M_NUM_REJECT_NAT1_BASE8|], [|''|?|[!0]*|*[!M_STR_OCT()]*|?[!M_STR_NZOCT()]*|])dnl
-define([|M_NUM_REJECT_NAT1_BASE10|], [|''|[!M_STR_NZDIGIT()]*|*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_NAT1_BASE16|], [|''|?|*[!M_STR_XDIGIT()]|?[!Xx]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|*[!0]*[!M_STR_XDIGIT()]*|])dnl
-define([|M_NUM_REJECT_NAT1_BASE8OR10|], [|''|[!M_STR_NZDIGIT()]|*[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()][!M_STR_NZOCT()]*|[!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|])dnl
-define([|M_NUM_REJECT_NAT1_BASE8OR16|], [|''|?|*[!M_STR_XDIGIT()]|[!0]*|?[!M_STR_NZOCT()Xx]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|?[!Xx]*[!M_STR_OCT()]*|*?*?[!M_STR_XDIGIT()]*|])dnl
-define([|M_NUM_REJECT_NAT1_BASE10OR16|], [|''|[!M_STR_NZDIGIT()]|?[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()][!Xx]*|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*|[!0]*[!M_STR_DIGIT()]*|*[!0]*[!M_STR_XDIGIT()]*|])dnl
+M_RULE_DEF([|NUM_NAT1|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|?[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*|], [|r|], [|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|[!0]*[!M_STR_DIGIT()]*|], [|r|], [|*[!0]*[!M_STR_XDIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|])dnl
+define([|M_NUM_REJECT_NAT1|], [|M_RULE_JOIN([|NUM_NAT1|], [|r|])|])dnl
+define([|M_NUM_CASE_NAT1|], [|M_RULE_QUOTED([|NUM_NAT1|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT1_BASE8|], [|r|], [||], [|r|], [|?|], [|r|], [|[!0]*|], [|r|], [|*[!M_STR_OCT()]*|], [|r|], [|?[!M_STR_NZOCT()]*|])dnl
+define([|M_NUM_REJECT_NAT1_BASE8|], [|M_RULE_JOIN([|NUM_NAT1_BASE8|], [|r|])|])dnl
+define([|M_NUM_CASE_NAT1_BASE8|], [|M_RULE_QUOTED([|NUM_NAT1_BASE8|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT1_BASE10|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]*|], [|r|], [|*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_REJECT_NAT1_BASE10|], [|M_RULE_JOIN([|NUM_NAT1_BASE10|], [|r|])|])dnl
+define([|M_NUM_CASE_NAT1_BASE10|], [|M_RULE_QUOTED([|NUM_NAT1_BASE10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT1_BASE16|], [|r|], [||], [|r|], [|?|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|?[!Xx]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|*[!0]*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_REJECT_NAT1_BASE16|], [|M_RULE_JOIN([|NUM_NAT1_BASE16|], [|r|])|])dnl
+define([|M_NUM_CASE_NAT1_BASE16|], [|M_RULE_QUOTED([|NUM_NAT1_BASE16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT1_BASE8OR10|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZOCT()]*|], [|r|], [|[!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|])dnl
+define([|M_NUM_REJECT_NAT1_BASE8OR10|], [|M_RULE_JOIN([|NUM_NAT1_BASE8OR10|], [|r|])|])dnl
+define([|M_NUM_CASE_NAT1_BASE8OR10|], [|M_RULE_QUOTED([|NUM_NAT1_BASE8OR10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT1_BASE8OR16|], [|r|], [||], [|r|], [|?|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!0]*|], [|r|], [|?[!M_STR_NZOCT()Xx]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|?[!Xx]*[!M_STR_OCT()]*|], [|r|], [|*?*?[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_REJECT_NAT1_BASE8OR16|], [|M_RULE_JOIN([|NUM_NAT1_BASE8OR16|], [|r|])|])dnl
+define([|M_NUM_CASE_NAT1_BASE8OR16|], [|M_RULE_QUOTED([|NUM_NAT1_BASE8OR16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT1_BASE10OR16|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|?[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()][!Xx]*|], [|r|], [|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|[!0]*[!M_STR_DIGIT()]*|], [|r|], [|*[!0]*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_REJECT_NAT1_BASE10OR16|], [|M_RULE_JOIN([|NUM_NAT1_BASE10OR16|], [|r|])|])dnl
+define([|M_NUM_CASE_NAT1_BASE10OR16|], [|M_RULE_QUOTED([|NUM_NAT1_BASE10OR16|], [|a|])|])dnl
 
 define([|M_NUM_REJECT_INT|], [|''|*[!M_STR_XDIGIT()]|[!M_STR_DIGIT()+-]*|[!M_STR_NZDIGIT()+-][!M_STR_OCT()]|[!0][!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()Xx]?*|[!0]?[!M_STR_DIGIT()Xx]*|*[!+0-]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!M_STR_OCT()Xx]*|[!M_STR_NZDIGIT()+-][!Xx]*[!M_STR_OCT()]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*?|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|[!0]?[!Xx]*[!M_STR_DIGIT()]*|?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*?*|])dnl
 define([|M_NUM_REJECT_INT_BASE8|], [|''|?|[!0]?|[!0][!0]*|?*[!M_STR_OCT()]*|[!+-][!M_STR_NZOCT()]?*|[!0]?[!M_STR_NZOCT()]*?*|])dnl

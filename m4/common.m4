@@ -101,6 +101,46 @@ define([|__M_CONST_VALUE|], [|ifelse(regexp([|$1!|], [|^[ABCDEFGHIJKLMNOPQRSTUVW
 define([|M_CONST_ESC|], [|readonly SX_$1=__M_CONST_ESC_VALUE(indir([|M_$1|]))|])dnl
 define([|__M_CONST_ESC_VALUE|], [|$'[|$1|]'|])dnl
 
+dnl ---- 判定ルール列 ----
+dnl M_RULE_DEF(名前, 判定, パターン, 判定, パターン, ...)
+dnl   case の腕を上から順に評価し、最初に一致した腕の判定を採用する（先勝ち）。
+dnl   判定は a (accept) か r (reject)。パターンは case のパターン文字列で、空文字は空文字列に一致する。
+dnl   ルールには例外だけを書き、一致しなかった場合の判定（デフォルト）は利用側で指定する。
+dnl   別ルールの末尾へ連結できるよう、リスト自体には終端の * を含めない。
+dnl   パターンにはカンマ・不釣り合いな括弧・m4 の引用符を含めない。
+define([|M_RULE_DEF|], [|define([|M_RULE_$1|], [|shift($@)|])|])dnl
+dnl M_SH_QUOTE は引数を展開せず保護するため、パターン中のマクロ（M_STR_DIGIT() など）は先に 1 回展開する。
+define([|__M_RULE_EXPAND|], [|$1|])dnl
+define([|__M_RULE_PAT|], [|ifelse([|$1|], [||], [|''|], [|$1|])|])dnl
+
+dnl M_RULE_JOIN(名前, 判定)  指定した判定のパターンだけを | で連結する。
+dnl   デフォルトが逆の判定で、かつ同判定のみを並べる旧来の連結定数との互換用。
+dnl   他の判定が混在するルールでは順序の意味が失われるので使わない。
+define([|M_RULE_JOIN|], [|__M_RULE_JOIN([|$2|], [||], M_RULE_$1)|])dnl
+define([|__M_RULE_JOIN|], [|ifelse([|$3|], [||], [|$2|], [|__M_RULE_JOIN([|$1|], ifelse([|$3|], [|$1|], [|ifelse([|$2|], [||], [||], [|[|$2|]|]|)__M_RULE_PAT([|$4|])|], [|[|$2|]|]), shift(shift(shift(shift($@)))))|])|])dnl
+
+dnl M_RULE_QUOTED(名前, デフォルト判定)  実行時に eval で展開する定数用の文字列を出力する。
+dnl   各要素を単一引用符で囲み、末尾にデフォルト判定と * を付けて自己完結させる。
+define([|M_RULE_QUOTED|], [|__M_RULE_QUOTED(M_RULE_$1, [|$2|], [|*|])|])dnl
+define([|__M_RULE_QUOTED|], [|ifelse([|$#|], [|0|], [||], [|M_SH_QUOTE(__M_RULE_EXPAND([|$1|])) M_SH_QUOTE(__M_RULE_EXPAND([|$2|]))ifelse([|$3|], [||], [||], [| __M_RULE_QUOTED(shift(shift($@)))|])|])|])dnl
+
+dnl M_RULE_CASE(名前, 値, accept時, reject時, デフォルト判定)
+dnl   ルール列を case 文へ展開する。隣り合う同判定の腕は | で結合する。
+dnl   デフォルト側の処理が空なら、終端の * の腕は省略する。
+define([|M_RULE_CASE|], [|case $2 in
+__M_RULE_CASE([|$3|], [|$4|], [||], [||], M_RULE_$1)dnl
+ifelse([|$5|], [|a|], [|ifelse([|$3|], [||], [||], [|	*) $3;;
+|])|], [|ifelse([|$4|], [||], [||], [|	*) $4;;
+|])|])dnl
+esac|])dnl
+define([|__M_RULE_CASE|], [|ifelse(
+	[|$5|], [||], [|ifelse([|$3|], [||], [||], [|__M_RULE_FLUSH([|$1|], [|$2|], [|$3|], [|$4|])|])|],
+	[|$3|], [||], [|__M_RULE_CASE([|$1|], [|$2|], [|$5|], __M_RULE_PAT([|$6|]), shift(shift(shift(shift(shift(shift($@)))))))|],
+	[|$3|], [|$5|], [|__M_RULE_CASE([|$1|], [|$2|], [|$3|], [|[|$4|]|]|__M_RULE_PAT([|$6|]), shift(shift(shift(shift(shift(shift($@)))))))|],
+	[|__M_RULE_FLUSH([|$1|], [|$2|], [|$3|], [|$4|])__M_RULE_CASE([|$1|], [|$2|], [|$5|], __M_RULE_PAT([|$6|]), shift(shift(shift(shift(shift(shift($@)))))))|])|])dnl
+define([|__M_RULE_FLUSH|], [|	$4) ifelse([|$3|], [|a|], [|$1|], [|$2|]);;
+|])dnl
+
 define([|M_STR_EQ|], [|dnl
 { case $1 in $2);; *) ! :;; esac ifelse(eval(2 < $#), 1, [|&& __M_STR_EQ_REST(shift($@))|]); }dnl
 |])dnl
