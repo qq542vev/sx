@@ -1,0 +1,2 @@
+M_REQUIRE([||])dnl
+M_CONST([|URI_CASE_PCT_ENCODED|])

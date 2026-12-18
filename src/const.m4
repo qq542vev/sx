@@ -558,7 +558,7 @@ M_UNIT([|SX_URI_SCHEME|], [|src/const/uri/SX_URI_SCHEME.m4|])dnl
 M_UNIT([|SX_URI_SCHEME_ARGS|], [|src/const/uri/SX_URI_SCHEME_ARGS.m4|])dnl
 M_UNIT([|SX_URI_SCHEME_FIRST|], [|src/const/uri/SX_URI_SCHEME_FIRST.m4|])dnl
 M_UNIT([|SX_URI_SCHEME_FIRST_ARGS|], [|src/const/uri/SX_URI_SCHEME_FIRST_ARGS.m4|])dnl
-M_UNIT([|SX_URI_ACCEPT_PCT_ENCODED|], [|src/const/uri/SX_URI_ACCEPT_PCT_ENCODED.m4|])dnl
+M_UNIT([|SX_URI_CASE_PCT_ENCODED|], [|src/const/uri/SX_URI_CASE_PCT_ENCODED.m4|])dnl
 M_UNIT([|SX_NUM_I8_MAX|], [|src/const/num/SX_NUM_I8_MAX.m4|])dnl
 M_UNIT([|SX_NUM_I8_MIN|], [|src/const/num/SX_NUM_I8_MIN.m4|])dnl
 M_UNIT([|SX_NUM_I8_NMAX|], [|src/const/num/SX_NUM_I8_NMAX.m4|])dnl
