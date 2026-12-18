@@ -10,7 +10,7 @@ M_RENAME_QI([|dnl
 ##   内部実装。引数チェックは行わない。
 ##   各引数が数字のみで、1 つ以上の 1-9 を含むか確認する。
 ##   先頭に 0 が付いた位置パラメータは受け付けるが、全て 0 のものは受け付けない。
-##   判定は M_SH_REJECT_POS を評価してから M_SH_ACCEPT_POS を評価する。
+##   拒否パターンを評価してから受理パターンを評価する。
 ##
 ## 終了ステータス:
 ##    0  すべて有効な位置パラメータ (SX_EX_OK)
@@ -20,19 +20,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_sh_is_pos() {
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in
-		M_SH_REJECT_POS)
-			unset CLEANUP
-			return 1
-			;;
-		esac
-		case "${Q_arg}" in
-		M_SH_ACCEPT_POS) ;;
-		*)
-			unset CLEANUP
-			return 1
-			;;
-		esac
+		M_RULE_CASE([|SH_POS|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
 	done
 
 	unset CLEANUP

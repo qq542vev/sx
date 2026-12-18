@@ -521,12 +521,10 @@ M_UNIT([|SX_STR_CHUNK_SKIP_SHORT|], [|src/const/str/SX_STR_CHUNK_SKIP_SHORT.m4|]
 M_UNIT([|SX_STR_CHUNK_SKIP_LONG|], [|src/const/str/SX_STR_CHUNK_SKIP_LONG.m4|])dnl
 M_UNIT([|SX_STR_RCHUNK_SKIP_SHORT|], [|src/const/str/SX_STR_RCHUNK_SKIP_SHORT.m4|])dnl
 M_UNIT([|SX_STR_RCHUNK_SKIP_LONG|], [|src/const/str/SX_STR_RCHUNK_SKIP_LONG.m4|])dnl
-M_UNIT([|SX_SH_REJECT_PARAM|], [|src/const/sh/SX_SH_REJECT_PARAM.m4|])dnl
-M_UNIT([|SX_SH_ACCEPT_PARAM|], [|src/const/sh/SX_SH_ACCEPT_PARAM.m4|])dnl
-M_UNIT([|SX_SH_REJECT_POS|], [|src/const/sh/SX_SH_REJECT_POS.m4|])dnl
-M_UNIT([|SX_SH_ACCEPT_POS|], [|src/const/sh/SX_SH_ACCEPT_POS.m4|])dnl
-M_UNIT([|SX_VAR_REJECT_NAME|], [|src/const/var/SX_VAR_REJECT_NAME.m4|])dnl
-M_UNIT([|SX_VAR_REJECT_CHAIN|], [|src/const/var/SX_VAR_REJECT_CHAIN.m4|])dnl
+M_UNIT([|SX_SH_CASE_PARAM|], [|src/const/sh/SX_SH_CASE_PARAM.m4|])dnl
+M_UNIT([|SX_SH_CASE_POS|], [|src/const/sh/SX_SH_CASE_POS.m4|])dnl
+M_UNIT([|SX_VAR_CASE_NAME|], [|src/const/var/SX_VAR_CASE_NAME.m4|])dnl
+M_UNIT([|SX_VAR_CASE_CHAIN|], [|src/const/var/SX_VAR_CASE_CHAIN.m4|])dnl
 M_UNIT([|SX_GLOB_SP_NORM|], [|src/const/glob/SX_GLOB_SP_NORM.m4|])dnl
 M_UNIT([|SX_GLOB_SP_NORM_ARGS|], [|src/const/glob/SX_GLOB_SP_NORM_ARGS.m4|])dnl
 M_UNIT([|SX_GLOB_SP_NORM_ESC_ARGS|], [|src/const/glob/SX_GLOB_SP_NORM_ESC_ARGS.m4|])dnl

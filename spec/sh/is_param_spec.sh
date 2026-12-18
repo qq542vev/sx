@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_sh_is_param'
-  sxtest_load ./build/modules/SX_SH_REJECT_PARAM.sh ./build/modules/SX_SH_ACCEPT_PARAM.sh ./build/modules/sx_sh_is_param.sh
+  sxtest_load ./build/modules/SX_SH_CASE_PARAM.sh ./build/modules/sx_sh_is_param.sh
 
   It '特殊パラメータに対して成功を返すこと'
     When call sx_sh_is_param @ '*' '#' '?' '-' '$' '!'
@@ -60,45 +60,51 @@ Describe 'sx_sh_is_param'
     The status should be failure
   End
 
-  Describe 'SX_SH_REJECT_PARAM / SX_SH_ACCEPT_PARAM'
-    is_param_eval() {
-      eval "case \"\$1\" in $SX_SH_REJECT_PARAM) return 1;; esac"
-      eval "case \"\$1\" in $SX_SH_ACCEPT_PARAM) return 0;; esac"
-      return 1
-    }
-
-    rejects_only() {
-      eval "case \"\$1\" in $SX_SH_REJECT_PARAM) return 0;; esac"
+  Describe 'SX_SH_CASE_PARAM'
+    is_param_case() {
+      Q_v=$1
+      eval "set -- $SX_SH_CASE_PARAM"
+      while [ "$#" -gt 0 ]; do
+        Q_j=$1
+        Q_p=$2
+        shift 2
+        Q_hit=0
+        eval "case \"\$Q_v\" in $Q_p) Q_hit=1;; esac"
+        if [ "$Q_hit" -eq 1 ]; then
+          case $Q_j in a) return 0;; esac
+          return 1
+        fi
+      done
       return 1
     }
 
     It '定数だけで有効なパラメータを受け付けること'
-      When call is_param_eval aaa
+      When call is_param_case aaa
       The status should be success
     End
 
     It '定数だけで特殊パラメータを受け付けること'
-      When call is_param_eval '@'
+      When call is_param_case '@'
       The status should be success
     End
 
     It '定数だけで先頭 0 付きの位置パラメータを受け付けること'
-      When call is_param_eval 0008
+      When call is_param_case 0008
       The status should be success
     End
 
     It '定数だけで全て 0 の位置パラメータを拒否すること'
-      When call is_param_eval 00
+      When call is_param_case 00
       The status should be failure
     End
 
     It '定数だけで記号を含む文字列を拒否すること'
-      When call is_param_eval 'a-b'
+      When call is_param_case 'a-b'
       The status should be failure
     End
 
-    It 'REJECT 単独では & に一致しないこと'
-      When call rejects_only '&'
+    It '定数だけで単一引用符を拒否すること'
+      When call is_param_case "'"
       The status should be failure
     End
   End

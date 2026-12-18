@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_var_is_name'
-  sxtest_load ./build/modules/sx_var_is_name.sh
+  sxtest_load ./build/modules/SX_VAR_CASE_NAME.sh ./build/modules/sx_var_is_name.sh
   It '有効な変数名に対して成功を返すこと'
     When call sx_var_is_name var1 _var VAR_123
     The status should be success
@@ -28,5 +28,45 @@ Describe 'sx_var_is_name'
     # 実装上、ループが回らないため成功する
     When call sx_var_is_name
     The status should be success
+  End
+
+  Describe 'SX_VAR_CASE_NAME'
+    is_name_case() {
+      Q_v=$1
+      eval "set -- $SX_VAR_CASE_NAME"
+      while [ "$#" -gt 0 ]; do
+        Q_j=$1
+        Q_p=$2
+        shift 2
+        if [ -z "$Q_p" ]; then Q_p="''"; fi
+        Q_hit=0
+        eval "case \"\$Q_v\" in $Q_p) Q_hit=1;; esac"
+        if [ "$Q_hit" -eq 1 ]; then
+          case $Q_j in a) return 0;; esac
+          return 1
+        fi
+      done
+      return 1
+    }
+
+    It '定数だけで有効な変数名を受け付けること'
+      When call is_name_case var1
+      The status should be success
+    End
+
+    It '定数だけで数字始まりを拒否すること'
+      When call is_name_case 1var
+      The status should be failure
+    End
+
+    It '定数だけで空文字列を拒否すること'
+      When call is_name_case ""
+      The status should be failure
+    End
+
+    It '定数だけで二重引用符を拒否すること'
+      When call is_name_case '"'
+      The status should be failure
+    End
   End
 End

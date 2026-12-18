@@ -1,4 +1,6 @@
-dnl 変数名判定用のパターン列 (M_VAR_*)
-dnl REJECT は空文字・数字始まり・WORD 外文字を含む値を拒否する。
-define([|M_VAR_REJECT_NAME|], [|''|[M_STR_DIGIT()]*|*[!"M_STR_WORD()"]*|])dnl
-define([|M_VAR_REJECT_CHAIN|], [|''|*[!"M_STR_WORD()"]|[!"M_STR_ALUND()"]*|*[!"M_STR_WORD()"=-]*|*[!"M_STR_WORD()"][!"M_STR_ALUND()"]*|*[!"M_STR_WORD()"=]*[!"M_STR_WORD()"-]*|*[!"M_STR_WORD()"-]*[!"M_STR_WORD()"=]*|])dnl
+dnl 変数名判定用のルール列 (M_VAR_*)
+dnl 拒否パターンのみを列挙し、一致しなかった場合はデフォルトで受理する。
+M_RULE_DEF([|VAR_NAME|], [|r|], [||], [|r|], [|[M_STR_DIGIT()]*|], [|r|], [|*[!"M_STR_WORD()"]*|])dnl
+define([|M_VAR_CASE_NAME|], [|M_RULE_QUOTED([|VAR_NAME|], [|a|])|])dnl
+M_RULE_DEF([|VAR_CHAIN|], [|r|], [||], [|r|], [|*[!"M_STR_WORD()"]|], [|r|], [|[!"M_STR_ALUND()"]*|], [|r|], [|*[!"M_STR_WORD()"=-]*|], [|r|], [|*[!"M_STR_WORD()"][!"M_STR_ALUND()"]*|], [|r|], [|*[!"M_STR_WORD()"=]*[!"M_STR_WORD()"-]*|], [|r|], [|*[!"M_STR_WORD()"-]*[!"M_STR_WORD()"=]*|])dnl
+define([|M_VAR_CASE_CHAIN|], [|M_RULE_QUOTED([|VAR_CHAIN|], [|a|])|])dnl

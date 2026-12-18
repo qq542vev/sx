@@ -20,10 +20,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_var_is_chain() {
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in M_VAR_REJECT_CHAIN)
-			unset CLEANUP
-			return 1
-		esac
+		M_RULE_CASE([|VAR_CHAIN|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
 	done
 
 	unset CLEANUP
