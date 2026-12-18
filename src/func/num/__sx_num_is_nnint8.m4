@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nnint __sx_num_is_int8sym_range|])dnl
+M_REQUIRE([|__sx_num_is_int8sym_range __sx_num_is_nnint|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_nnint8 - すべての引数が 8 ビット符号付き非負整数（0以上の整数）（0..127）か確認する（内部用）
 ##

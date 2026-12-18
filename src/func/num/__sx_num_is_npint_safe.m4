@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_npint32sym __sx_num_is_npint64sym __sx_num_is_npint128sym __sx_num_is_npint256sym|])dnl
+M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_npint128sym __sx_num_is_npint256sym __sx_num_is_npint32sym __sx_num_is_npint64sym|])dnl
 pushdef([|CLEANUP|])dnl
 ### __sx_num_is_npint_safe - 設定された数値範囲に基づいて検証を行う（内部用）
 ##

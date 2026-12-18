@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nnint_base8or16 __sx_num_is_int8sym_base8or16_range|])dnl
+M_REQUIRE([|__sx_num_is_int8sym_base8or16_range __sx_num_is_nnint_base8or16|])dnl
 ### __sx_num_is_nnint8_base8or16 - すべての引数が 非負整数（0以上の整数） の範囲（00..0177 / 0x0..0x7f）であるか確認する（基数 8or16 / 内部用）
 ##
 ## 使い方:

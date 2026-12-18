@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nnint __sx_num_is_int32sym_range|])dnl
+M_REQUIRE([|__sx_num_is_int32sym_range __sx_num_is_nnint|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_nnint32 - すべての引数が 32 ビット符号付き非負整数（0以上の整数）（0..2147483647）か確認する（内部用）
 ##

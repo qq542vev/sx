@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_int_base8or16 __sx_num_is_int32_base8or16_range|])dnl
+M_REQUIRE([|__sx_num_is_int32_base8or16_range __sx_num_is_int_base8or16|])dnl
 ### __sx_num_is_int32_base8or16 - すべての引数が 32 ビット符号付き整数の範囲（-020000000000..017777777777 / -0x80000000..0x7FFFFFFF）であるか確認する（基数 8or16 / 内部用）
 ##
 ## 使い方:

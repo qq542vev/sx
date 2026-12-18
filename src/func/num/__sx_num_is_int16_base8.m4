@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_int_base8 __sx_num_is_int16_base8_range|])dnl
+M_REQUIRE([|__sx_num_is_int16_base8_range __sx_num_is_int_base8|])dnl
 ### __sx_num_is_int16_base8 - すべての引数が 16 ビット符号付き整数の範囲（-0100000..077777）であるか確認する（基数 8 / 内部用）
 ##
 ## 使い方:

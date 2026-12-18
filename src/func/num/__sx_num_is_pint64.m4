@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_pint __sx_num_is_int64sym_range|])dnl
+M_REQUIRE([|__sx_num_is_int64sym_range __sx_num_is_pint|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_pint64 - すべての引数が 64 ビット符号付き正の整数（1..9223372036854775807）か確認する（内部用）
 ##

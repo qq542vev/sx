@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nzint __sx_num_is_int16_range|])dnl
+M_REQUIRE([|__sx_num_is_int16_range __sx_num_is_nzint|])dnl
 ### __sx_num_is_nzint16 - すべての引数が 16 ビット符号付き0 以外の整数（-32768..-1 または 1..32767）か確認する（内部用）
 ##
 ## 使い方:

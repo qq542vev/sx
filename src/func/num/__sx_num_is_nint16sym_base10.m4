@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nint_base10 __sx_num_is_int16sym_base10_range|])dnl
+M_REQUIRE([|__sx_num_is_int16sym_base10_range __sx_num_is_nint_base10|])dnl
 ### __sx_num_is_nint16sym_base10 - すべての引数が 負の整数 の対称範囲（-32767..-1）であるか確認する（基数 10 / 内部用）
 ##
 ## 使い方:

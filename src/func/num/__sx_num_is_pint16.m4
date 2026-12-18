@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_pint __sx_num_is_int16sym_range|])dnl
+M_REQUIRE([|__sx_num_is_int16sym_range __sx_num_is_pint|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_pint16 - すべての引数が 16 ビット符号付き正の整数（1..32767）か確認する（内部用）
 ##

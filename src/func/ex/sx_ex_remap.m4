@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_SEP SX_CFG_SKIP_CHK __sx_ex_is_stsnum __sx_ex_is_sts __sx_ex_remap|])dnl
+M_REQUIRE([|SX_CFG_SEP SX_CFG_SKIP_CHK __sx_ex_is_sts __sx_ex_is_stsnum __sx_ex_remap|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_Q([|dnl
 ### sx_ex_remap - 終了ステータスをマッピングしてコマンドを実行する

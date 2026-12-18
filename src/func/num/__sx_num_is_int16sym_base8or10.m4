@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_int_base8or10 __sx_num_is_int16sym_base8or10_range|])dnl
+M_REQUIRE([|__sx_num_is_int16sym_base8or10_range __sx_num_is_int_base8or10|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_int16sym_base8or10 - すべての引数が 16 ビット符号付き整数の対称範囲（-32767..32767）であるか確認する（基数 8or10 / 内部用）

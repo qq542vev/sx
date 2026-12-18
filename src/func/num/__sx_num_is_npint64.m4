@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_npint __sx_num_is_int64_range|])dnl
+M_REQUIRE([|__sx_num_is_int64_range __sx_num_is_npint|])dnl
 ### __sx_num_is_npint64 - すべての引数が 64 ビット符号付き非正整数（0以下の整数）（-9223372036854775808..0）か確認する（内部用）
 ##
 ## 使い方:

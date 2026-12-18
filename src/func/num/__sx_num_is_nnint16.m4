@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nnint __sx_num_is_int16sym_range|])dnl
+M_REQUIRE([|__sx_num_is_int16sym_range __sx_num_is_nnint|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_nnint16 - すべての引数が 16 ビット符号付き非負整数（0以上の整数）（0..32767）か確認する（内部用）
 ##

@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_npint __sx_num_is_int8sym_range|])dnl
+M_REQUIRE([|__sx_num_is_int8sym_range __sx_num_is_npint|])dnl
 ### __sx_num_is_npint8sym - すべての引数が 8 ビット符号付き非正整数（0以下の整数）の対称範囲（-127..0）か確認する（内部用）
 ##
 ## 使い方:

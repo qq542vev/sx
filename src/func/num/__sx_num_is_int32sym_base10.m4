@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_int_base10 __sx_num_is_int32sym_base10_range|])dnl
+M_REQUIRE([|__sx_num_is_int32sym_base10_range __sx_num_is_int_base10|])dnl
 ### __sx_num_is_int32sym_base10 - すべての引数が 32 ビット符号付き整数の対称範囲（-2147483647..2147483647）であるか確認する（基数 10 / 内部用）
 ##
 ## 使い方:

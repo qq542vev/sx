@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_npint_base10or16 __sx_num_is_int16_base10or16_range|])dnl
+M_REQUIRE([|__sx_num_is_int16_base10or16_range __sx_num_is_npint_base10or16|])dnl
 ### __sx_num_is_npint16_base10or16 - すべての引数が 非正整数（0以下の整数） の範囲（-32768..0）であるか確認する（基数 10or16 / 内部用）
 ##
 ## 使い方:

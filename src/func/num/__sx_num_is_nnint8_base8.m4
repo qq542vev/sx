@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nnint_base8 __sx_num_is_int8sym_base8_range|])dnl
+M_REQUIRE([|__sx_num_is_int8sym_base8_range __sx_num_is_nnint_base8|])dnl
 ### __sx_num_is_nnint8_base8 - すべての引数が 非負整数（0以上の整数） の範囲（00..0177）であるか確認する（基数 8 / 内部用）
 ##
 ## 使い方:

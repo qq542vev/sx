@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nzint __sx_num_is_int32sym_range|])dnl
+M_REQUIRE([|__sx_num_is_int32sym_range __sx_num_is_nzint|])dnl
 ### __sx_num_is_nzint32sym - すべての引数が 32 ビット符号付き0 以外の整数の対称範囲（-2147483647..-1 または 1..2147483647）か確認する（内部用）
 ##
 ## 使い方:

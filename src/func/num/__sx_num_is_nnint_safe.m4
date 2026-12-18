@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_nnint32 __sx_num_is_nnint64 __sx_num_is_nnint128 __sx_num_is_nnint256|])dnl
+M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_nnint128 __sx_num_is_nnint256 __sx_num_is_nnint32 __sx_num_is_nnint64|])dnl
 pushdef([|CLEANUP|])dnl
 ### __sx_num_is_nnint_safe - 設定された数値範囲に基づいて検証を行う（内部用）
 ##

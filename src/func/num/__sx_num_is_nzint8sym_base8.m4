@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nzint_base8 __sx_num_is_int8sym_base8_range|])dnl
+M_REQUIRE([|__sx_num_is_int8sym_base8_range __sx_num_is_nzint_base8|])dnl
 ### __sx_num_is_nzint8sym_base8 - すべての引数が 0 以外の整数 の対称範囲（-0177..-01 または 01..0177）であるか確認する（基数 8 / 内部用）
 ##
 ## 使い方:

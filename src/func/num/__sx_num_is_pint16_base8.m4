@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_pint_base8 __sx_num_is_int16sym_base8_range|])dnl
+M_REQUIRE([|__sx_num_is_int16sym_base8_range __sx_num_is_pint_base8|])dnl
 ### __sx_num_is_pint16_base8 - すべての引数が 正の整数（1以上） の範囲（01..077777）であるか確認する（基数 8 / 内部用）
 ##
 ## 使い方:

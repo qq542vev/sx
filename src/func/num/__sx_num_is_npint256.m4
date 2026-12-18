@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_npint __sx_num_is_int256_range|])dnl
+M_REQUIRE([|__sx_num_is_int256_range __sx_num_is_npint|])dnl
 ### __sx_num_is_npint256 - すべての引数が 256 ビット符号付き非正整数（0以下の整数）（-57896044618658097711785492504343953926634992332820282019728792003956564819968..0）か確認する（内部用）
 ##
 ## 使い方:

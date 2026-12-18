@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_npint __sx_num_is_int32sym_range|])dnl
+M_REQUIRE([|__sx_num_is_int32sym_range __sx_num_is_npint|])dnl
 ### __sx_num_is_npint32sym - すべての引数が 32 ビット符号付き非正整数（0以下の整数）の対称範囲（-2147483647..0）か確認する（内部用）
 ##
 ## 使い方:

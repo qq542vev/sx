@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_pint32_base8or16 __sx_num_is_pint64_base8or16 __sx_num_is_pint128_base8or16 __sx_num_is_pint256_base8or16|])dnl
+M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_pint128_base8or16 __sx_num_is_pint256_base8or16 __sx_num_is_pint32_base8or16 __sx_num_is_pint64_base8or16|])dnl
 pushdef([|CLEANUP|])dnl
 ### __sx_num_is_pint_base8or16_safe - 設定された数値範囲に基づいて検証を行う（内部用）
 ##

@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_npint __sx_num_is_int32_range|])dnl
+M_REQUIRE([|__sx_num_is_int32_range __sx_num_is_npint|])dnl
 ### __sx_num_is_npint32 - すべての引数が 32 ビット符号付き非正整数（0以下の整数）（-2147483648..0）か確認する（内部用）
 ##
 ## 使い方:

@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_pint_base16 __sx_num_is_int16sym_base16_range|])dnl
+M_REQUIRE([|__sx_num_is_int16sym_base16_range __sx_num_is_pint_base16|])dnl
 ### __sx_num_is_pint16_base16 - すべての引数が 正の整数（1以上） の範囲（0x1..0x7fff）であるか確認する（基数 16 / 内部用）
 ##
 ## 使い方:

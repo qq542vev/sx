@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_npint_base10 __sx_num_is_int256sym_base10_range|])dnl
+M_REQUIRE([|__sx_num_is_int256sym_base10_range __sx_num_is_npint_base10|])dnl
 ### __sx_num_is_npint256sym_base10 - すべての引数が 非正整数（0以下の整数） の対称範囲（-57896044618658097711785492504343953926634992332820282019728792003956564819967..0）であるか確認する（基数 10 / 内部用）
 ##
 ## 使い方:

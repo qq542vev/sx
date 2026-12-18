@@ -1,4 +1,4 @@
-M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_int32sym_base8 __sx_num_is_int64sym_base8 __sx_num_is_int128sym_base8 __sx_num_is_int256sym_base8|])dnl
+M_REQUIRE([|SX_CFG_NUM_RANGE __sx_num_is_int128sym_base8 __sx_num_is_int256sym_base8 __sx_num_is_int32sym_base8 __sx_num_is_int64sym_base8|])dnl
 pushdef([|CLEANUP|])dnl
 ### __sx_num_is_int_base8_safe - 設定された数値範囲に基づいて検証を行う（内部用）
 ##

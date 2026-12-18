@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_int_base16 __sx_num_is_int256sym_base16_range|])dnl
+M_REQUIRE([|__sx_num_is_int256sym_base16_range __sx_num_is_int_base16|])dnl
 ### __sx_num_is_int256sym_base16 - すべての引数が 256 ビット符号付き整数の対称範囲（-0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF）であるか確認する（基数 16 / 内部用）
 ##
 ## 使い方:

@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nnint_base10 __sx_num_is_int64sym_base10_range|])dnl
+M_REQUIRE([|__sx_num_is_int64sym_base10_range __sx_num_is_nnint_base10|])dnl
 ### __sx_num_is_nnint64_base10 - すべての引数が 非負整数（0以上の整数） の範囲（0..9223372036854775807）であるか確認する（基数 10 / 内部用）
 ##
 ## 使い方:

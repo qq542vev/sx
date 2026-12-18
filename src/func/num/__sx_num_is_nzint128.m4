@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nzint __sx_num_is_int128_range|])dnl
+M_REQUIRE([|__sx_num_is_int128_range __sx_num_is_nzint|])dnl
 ### __sx_num_is_nzint128 - すべての引数が 128 ビット符号付き0 以外の整数（-170141183460469231731687303715884105728..-1 または 1..170141183460469231731687303715884105727）か確認する（内部用）
 ##
 ## 使い方:

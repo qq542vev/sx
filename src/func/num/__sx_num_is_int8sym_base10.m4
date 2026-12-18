@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_int_base10 __sx_num_is_int8sym_base10_range|])dnl
+M_REQUIRE([|__sx_num_is_int8sym_base10_range __sx_num_is_int_base10|])dnl
 ### __sx_num_is_int8sym_base10 - すべての引数が 8 ビット符号付き整数の対称範囲（-127..127）であるか確認する（基数 10 / 内部用）
 ##
 ## 使い方:

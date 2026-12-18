@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_pint __sx_num_is_int128sym_range|])dnl
+M_REQUIRE([|__sx_num_is_int128sym_range __sx_num_is_pint|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_pint128 - すべての引数が 128 ビット符号付き正の整数（1..170141183460469231731687303715884105727）か確認する（内部用）
 ##

@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nint_base16 __sx_num_is_int128_base16_range|])dnl
+M_REQUIRE([|__sx_num_is_int128_base16_range __sx_num_is_nint_base16|])dnl
 ### __sx_num_is_nint128_base16 - すべての引数が 負の整数 の範囲（-0x80000000000000000000000000000000..-0x1）であるか確認する（基数 16 / 内部用）
 ##
 ## 使い方:

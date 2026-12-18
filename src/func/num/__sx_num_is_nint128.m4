@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nint __sx_num_is_int128_range|])dnl
+M_REQUIRE([|__sx_num_is_int128_range __sx_num_is_nint|])dnl
 ### __sx_num_is_nint128 - すべての引数が 128 ビット符号付き負の整数（-170141183460469231731687303715884105728..-1）か確認する（内部用）
 ##
 ## 使い方:

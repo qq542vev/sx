@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nint_base8or10 __sx_num_is_int256_base8or10_range|])dnl
+M_REQUIRE([|__sx_num_is_int256_base8or10_range __sx_num_is_nint_base8or10|])dnl
 ### __sx_num_is_nint256_base8or10 - すべての引数が 負の整数 の範囲（-57896044618658097711785492504343953926634992332820282019728792003956564819968..-1）であるか確認する（基数 8or10 / 内部用）
 ##
 ## 使い方:

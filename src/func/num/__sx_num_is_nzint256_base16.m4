@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nzint_base16 __sx_num_is_int256_base16_range|])dnl
+M_REQUIRE([|__sx_num_is_int256_base16_range __sx_num_is_nzint_base16|])dnl
 ### __sx_num_is_nzint256_base16 - すべての引数が 0 以外の整数 の範囲（-0x8000000000000000000000000000000000000000000000000000000000000000..-0x1 または 0x1..0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff）であるか確認する（基数 16 / 内部用）
 ##
 ## 使い方:

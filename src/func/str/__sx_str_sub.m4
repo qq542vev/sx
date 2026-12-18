@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_int_base10_safe __sx_str_isep __sx_str_sub_cb __sx_str_sub_isep_adapt __sx_str_sub_lit __sx_var_bind __sx_var_bind_init __sx_glob_esc_eq __sx_glob_esc_icase|])dnl
+M_REQUIRE([|__sx_glob_esc_eq __sx_glob_esc_icase __sx_num_is_int_base10_safe __sx_str_isep __sx_str_sub_cb __sx_str_sub_isep_adapt __sx_str_sub_lit __sx_var_bind __sx_var_bind_init|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_str_sub - 方向・上限・数値経路を準備して置換を振り分ける（内部用）

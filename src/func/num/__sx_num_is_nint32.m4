@@ -1,4 +1,4 @@
-M_REQUIRE([|__sx_num_is_nint __sx_num_is_int32_range|])dnl
+M_REQUIRE([|__sx_num_is_int32_range __sx_num_is_nint|])dnl
 ### __sx_num_is_nint32 - すべての引数が 32 ビット符号付き負の整数（-2147483648..-1）か確認する（内部用）
 ##
 ## 使い方:
