@@ -98,13 +98,20 @@ define([|M_NUM_BASE10_CHARS|], [|0123456789|])dnl
 define([|M_NUM_BASE16_PREFIX|], [|0[Xx]|])dnl
 define([|M_NUM_BASE16_CHARS|], [|0123456789ABCDEFabcdef|])dnl
 
-define([|M_NUM_REJECT_NAT0|], [|''|[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()][!M_STR_OCT()]|[!0]*[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*?|*[!0]*[!M_STR_XDIGIT()]*|[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*?*|])dnl
-define([|M_NUM_REJECT_NAT0_BASE8|], [|''|?|[!0]*|*[!M_STR_OCT()]*|?[!M_STR_NZOCT()]*?*|])dnl
-define([|M_NUM_REJECT_NAT0_BASE10|], [|''|*[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()]?*|])dnl
-define([|M_NUM_REJECT_NAT0_BASE16|], [|''|?|*[!M_STR_XDIGIT()]|?[!Xx]*|*[!0]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*?*|])dnl
-define([|M_NUM_REJECT_NAT0_BASE8OR10|], [|''|*[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|[!M_STR_NZDIGIT()][!M_STR_NZOCT()]?*|])dnl
-define([|M_NUM_REJECT_NAT0_BASE8OR16|], [|''|?|?[!M_STR_OCT()]|[!0]*|?[!M_STR_NZOCT()Xx]?*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]?*|?[!Xx]*[!M_STR_OCT()]*|*?*?[!M_STR_XDIGIT()]*|])dnl
-define([|M_NUM_REJECT_NAT0_BASE10OR16|], [|''|?[!M_STR_DIGIT()]|[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()][!Xx]*|[!0]*[!M_STR_DIGIT()]*|*[!0]*[!M_STR_XDIGIT()]*|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*?|])dnl
+M_RULE_DEF([|NUM_NAT0|], [|r|], [||], [|r|], [|[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_OCT()]|], [|r|], [|[!0]*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*?|], [|r|], [|*[!0]*[!M_STR_XDIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|], [|r|], [|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*?*|])dnl
+define([|M_NUM_CASE_NAT0|], [|M_RULE_QUOTED([|NUM_NAT0|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT0_BASE8|], [|r|], [||], [|r|], [|?|], [|r|], [|[!0]*|], [|r|], [|*[!M_STR_OCT()]*|], [|r|], [|?[!M_STR_NZOCT()]*?*|])dnl
+define([|M_NUM_CASE_NAT0_BASE8|], [|M_RULE_QUOTED([|NUM_NAT0_BASE8|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT0_BASE10|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()]?*|])dnl
+define([|M_NUM_CASE_NAT0_BASE10|], [|M_RULE_QUOTED([|NUM_NAT0_BASE10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT0_BASE16|], [|r|], [||], [|r|], [|?|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|?[!Xx]*|], [|r|], [|*[!0]*[!M_STR_XDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*?*|])dnl
+define([|M_NUM_CASE_NAT0_BASE16|], [|M_RULE_QUOTED([|NUM_NAT0_BASE16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT0_BASE8OR10|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZOCT()]?*|])dnl
+define([|M_NUM_CASE_NAT0_BASE8OR10|], [|M_RULE_QUOTED([|NUM_NAT0_BASE8OR10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT0_BASE8OR16|], [|r|], [||], [|r|], [|?|], [|r|], [|?[!M_STR_OCT()]|], [|r|], [|[!0]*|], [|r|], [|?[!M_STR_NZOCT()Xx]?*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]?*|], [|r|], [|?[!Xx]*[!M_STR_OCT()]*|], [|r|], [|*?*?[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_NAT0_BASE8OR16|], [|M_RULE_QUOTED([|NUM_NAT0_BASE8OR16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NAT0_BASE10OR16|], [|r|], [||], [|r|], [|?[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!Xx]*|], [|r|], [|[!0]*[!M_STR_DIGIT()]*|], [|r|], [|*[!0]*[!M_STR_XDIGIT()]*|], [|r|], [|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*?|])dnl
+define([|M_NUM_CASE_NAT0_BASE10OR16|], [|M_RULE_QUOTED([|NUM_NAT0_BASE10OR16|], [|a|])|])dnl
 
 M_RULE_DEF([|NUM_NAT1|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|?[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*|], [|r|], [|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|[!0]*[!M_STR_DIGIT()]*|], [|r|], [|*[!0]*[!M_STR_XDIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|])dnl
 define([|M_NUM_CASE_NAT1|], [|M_RULE_QUOTED([|NUM_NAT1|], [|a|])|])dnl
@@ -121,66 +128,114 @@ define([|M_NUM_CASE_NAT1_BASE8OR16|], [|M_RULE_QUOTED([|NUM_NAT1_BASE8OR16|], [|
 M_RULE_DEF([|NUM_NAT1_BASE10OR16|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|?[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()][!Xx]*|], [|r|], [|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|[!0]*[!M_STR_DIGIT()]*|], [|r|], [|*[!0]*[!M_STR_XDIGIT()]*|])dnl
 define([|M_NUM_CASE_NAT1_BASE10OR16|], [|M_RULE_QUOTED([|NUM_NAT1_BASE10OR16|], [|a|])|])dnl
 
-define([|M_NUM_REJECT_INT|], [|''|*[!M_STR_XDIGIT()]|[!M_STR_DIGIT()+-]*|[!M_STR_NZDIGIT()+-][!M_STR_OCT()]|[!0][!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()Xx]?*|[!0]?[!M_STR_DIGIT()Xx]*|*[!+0-]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!M_STR_OCT()Xx]*|[!M_STR_NZDIGIT()+-][!Xx]*[!M_STR_OCT()]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*?|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|[!0]?[!Xx]*[!M_STR_DIGIT()]*|?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*?*|])dnl
-define([|M_NUM_REJECT_INT_BASE8|], [|''|?|[!0]?|[!0][!0]*|?*[!M_STR_OCT()]*|[!+-][!M_STR_NZOCT()]?*|[!0]?[!M_STR_NZOCT()]*?*|])dnl
-define([|M_NUM_REJECT_INT_BASE10|], [|''|*[!M_STR_DIGIT()]|?*[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()+-]*?*|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*?|])dnl
-define([|M_NUM_REJECT_INT_BASE16|], [|''|?|??|[!+-][!Xx]*|[!0]??|[!0]?[!Xx]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|*?[!0]*[!M_STR_XDIGIT()]*|])dnl
-define([|M_NUM_REJECT_INT_BASE8OR10|], [|''|*[!M_STR_DIGIT()]|*[!M_STR_DIGIT()+-]*|*?[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()+-]*[!M_STR_OCT()]*|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()]*?|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()]*?*|])dnl
-define([|M_NUM_REJECT_INT_BASE8OR16|], [|''|?|?[!M_STR_OCT()]|[!0]?|[!0][!0]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_OCT()]|?[!0Xx]*[!M_STR_OCT()]*|[!+-][!M_STR_NZOCT()Xx]*?*|*[!+-]?*[!M_STR_XDIGIT()]*|[!0]?[!M_STR_NZOCT()Xx]*?*|[!0]?[!Xx]*[!M_STR_OCT()]*|*?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]?*|])dnl
-define([|M_NUM_REJECT_INT_BASE10OR16|], [|''|[!M_STR_DIGIT()]|*[!M_STR_XDIGIT()]|[!M_STR_NZDIGIT()+-][!Xx]*|*[!M_STR_XDIGIT()Xx][!M_STR_DIGIT()]*|[!+0-]*[!M_STR_DIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|[!0][!0]*[!M_STR_DIGIT()]*|*??*?[!M_STR_XDIGIT()]*|])dnl
+M_RULE_DEF([|NUM_INT|], [|r|], [||], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!M_STR_DIGIT()+-]*|], [|r|], [|[!M_STR_NZDIGIT()+-][!M_STR_OCT()]|], [|r|], [|[!0][!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()Xx]?*|], [|r|], [|[!0]?[!M_STR_DIGIT()Xx]*|], [|r|], [|*[!+0-]*[!M_STR_XDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!M_STR_OCT()Xx]*|], [|r|], [|[!M_STR_NZDIGIT()+-][!Xx]*[!M_STR_OCT()]*|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*?|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|], [|r|], [|[!0]?[!Xx]*[!M_STR_DIGIT()]*|], [|r|], [|?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*?*|])dnl
+define([|M_NUM_CASE_INT|], [|M_RULE_QUOTED([|NUM_INT|], [|a|])|])dnl
+M_RULE_DEF([|NUM_INT_BASE8|], [|r|], [||], [|r|], [|?|], [|r|], [|[!0]?|], [|r|], [|[!0][!0]*|], [|r|], [|?*[!M_STR_OCT()]*|], [|r|], [|[!+-][!M_STR_NZOCT()]?*|], [|r|], [|[!0]?[!M_STR_NZOCT()]*?*|])dnl
+define([|M_NUM_CASE_INT_BASE8|], [|M_RULE_QUOTED([|NUM_INT_BASE8|], [|a|])|])dnl
+M_RULE_DEF([|NUM_INT_BASE10|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|?*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()+-]*?*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*?|])dnl
+define([|M_NUM_CASE_INT_BASE10|], [|M_RULE_QUOTED([|NUM_INT_BASE10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_INT_BASE16|], [|r|], [||], [|r|], [|?|], [|r|], [|??|], [|r|], [|[!+-][!Xx]*|], [|r|], [|[!0]??|], [|r|], [|[!0]?[!Xx]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|], [|r|], [|*?[!0]*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_INT_BASE16|], [|M_RULE_QUOTED([|NUM_INT_BASE16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_INT_BASE8OR10|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|*[!M_STR_DIGIT()+-]*|], [|r|], [|*?[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()+-]*[!M_STR_OCT()]*|], [|r|], [|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()]*?|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()]*?*|])dnl
+define([|M_NUM_CASE_INT_BASE8OR10|], [|M_RULE_QUOTED([|NUM_INT_BASE8OR10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_INT_BASE8OR16|], [|r|], [||], [|r|], [|?|], [|r|], [|?[!M_STR_OCT()]|], [|r|], [|[!0]?|], [|r|], [|[!0][!0]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_OCT()]|], [|r|], [|?[!0Xx]*[!M_STR_OCT()]*|], [|r|], [|[!+-][!M_STR_NZOCT()Xx]*?*|], [|r|], [|*[!+-]?*[!M_STR_XDIGIT()]*|], [|r|], [|[!0]?[!M_STR_NZOCT()Xx]*?*|], [|r|], [|[!0]?[!Xx]*[!M_STR_OCT()]*|], [|r|], [|*?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]?*|])dnl
+define([|M_NUM_CASE_INT_BASE8OR16|], [|M_RULE_QUOTED([|NUM_INT_BASE8OR16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_INT_BASE10OR16|], [|r|], [||], [|r|], [|[!M_STR_DIGIT()]|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-][!Xx]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_DIGIT()]*|], [|r|], [|[!+0-]*[!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|], [|r|], [|[!0][!0]*[!M_STR_DIGIT()]*|], [|r|], [|*??*?[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_INT_BASE10OR16|], [|M_RULE_QUOTED([|NUM_INT_BASE10OR16|], [|a|])|])dnl
 
-define([|M_NUM_REJECT_NZINT|], [|''|[!M_STR_NZDIGIT()]|[!M_STR_DIGIT()+-]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()Xx]*|[!0][!M_STR_DIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()]|[!+0-]*[!M_STR_DIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|[!M_STR_NZDIGIT()+-][!Xx]*[!M_STR_OCT()]*|[!0][!0]*[!M_STR_DIGIT()]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
-define([|M_NUM_REJECT_NZINT_BASE8|], [|''|?|[!0]?|[!+-][!M_STR_NZOCT()]*|[!0][!0]*|?*[!M_STR_OCT()]*|*[!M_STR_OCT()]?[!M_STR_NZOCT()]*|])dnl
-define([|M_NUM_REJECT_NZINT_BASE10|], [|''|[!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()+-]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]*|?*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_NZINT_BASE16|], [|''|?|*[!M_STR_XDIGIT()]|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]|[!+-][!Xx]*|*[!M_STR_XDIGIT()Xx][!0]*|*[!+0-]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|])dnl
-define([|M_NUM_REJECT_NZINT_BASE8OR10|], [|''|[!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|*[!M_STR_DIGIT()+-]*|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()]*|*?[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()+-]*[!M_STR_OCT()]*|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()]*|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|])dnl
-define([|M_NUM_REJECT_NZINT_BASE8OR16|], [|''|?|*[!M_STR_XDIGIT()]|?[!M_STR_NZOCT()]|[!+-][!M_STR_NZOCT()Xx]*|[!0][!0]*|?[!Xx][!M_STR_OCT()Xx]*|*?[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|*[!+-]?*[!M_STR_XDIGIT()]*|?[!Xx][!Xx]*[!M_STR_OCT()]*|])dnl
-define([|M_NUM_REJECT_NZINT_BASE10OR16|], [|''|[!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()+-][!Xx]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZXDIGIT()]|[!+0-]*[!M_STR_DIGIT()]*|*?[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!Xx]*|[!0][!0]*[!M_STR_DIGIT()]*|*[!+-]?*[!M_STR_XDIGIT()]*|])dnl
+M_RULE_DEF([|NUM_NZINT|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_DIGIT()+-]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()Xx]*|], [|r|], [|[!0][!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()]|], [|r|], [|[!+0-]*[!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|], [|r|], [|?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()+-][!Xx]*[!M_STR_OCT()]*|], [|r|], [|[!0][!0]*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|], [|r|], [|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_NZINT|], [|M_RULE_QUOTED([|NUM_NZINT|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NZINT_BASE8|], [|r|], [||], [|r|], [|?|], [|r|], [|[!0]?|], [|r|], [|[!+-][!M_STR_NZOCT()]*|], [|r|], [|[!0][!0]*|], [|r|], [|?*[!M_STR_OCT()]*|], [|r|], [|*[!M_STR_OCT()]?[!M_STR_NZOCT()]*|])dnl
+define([|M_NUM_CASE_NZINT_BASE8|], [|M_RULE_QUOTED([|NUM_NZINT_BASE8|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NZINT_BASE10|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]*|], [|r|], [|?*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_NZINT_BASE10|], [|M_RULE_QUOTED([|NUM_NZINT_BASE10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NZINT_BASE16|], [|r|], [||], [|r|], [|?|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]|], [|r|], [|[!+-][!Xx]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!0]*|], [|r|], [|*[!+0-]*[!M_STR_XDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|])dnl
+define([|M_NUM_CASE_NZINT_BASE16|], [|M_RULE_QUOTED([|NUM_NZINT_BASE16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NZINT_BASE8OR10|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|], [|r|], [|*[!M_STR_DIGIT()+-]*|], [|r|], [|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()]*|], [|r|], [|*?[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()+-]*[!M_STR_OCT()]*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()]*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|])dnl
+define([|M_NUM_CASE_NZINT_BASE8OR10|], [|M_RULE_QUOTED([|NUM_NZINT_BASE8OR10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NZINT_BASE8OR16|], [|r|], [||], [|r|], [|?|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|?[!M_STR_NZOCT()]|], [|r|], [|[!+-][!M_STR_NZOCT()Xx]*|], [|r|], [|[!0][!0]*|], [|r|], [|?[!Xx][!M_STR_OCT()Xx]*|], [|r|], [|*?[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|], [|r|], [|*[!+-]?*[!M_STR_XDIGIT()]*|], [|r|], [|?[!Xx][!Xx]*[!M_STR_OCT()]*|])dnl
+define([|M_NUM_CASE_NZINT_BASE8OR16|], [|M_RULE_QUOTED([|NUM_NZINT_BASE8OR16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NZINT_BASE10OR16|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-][!Xx]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZXDIGIT()]|], [|r|], [|[!+0-]*[!M_STR_DIGIT()]*|], [|r|], [|*?[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!Xx]*|], [|r|], [|[!0][!0]*[!M_STR_DIGIT()]*|], [|r|], [|*[!+-]?*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_NZINT_BASE10OR16|], [|M_RULE_QUOTED([|NUM_NZINT_BASE10OR16|], [|a|])|])dnl
 
-define([|M_NUM_REJECT_NNINT|], [|''|*[!M_STR_XDIGIT()]|[!M_STR_DIGIT()+-]*|[!M_STR_NZDIGIT()+][!M_STR_OCT()Xx]*|[!0][!M_STR_DIGIT()]*|[!+0-]*[!M_STR_DIGIT()]*|*[!M_STR_XDIGIT()Xx+]*[!0Xx]*|*[!+0-]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!M_STR_OCT()Xx]*|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()Xx]*?*|[!M_STR_NZDIGIT()+][!Xx]*[!M_STR_OCT()Xx]*|[!0][!0]*[!M_STR_DIGIT()]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZXDIGIT()Xx]*?*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()][!M_STR_NZXDIGIT()]*?*|])dnl
-define([|M_NUM_REJECT_NNINT_BASE8|], [|''|?|[!0]?|[!0][!0]*|?*[!M_STR_OCT()]*|[!+0]*[!0]*|[!+-][!M_STR_NZOCT()]*?*|[!0]?[!M_STR_NZOCT()]?*|])dnl
-define([|M_NUM_REJECT_NNINT_BASE10|], [|''|*[!M_STR_DIGIT()]|?*[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()+-]*?*|[!M_STR_NZDIGIT()+]*[!0]*|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*?*|])dnl
-define([|M_NUM_REJECT_NNINT_BASE16|], [|''|?|??|[!0]??|[!0][!0]*|?[!Xx][!Xx]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|*[!M_STR_XDIGIT()+][!M_STR_NZXDIGIT()]*[!0Xx]*|*[!+-]*?*[!M_STR_XDIGIT()]*|])dnl
-define([|M_NUM_REJECT_NNINT_BASE8OR10|], [|''|*[!M_STR_DIGIT()]|*[!M_STR_DIGIT()+-]*|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()]*?|[!M_STR_NZDIGIT()+]*[!M_STR_OCT()]*|*?*[!M_STR_DIGIT()]*|*[!M_STR_DIGIT()+]*[!0]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()]*?|])dnl
-define([|M_NUM_REJECT_NNINT_BASE8OR16|], [|''|?|*[!M_STR_XDIGIT()]|[!0]?|?[!M_STR_OCT()Xx]*|[!0][!0]*|?[!Xx][!M_STR_OCT()Xx]*|[!+-][!M_STR_NZOCT()Xx]?*|[!+0]*[!0Xx]*|*[!+0-]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()+-][!M_STR_NZXDIGIT()]*?*|?[!Xx][!Xx]*[!M_STR_OCT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*?*|])dnl
-define([|M_NUM_REJECT_NNINT_BASE10OR16|], [|''|[!M_STR_DIGIT()]|*[!M_STR_XDIGIT()]|[!M_STR_NZDIGIT()+-][!Xx]*|[!0][!M_STR_DIGIT()]*|[!+0-]*[!M_STR_DIGIT()]*|*[!M_STR_XDIGIT()Xx+]*[!0Xx]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|*?[!0]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()Xx][!0]*[!M_STR_DIGIT()]*|])dnl
+M_RULE_DEF([|NUM_NNINT|], [|r|], [||], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!M_STR_DIGIT()+-]*|], [|r|], [|[!M_STR_NZDIGIT()+][!M_STR_OCT()Xx]*|], [|r|], [|[!0][!M_STR_DIGIT()]*|], [|r|], [|[!+0-]*[!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()Xx+]*[!0Xx]*|], [|r|], [|*[!+0-]*[!M_STR_XDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!M_STR_OCT()Xx]*|], [|r|], [|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()Xx]*?*|], [|r|], [|[!M_STR_NZDIGIT()+][!Xx]*[!M_STR_OCT()Xx]*|], [|r|], [|[!0][!0]*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZXDIGIT()Xx]*?*|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()][!M_STR_NZXDIGIT()]*?*|])dnl
+define([|M_NUM_CASE_NNINT|], [|M_RULE_QUOTED([|NUM_NNINT|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NNINT_BASE8|], [|r|], [||], [|r|], [|?|], [|r|], [|[!0]?|], [|r|], [|[!0][!0]*|], [|r|], [|?*[!M_STR_OCT()]*|], [|r|], [|[!+0]*[!0]*|], [|r|], [|[!+-][!M_STR_NZOCT()]*?*|], [|r|], [|[!0]?[!M_STR_NZOCT()]?*|])dnl
+define([|M_NUM_CASE_NNINT_BASE8|], [|M_RULE_QUOTED([|NUM_NNINT_BASE8|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NNINT_BASE10|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|?*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()+-]*?*|], [|r|], [|[!M_STR_NZDIGIT()+]*[!0]*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*?*|])dnl
+define([|M_NUM_CASE_NNINT_BASE10|], [|M_RULE_QUOTED([|NUM_NNINT_BASE10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NNINT_BASE16|], [|r|], [||], [|r|], [|?|], [|r|], [|??|], [|r|], [|[!0]??|], [|r|], [|[!0][!0]*|], [|r|], [|?[!Xx][!Xx]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|], [|r|], [|*[!M_STR_XDIGIT()+][!M_STR_NZXDIGIT()]*[!0Xx]*|], [|r|], [|*[!+-]*?*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_NNINT_BASE16|], [|M_RULE_QUOTED([|NUM_NNINT_BASE16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NNINT_BASE8OR10|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|*[!M_STR_DIGIT()+-]*|], [|r|], [|[!M_STR_NZDIGIT()+-][!M_STR_NZOCT()]*?|], [|r|], [|[!M_STR_NZDIGIT()+]*[!M_STR_OCT()]*|], [|r|], [|*?*[!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_DIGIT()+]*[!0]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()]*?|])dnl
+define([|M_NUM_CASE_NNINT_BASE8OR10|], [|M_RULE_QUOTED([|NUM_NNINT_BASE8OR10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NNINT_BASE8OR16|], [|r|], [||], [|r|], [|?|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!0]?|], [|r|], [|?[!M_STR_OCT()Xx]*|], [|r|], [|[!0][!0]*|], [|r|], [|?[!Xx][!M_STR_OCT()Xx]*|], [|r|], [|[!+-][!M_STR_NZOCT()Xx]?*|], [|r|], [|[!+0]*[!0Xx]*|], [|r|], [|*[!+0-]*[!M_STR_XDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()+-][!M_STR_NZXDIGIT()]*?*|], [|r|], [|?[!Xx][!Xx]*[!M_STR_OCT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*?*|])dnl
+define([|M_NUM_CASE_NNINT_BASE8OR16|], [|M_RULE_QUOTED([|NUM_NNINT_BASE8OR16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NNINT_BASE10OR16|], [|r|], [||], [|r|], [|[!M_STR_DIGIT()]|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-][!Xx]*|], [|r|], [|[!0][!M_STR_DIGIT()]*|], [|r|], [|[!+0-]*[!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()Xx+]*[!0Xx]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|], [|r|], [|*?[!0]*[!M_STR_XDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!0]*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_NNINT_BASE10OR16|], [|M_RULE_QUOTED([|NUM_NNINT_BASE10OR16|], [|a|])|])dnl
 
-define([|M_NUM_REJECT_NPINT|], [|''|*[!M_STR_XDIGIT()]|[!+0-]*|?[!M_STR_NZDIGIT()][!M_STR_OCT()]|*[!M_STR_XDIGIT()Xx][!M_STR_DIGIT()]*|[!-]*[!0Xx]*|?[!0]*[!M_STR_DIGIT()]*|[!+-]*[!Xx]*?|?[!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*?*|?[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|*?*[!0]*[!M_STR_XDIGIT()]*|*?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*?*|])dnl
-define([|M_NUM_REJECT_NPINT_BASE8|], [|''|?|[!0]?|?[!0]*|?*[!M_STR_OCT()]*|[!+-]?*?|*[!M_STR_OCT()-]*[!0]*|??[!M_STR_NZOCT()]*?|])dnl
-define([|M_NUM_REJECT_NPINT_BASE10|], [|''|[!0]|[!+-]?*|?*[!M_STR_DIGIT()]*|*[!M_STR_DIGIT()-]*[!0]*|?[!M_STR_NZDIGIT()]*?*|])dnl
-define([|M_NUM_REJECT_NPINT_BASE16|], [|''|?|??|[!+-][!Xx]*|[!0]??|[!-]*[!0Xx]*|*[!+0-]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()Xx]?[!Xx]*|*?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]?*|])dnl
-define([|M_NUM_REJECT_NPINT_BASE8OR10|], [|''|[!0]|[!+0-]*|*?[!M_STR_DIGIT()]*|[!-]*[!0]*|?[!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|?[!M_STR_NZDIGIT()][!M_STR_NZOCT()]?*|[!+-]*?*?|])dnl
-define([|M_NUM_REJECT_NPINT_BASE8OR16|], [|''|?|[!0]?|??[!M_STR_OCT()]|[!-]*[!0]|[!0][!0]*|*[!+0-]*[!M_STR_XDIGIT()]*|??[!M_STR_NZOCT()Xx]?*|[!+-]*[!Xx]*?|*[!M_STR_XDIGIT()+-][!M_STR_NZXDIGIT()]*?*|*[!M_STR_XDIGIT()-][!M_STR_NZXDIGIT()]*[!0Xx]*|??[!Xx]*[!M_STR_OCT()]*|])dnl
-define([|M_NUM_REJECT_NPINT_BASE10OR16|], [|''|[!0]|*[!M_STR_XDIGIT()]|[!+-][!Xx]*|*[!M_STR_XDIGIT()Xx][!M_STR_DIGIT()]*|[!-]*[!0Xx]*|*[!+0-]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|?[!0]*[!M_STR_DIGIT()]*|])dnl
+M_RULE_DEF([|NUM_NPINT|], [|r|], [||], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!+0-]*|], [|r|], [|?[!M_STR_NZDIGIT()][!M_STR_OCT()]|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_DIGIT()]*|], [|r|], [|[!-]*[!0Xx]*|], [|r|], [|?[!0]*[!M_STR_DIGIT()]*|], [|r|], [|[!+-]*[!Xx]*?|], [|r|], [|?[!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*?*|], [|r|], [|?[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|], [|r|], [|*?*[!0]*[!M_STR_XDIGIT()]*|], [|r|], [|*?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*?*|])dnl
+define([|M_NUM_CASE_NPINT|], [|M_RULE_QUOTED([|NUM_NPINT|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NPINT_BASE8|], [|r|], [||], [|r|], [|?|], [|r|], [|[!0]?|], [|r|], [|?[!0]*|], [|r|], [|?*[!M_STR_OCT()]*|], [|r|], [|[!+-]?*?|], [|r|], [|*[!M_STR_OCT()-]*[!0]*|], [|r|], [|??[!M_STR_NZOCT()]*?|])dnl
+define([|M_NUM_CASE_NPINT_BASE8|], [|M_RULE_QUOTED([|NUM_NPINT_BASE8|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NPINT_BASE10|], [|r|], [||], [|r|], [|[!0]|], [|r|], [|[!+-]?*|], [|r|], [|?*[!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_DIGIT()-]*[!0]*|], [|r|], [|?[!M_STR_NZDIGIT()]*?*|])dnl
+define([|M_NUM_CASE_NPINT_BASE10|], [|M_RULE_QUOTED([|NUM_NPINT_BASE10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NPINT_BASE16|], [|r|], [||], [|r|], [|?|], [|r|], [|??|], [|r|], [|[!+-][!Xx]*|], [|r|], [|[!0]??|], [|r|], [|[!-]*[!0Xx]*|], [|r|], [|*[!+0-]*[!M_STR_XDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()Xx]?[!Xx]*|], [|r|], [|*?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]?*|])dnl
+define([|M_NUM_CASE_NPINT_BASE16|], [|M_RULE_QUOTED([|NUM_NPINT_BASE16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NPINT_BASE8OR10|], [|r|], [||], [|r|], [|[!0]|], [|r|], [|[!+0-]*|], [|r|], [|*?[!M_STR_DIGIT()]*|], [|r|], [|[!-]*[!0]*|], [|r|], [|?[!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|], [|r|], [|?[!M_STR_NZDIGIT()][!M_STR_NZOCT()]?*|], [|r|], [|[!+-]*?*?|])dnl
+define([|M_NUM_CASE_NPINT_BASE8OR10|], [|M_RULE_QUOTED([|NUM_NPINT_BASE8OR10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NPINT_BASE8OR16|], [|r|], [||], [|r|], [|?|], [|r|], [|[!0]?|], [|r|], [|??[!M_STR_OCT()]|], [|r|], [|[!-]*[!0]|], [|r|], [|[!0][!0]*|], [|r|], [|*[!+0-]*[!M_STR_XDIGIT()]*|], [|r|], [|??[!M_STR_NZOCT()Xx]?*|], [|r|], [|[!+-]*[!Xx]*?|], [|r|], [|*[!M_STR_XDIGIT()+-][!M_STR_NZXDIGIT()]*?*|], [|r|], [|*[!M_STR_XDIGIT()-][!M_STR_NZXDIGIT()]*[!0Xx]*|], [|r|], [|??[!Xx]*[!M_STR_OCT()]*|])dnl
+define([|M_NUM_CASE_NPINT_BASE8OR16|], [|M_RULE_QUOTED([|NUM_NPINT_BASE8OR16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NPINT_BASE10OR16|], [|r|], [||], [|r|], [|[!0]|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!+-][!Xx]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_DIGIT()]*|], [|r|], [|[!-]*[!0Xx]*|], [|r|], [|*[!+0-]*[!M_STR_XDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|], [|r|], [|?[!0]*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_NPINT_BASE10OR16|], [|M_RULE_QUOTED([|NUM_NPINT_BASE10OR16|], [|a|])|])dnl
 
-define([|M_NUM_REJECT_PINT|], [|''|[!M_STR_NZDIGIT()]|[!M_STR_DIGIT()+]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()+][!M_STR_NZOCT()Xx]*|[!0][!M_STR_DIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()]|[!+0]*[!M_STR_DIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|[!M_STR_NZDIGIT()+][!Xx]*[!M_STR_OCT()]*|[!0][!0]*[!M_STR_DIGIT()]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
-define([|M_NUM_REJECT_PINT_BASE8|], [|''|?|[!0]?|[!+][!M_STR_NZOCT()]*|[!0][!0]*|?*[!M_STR_OCT()]*|*[!M_STR_OCT()]?[!M_STR_NZOCT()]*|])dnl
-define([|M_NUM_REJECT_PINT_BASE10|], [|''|[!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()+]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]*|?*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_PINT_BASE16|], [|''|?|*[!M_STR_XDIGIT()]|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]|[!+][!Xx]*|*[!M_STR_XDIGIT()Xx][!0]*|*[!+0]*[!M_STR_XDIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|])dnl
-define([|M_NUM_REJECT_PINT_BASE8OR10|], [|''|[!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|*[!M_STR_DIGIT()+]*|[!M_STR_NZDIGIT()+][!M_STR_NZOCT()]*|*?[!M_STR_DIGIT()]*|[!M_STR_NZDIGIT()+]*[!M_STR_OCT()]*|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()]*|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|])dnl
-define([|M_NUM_REJECT_PINT_BASE8OR16|], [|''|?|*[!M_STR_XDIGIT()]|?[!M_STR_NZOCT()]|[!+][!M_STR_NZOCT()Xx]*|[!0][!0]*|?[!Xx][!M_STR_OCT()Xx]*|*?[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|*[!+]?*[!M_STR_XDIGIT()]*|?[!Xx][!Xx]*[!M_STR_OCT()]*|])dnl
-define([|M_NUM_REJECT_PINT_BASE10OR16|], [|''|[!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|[!M_STR_NZDIGIT()+][!Xx]*|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZXDIGIT()]|[!+0]*[!M_STR_DIGIT()]*|*?[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!Xx]*|[!0][!0]*[!M_STR_DIGIT()]*|*[!+]?*[!M_STR_XDIGIT()]*|])dnl
+M_RULE_DEF([|NUM_PINT|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_DIGIT()+]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+][!M_STR_NZOCT()Xx]*|], [|r|], [|[!0][!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()]|], [|r|], [|[!+0]*[!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|], [|r|], [|?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()+][!Xx]*[!M_STR_OCT()]*|], [|r|], [|[!0][!0]*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|], [|r|], [|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_PINT|], [|M_RULE_QUOTED([|NUM_PINT|], [|a|])|])dnl
+M_RULE_DEF([|NUM_PINT_BASE8|], [|r|], [||], [|r|], [|?|], [|r|], [|[!0]?|], [|r|], [|[!+][!M_STR_NZOCT()]*|], [|r|], [|[!0][!0]*|], [|r|], [|?*[!M_STR_OCT()]*|], [|r|], [|*[!M_STR_OCT()]?[!M_STR_NZOCT()]*|])dnl
+define([|M_NUM_CASE_PINT_BASE8|], [|M_RULE_QUOTED([|NUM_PINT_BASE8|], [|a|])|])dnl
+M_RULE_DEF([|NUM_PINT_BASE10|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]*|], [|r|], [|?*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_PINT_BASE10|], [|M_RULE_QUOTED([|NUM_PINT_BASE10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_PINT_BASE16|], [|r|], [||], [|r|], [|?|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]|], [|r|], [|[!+][!Xx]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!0]*|], [|r|], [|*[!+0]*[!M_STR_XDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!Xx]*|])dnl
+define([|M_NUM_CASE_PINT_BASE16|], [|M_RULE_QUOTED([|NUM_PINT_BASE16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_PINT_BASE8OR10|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|], [|r|], [|*[!M_STR_DIGIT()+]*|], [|r|], [|[!M_STR_NZDIGIT()+][!M_STR_NZOCT()]*|], [|r|], [|*?[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()+]*[!M_STR_OCT()]*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!M_STR_NZOCT()]*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|])dnl
+define([|M_NUM_CASE_PINT_BASE8OR10|], [|M_RULE_QUOTED([|NUM_PINT_BASE8OR10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_PINT_BASE8OR16|], [|r|], [||], [|r|], [|?|], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|?[!M_STR_NZOCT()]|], [|r|], [|[!+][!M_STR_NZOCT()Xx]*|], [|r|], [|[!0][!0]*|], [|r|], [|?[!Xx][!M_STR_OCT()Xx]*|], [|r|], [|*?[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|], [|r|], [|*[!+]?*[!M_STR_XDIGIT()]*|], [|r|], [|?[!Xx][!Xx]*[!M_STR_OCT()]*|])dnl
+define([|M_NUM_CASE_PINT_BASE8OR16|], [|M_RULE_QUOTED([|NUM_PINT_BASE8OR16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_PINT_BASE10OR16|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+][!Xx]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZDIGIT()][!M_STR_NZXDIGIT()]|], [|r|], [|[!+0]*[!M_STR_DIGIT()]*|], [|r|], [|*?[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!Xx]*|], [|r|], [|[!0][!0]*[!M_STR_DIGIT()]*|], [|r|], [|*[!+]?*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_PINT_BASE10OR16|], [|M_RULE_QUOTED([|NUM_PINT_BASE10OR16|], [|a|])|])dnl
 
-define([|M_NUM_REJECT_NINT|], [|''|*[!M_STR_XDIGIT()]|[!-]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]|*[!M_STR_XDIGIT()Xx][!M_STR_DIGIT()]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|?[!0]*[!M_STR_DIGIT()]*|?[!M_STR_NZDIGIT()][!M_STR_NZOCT()][!M_STR_NZXDIGIT()]*|?[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
-define([|M_NUM_REJECT_NINT_BASE8|], [|''|*[!M_STR_OCT()]|[!-]*|*[!M_STR_OCT()]?|*[!M_STR_OCT()][!0]*|?*[!M_STR_OCT()]*|*[!M_STR_OCT()]?[!M_STR_NZOCT()]*|])dnl
-define([|M_NUM_REJECT_NINT_BASE10|], [|''|?|[!-]*|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*|?*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_NINT_BASE16|], [|''|*[!M_STR_XDIGIT()]|??|[!-]*|*[!M_STR_XDIGIT()Xx]?[!Xx]*|*[!0-]*[!M_STR_XDIGIT()]*|*?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|])dnl
-define([|M_NUM_REJECT_NINT_BASE8OR10|], [|''|?|?[!M_STR_NZDIGIT()]|[!-]*|?[!M_STR_NZDIGIT()][!M_STR_NZOCT()]*|*?*[!M_STR_DIGIT()]*|?[!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|])dnl
-define([|M_NUM_REJECT_NINT_BASE8OR16|], [|''|*[!M_STR_XDIGIT()]|[!-]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]|*[!M_STR_XDIGIT()Xx][!0]*|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|??[!M_STR_NZOCT()][!M_STR_NZXDIGIT()]*|??[!Xx]*[!M_STR_OCT()]*|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
-define([|M_NUM_REJECT_NINT_BASE10OR16|], [|''|*[!M_STR_XDIGIT()]|[!-]*|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()]|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!Xx]*|?[!0]*[!M_STR_DIGIT()]*|?[!M_STR_NZDIGIT()]?[!M_STR_NZXDIGIT()]*|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
+M_RULE_DEF([|NUM_NINT|], [|r|], [||], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!-]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|], [|r|], [|?[!0]*[!M_STR_DIGIT()]*|], [|r|], [|?[!M_STR_NZDIGIT()][!M_STR_NZOCT()][!M_STR_NZXDIGIT()]*|], [|r|], [|?[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|], [|r|], [|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_NINT|], [|M_RULE_QUOTED([|NUM_NINT|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NINT_BASE8|], [|r|], [||], [|r|], [|*[!M_STR_OCT()]|], [|r|], [|[!-]*|], [|r|], [|*[!M_STR_OCT()]?|], [|r|], [|*[!M_STR_OCT()][!0]*|], [|r|], [|?*[!M_STR_OCT()]*|], [|r|], [|*[!M_STR_OCT()]?[!M_STR_NZOCT()]*|])dnl
+define([|M_NUM_CASE_NINT_BASE8|], [|M_RULE_QUOTED([|NUM_NINT_BASE8|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NINT_BASE10|], [|r|], [||], [|r|], [|?|], [|r|], [|[!-]*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_NZDIGIT()]*|], [|r|], [|?*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_NINT_BASE10|], [|M_RULE_QUOTED([|NUM_NINT_BASE10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NINT_BASE16|], [|r|], [||], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|??|], [|r|], [|[!-]*|], [|r|], [|*[!M_STR_XDIGIT()Xx]?[!Xx]*|], [|r|], [|*[!0-]*[!M_STR_XDIGIT()]*|], [|r|], [|*?*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]*|])dnl
+define([|M_NUM_CASE_NINT_BASE16|], [|M_RULE_QUOTED([|NUM_NINT_BASE16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NINT_BASE8OR10|], [|r|], [||], [|r|], [|?|], [|r|], [|?[!M_STR_NZDIGIT()]|], [|r|], [|[!-]*|], [|r|], [|?[!M_STR_NZDIGIT()][!M_STR_NZOCT()]*|], [|r|], [|*?*[!M_STR_DIGIT()]*|], [|r|], [|?[!M_STR_NZDIGIT()]*[!M_STR_OCT()]*|])dnl
+define([|M_NUM_CASE_NINT_BASE8OR10|], [|M_RULE_QUOTED([|NUM_NINT_BASE8OR10|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NINT_BASE8OR16|], [|r|], [||], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!-]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()]|], [|r|], [|*[!M_STR_XDIGIT()Xx][!0]*|], [|r|], [|*[!M_STR_XDIGIT()][!M_STR_NZXDIGIT()][!M_STR_NZOCT()Xx]*|], [|r|], [|??[!M_STR_NZOCT()][!M_STR_NZXDIGIT()]*|], [|r|], [|??[!Xx]*[!M_STR_OCT()]*|], [|r|], [|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_NINT_BASE8OR16|], [|M_RULE_QUOTED([|NUM_NINT_BASE8OR16|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NINT_BASE10OR16|], [|r|], [||], [|r|], [|*[!M_STR_XDIGIT()]|], [|r|], [|[!-]*|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()]|], [|r|], [|*[!M_STR_XDIGIT()Xx][!M_STR_NZDIGIT()][!Xx]*|], [|r|], [|?[!0]*[!M_STR_DIGIT()]*|], [|r|], [|?[!M_STR_NZDIGIT()]?[!M_STR_NZXDIGIT()]*|], [|r|], [|*?*[!0]*[!M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_CASE_NINT_BASE10OR16|], [|M_RULE_QUOTED([|NUM_NINT_BASE10OR16|], [|a|])|])dnl
 
-define([|M_NUM_REJECT_FIXED|], [|''|*[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()+-][!.]*|*?[!M_STR_DIGIT().]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_UFIXED|], [|''|*[!M_STR_DIGIT()]|*[!M_STR_DIGIT().]*|[!M_STR_NZDIGIT()][!.]*|*[!M_STR_DIGIT()]*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_NZUFIXED|], [|M_NUM_REJECT_UFIXED|])dnl
-define([|M_NUM_ACCEPT_NZUFIXED|], [|*[M_STR_NZDIGIT()]*|])dnl
-define([|M_NUM_REJECT_PFIXED|], [|''|*[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()+][!.]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|*?*[!M_STR_DIGIT().]*|*[!M_STR_DIGIT()+]*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_NFIXED|], [|''|*[!M_STR_DIGIT()]|[!-]*|*?*[!M_STR_DIGIT().]*|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()][!.]*|*[!M_STR_DIGIT()-]*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_NNFIXED|], [|''|*[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()+-][!.]*|*?[!M_STR_DIGIT().]*|[!M_STR_DIGIT()+]*[!0.]*|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_NPFIXED|], [|''|*[!M_STR_DIGIT()]|[!0+-]*|[!+-][!.]*|*?[!M_STR_DIGIT().]*|[!-]*[!0.]*|[!0][!M_STR_NZDIGIT()][!.]*|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()]*|])dnl
-define([|M_NUM_REJECT_NZFIXED|], [|M_NUM_REJECT_FIXED|])dnl
-define([|M_NUM_ACCEPT_PFIXED|], [|*[M_STR_NZDIGIT()]*|])dnl
-define([|M_NUM_ACCEPT_NFIXED|], [|*[M_STR_NZDIGIT()]*|])dnl
-define([|M_NUM_ACCEPT_NZFIXED|], [|*[M_STR_NZDIGIT()]*|])dnl
+M_RULE_DEF([|NUM_FIXED|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-][!.]*|], [|r|], [|*?[!M_STR_DIGIT().]*|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|], [|r|], [|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_FIXED|], [|M_RULE_QUOTED([|NUM_FIXED|], [|a|])|])dnl
+M_RULE_DEF([|NUM_UFIXED|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|*[!M_STR_DIGIT().]*|], [|r|], [|[!M_STR_NZDIGIT()][!.]*|], [|r|], [|*[!M_STR_DIGIT()]*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_UFIXED|], [|M_RULE_QUOTED([|NUM_UFIXED|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NZUFIXED|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|*[!M_STR_DIGIT().]*|], [|r|], [|[!M_STR_NZDIGIT()][!.]*|], [|r|], [|*[!M_STR_DIGIT()]*[!M_STR_DIGIT()]*|], [|a|], [|*[M_STR_NZDIGIT()]*|])dnl
+define([|M_NUM_CASE_NZUFIXED|], [|M_RULE_QUOTED([|NUM_NZUFIXED|], [|r|])|])dnl
+M_RULE_DEF([|NUM_PFIXED|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+][!.]*|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|], [|r|], [|*?*[!M_STR_DIGIT().]*|], [|r|], [|*[!M_STR_DIGIT()+]*[!M_STR_DIGIT()]*|], [|a|], [|*[M_STR_NZDIGIT()]*|])dnl
+define([|M_NUM_CASE_PFIXED|], [|M_RULE_QUOTED([|NUM_PFIXED|], [|r|])|])dnl
+M_RULE_DEF([|NUM_NFIXED|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!-]*|], [|r|], [|*?*[!M_STR_DIGIT().]*|], [|r|], [|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()][!.]*|], [|r|], [|*[!M_STR_DIGIT()-]*[!M_STR_DIGIT()]*|], [|a|], [|*[M_STR_NZDIGIT()]*|])dnl
+define([|M_NUM_CASE_NFIXED|], [|M_RULE_QUOTED([|NUM_NFIXED|], [|r|])|])dnl
+M_RULE_DEF([|NUM_NNFIXED|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-][!.]*|], [|r|], [|*?[!M_STR_DIGIT().]*|], [|r|], [|[!M_STR_DIGIT()+]*[!0.]*|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|], [|r|], [|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_NNFIXED|], [|M_RULE_QUOTED([|NUM_NNFIXED|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NPFIXED|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!0+-]*|], [|r|], [|[!+-][!.]*|], [|r|], [|*?[!M_STR_DIGIT().]*|], [|r|], [|[!-]*[!0.]*|], [|r|], [|[!0][!M_STR_NZDIGIT()][!.]*|], [|r|], [|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_NPFIXED|], [|M_RULE_QUOTED([|NUM_NPFIXED|], [|a|])|])dnl
+M_RULE_DEF([|NUM_NZFIXED|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-][!.]*|], [|r|], [|*?[!M_STR_DIGIT().]*|], [|r|], [|[!M_STR_DIGIT()][!M_STR_NZDIGIT()][!.]*|], [|r|], [|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()]*|], [|a|], [|*[M_STR_NZDIGIT()]*|])dnl
+define([|M_NUM_CASE_NZFIXED|], [|M_RULE_QUOTED([|NUM_NZFIXED|], [|r|])|])dnl
 
-define([|M_NUM_REJECT_FLOAT|], [|''|*[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()+-][!.Ee]*|*[!M_STR_DIGIT()][!M_STR_DIGIT()+-]*|*[!Ee][!M_STR_DIGIT().Ee]*|*[!M_STR_DIGIT().+-]*[!M_STR_DIGIT()+-]*|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()Ee+-]*|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()+-][!Ee.]*|])dnl
-define([|M_NUM_REJECT_UFLOAT|], [|''|*[!M_STR_DIGIT()]|[!M_STR_NZDIGIT()][!.Ee]*|*[!M_STR_DIGIT()Ee][!M_STR_DIGIT()]*|*[!Ee][!M_STR_DIGIT().Ee]*|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()+-]*?|*[!M_STR_DIGIT()]*[!Ee][!M_STR_DIGIT()Ee]*|*[!M_STR_DIGIT().]*?*[!M_STR_DIGIT()]*|])dnl
+M_RULE_DEF([|NUM_FLOAT|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-][!.Ee]*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_DIGIT()+-]*|], [|r|], [|*[!Ee][!M_STR_DIGIT().Ee]*|], [|r|], [|*[!M_STR_DIGIT().+-]*[!M_STR_DIGIT()+-]*|], [|r|], [|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()Ee+-]*|], [|r|], [|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()+-][!Ee.]*|])dnl
+define([|M_NUM_CASE_FLOAT|], [|M_RULE_QUOTED([|NUM_FLOAT|], [|a|])|])dnl
+M_RULE_DEF([|NUM_UFLOAT|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()][!.Ee]*|], [|r|], [|*[!M_STR_DIGIT()Ee][!M_STR_DIGIT()]*|], [|r|], [|*[!Ee][!M_STR_DIGIT().Ee]*|], [|r|], [|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()+-]*?|], [|r|], [|*[!M_STR_DIGIT()]*[!Ee][!M_STR_DIGIT()Ee]*|], [|r|], [|*[!M_STR_DIGIT().]*?*[!M_STR_DIGIT()]*|])dnl
+define([|M_NUM_CASE_UFLOAT|], [|M_RULE_QUOTED([|NUM_UFLOAT|], [|a|])|])dnl

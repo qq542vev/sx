@@ -27,10 +27,7 @@ __sx_num_is_nnfixed() {
 	esac
 
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in M_NUM_REJECT_NNFIXED)
-			unset CLEANUP
-			return 1
-		esac
+		M_RULE_CASE([|NUM_NNFIXED|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
 	done
 
 	unset CLEANUP

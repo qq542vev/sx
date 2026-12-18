@@ -24,10 +24,7 @@ __sx_num_is_float() {
 	esac
 
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in M_NUM_REJECT_FLOAT)
-			unset CLEANUP
-			return 1
-		esac
+		M_RULE_CASE([|NUM_FLOAT|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
 	done
 
 	unset CLEANUP

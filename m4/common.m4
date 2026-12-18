@@ -113,12 +113,6 @@ dnl M_SH_QUOTE は引数を展開せず保護するため、パターン中の�
 define([|__M_RULE_EXPAND|], [|$1|])dnl
 define([|__M_RULE_PAT|], [|ifelse([|$1|], [||], [|''|], [|$1|])|])dnl
 
-dnl M_RULE_JOIN(名前, 判定)  指定した判定のパターンだけを | で連結する。
-dnl   デフォルトが逆の判定で、かつ同判定のみを並べる旧来の連結定数との互換用。
-dnl   他の判定が混在するルールでは順序の意味が失われるので使わない。
-define([|M_RULE_JOIN|], [|__M_RULE_JOIN([|$2|], [||], M_RULE_$1)|])dnl
-define([|__M_RULE_JOIN|], [|ifelse([|$3|], [||], [|$2|], [|__M_RULE_JOIN([|$1|], ifelse([|$3|], [|$1|], [|ifelse([|$2|], [||], [||], [|[|$2|]|]|)__M_RULE_PAT([|$4|])|], [|[|$2|]|]), shift(shift(shift(shift($@)))))|])|])dnl
-
 dnl M_RULE_QUOTED(名前, デフォルト判定)  実行時に eval で展開する定数用の文字列を出力する。
 dnl   各要素を単一引用符で囲み、末尾にデフォルト判定と * を付けて自己完結させる。
 define([|M_RULE_QUOTED|], [|__M_RULE_QUOTED(M_RULE_$1, [|$2|], [|*|])|])dnl

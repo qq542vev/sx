@@ -27,13 +27,7 @@ __sx_num_is_nzfixed() {
 	esac
 
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in
-			M_NUM_REJECT_NZFIXED) ;;
-			M_NUM_ACCEPT_NZFIXED) continue;;
-		esac
-
-		unset CLEANUP
-		return 1
+		M_RULE_CASE([|NUM_NZFIXED|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
 	done
 
 	unset CLEANUP

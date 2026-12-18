@@ -17,10 +17,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_npint_base10() {
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in M_NUM_REJECT_NPINT_BASE10)
-			unset CLEANUP
-			return 1
-		esac
+		M_RULE_CASE([|NUM_NPINT_BASE10|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
 	done
 
 	unset CLEANUP

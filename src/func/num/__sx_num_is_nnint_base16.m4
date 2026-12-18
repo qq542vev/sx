@@ -22,10 +22,7 @@ __sx_num_is_nnint_base16() {
 	esac
 
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in M_NUM_REJECT_NNINT_BASE16)
-			unset CLEANUP
-			return 1
-		esac
+		M_RULE_CASE([|NUM_NNINT_BASE16|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
 	done
 
 	unset CLEANUP
