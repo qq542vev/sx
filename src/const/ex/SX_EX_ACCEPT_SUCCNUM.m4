@@ -1,2 +1,0 @@
-M_REQUIRE([||])dnl
-M_CONST([|EX_ACCEPT_SUCCNUM|])

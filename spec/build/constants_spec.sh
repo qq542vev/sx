@@ -408,27 +408,39 @@ M_CONST_ESC([|TEST_VALUE|])'
     The variable SX_STR_PUNCT should equal "${expected}"
   End
 
-  It 'M_EX_ACCEPT_STSNUM が 0-255 の case パターン列を生成すること'
-    When call load_declaration 'M_CONST([|EX_ACCEPT_STSNUM|])'
+  It 'M_EX_CASE_STSNUM が 0-255 の受理ルール列を生成すること'
+    When call load_declaration 'M_CONST([|EX_CASE_STSNUM|])'
     The status should be success
-    The variable SX_EX_ACCEPT_STSNUM should equal '[0123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345]'
+    The variable SX_EX_CASE_STSNUM should equal "'a' '[0123456789]' 'a' '[123456789][0123456789]' 'a' '1[0123456789][0123456789]' 'a' '2[01234][0123456789]' 'a' '25[012345]' 'r' '*'"
   End
 
-  It 'M_EX_ACCEPT_STS が 0-255 とステータス名 OK〜CONFIG の case パターン列を生成すること'
-    When call load_declaration 'M_CONST([|EX_ACCEPT_STS|])'
+  It 'M_EX_CASE_STS が 0-255 とステータス名 OK〜CONFIG の受理ルール列を生成すること'
+    When call load_declaration 'M_CONST([|EX_CASE_STS|])'
     The status should be success
-    The variable SX_EX_ACCEPT_STS should equal '[0123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345]|OK|USAGE|DATAERR|NOINPUT|NOUSER|NOHOST|UNAVAILABLE|SOFTWARE|OSERR|OSFILE|CANTCREAT|IOERR|TEMPFAIL|PROTOCOL|NOPERM|CONFIG'
+    The variable SX_EX_CASE_STS should equal "'a' '[0123456789]' 'a' '[123456789][0123456789]' 'a' '1[0123456789][0123456789]' 'a' '2[01234][0123456789]' 'a' '25[012345]' 'a' 'OK' 'a' 'USAGE' 'a' 'DATAERR' 'a' 'NOINPUT' 'a' 'NOUSER' 'a' 'NOHOST' 'a' 'UNAVAILABLE' 'a' 'SOFTWARE' 'a' 'OSERR' 'a' 'OSFILE' 'a' 'CANTCREAT' 'a' 'IOERR' 'a' 'TEMPFAIL' 'a' 'PROTOCOL' 'a' 'NOPERM' 'a' 'CONFIG' 'r' '*'"
   End
 
-  It 'M_EX_ACCEPT_ERRNUM が 1-255 の case パターン列を生成すること'
-    When call load_declaration 'M_CONST([|EX_ACCEPT_ERRNUM|])'
+  It 'M_EX_CASE_ERRNUM が 1-255 の受理ルール列を生成すること'
+    When call load_declaration 'M_CONST([|EX_CASE_ERRNUM|])'
     The status should be success
-    The variable SX_EX_ACCEPT_ERRNUM should equal '[123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345]'
+    The variable SX_EX_CASE_ERRNUM should equal "'a' '[123456789]' 'a' '[123456789][0123456789]' 'a' '1[0123456789][0123456789]' 'a' '2[01234][0123456789]' 'a' '25[012345]' 'r' '*'"
   End
 
-  It 'M_EX_ACCEPT_ERR が 1-255 とエラー名 USAGE〜CONFIG の case パターン列を生成すること'
-    When call load_declaration 'M_CONST([|EX_ACCEPT_ERR|])'
+  It 'M_EX_CASE_ERR が 1-255 とエラー名 USAGE〜CONFIG の受理ルール列を生成すること'
+    When call load_declaration 'M_CONST([|EX_CASE_ERR|])'
     The status should be success
-    The variable SX_EX_ACCEPT_ERR should equal '[123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345]|USAGE|DATAERR|NOINPUT|NOUSER|NOHOST|UNAVAILABLE|SOFTWARE|OSERR|OSFILE|CANTCREAT|IOERR|TEMPFAIL|PROTOCOL|NOPERM|CONFIG'
+    The variable SX_EX_CASE_ERR should equal "'a' '[123456789]' 'a' '[123456789][0123456789]' 'a' '1[0123456789][0123456789]' 'a' '2[01234][0123456789]' 'a' '25[012345]' 'a' 'USAGE' 'a' 'DATAERR' 'a' 'NOINPUT' 'a' 'NOUSER' 'a' 'NOHOST' 'a' 'UNAVAILABLE' 'a' 'SOFTWARE' 'a' 'OSERR' 'a' 'OSFILE' 'a' 'CANTCREAT' 'a' 'IOERR' 'a' 'TEMPFAIL' 'a' 'PROTOCOL' 'a' 'NOPERM' 'a' 'CONFIG' 'r' '*'"
+  End
+
+  It 'M_EX_CASE_SUCCNUM が 0 のみの受理ルール列を生成すること'
+    When call load_declaration 'M_CONST([|EX_CASE_SUCCNUM|])'
+    The status should be success
+    The variable SX_EX_CASE_SUCCNUM should equal "'a' '0' 'r' '*'"
+  End
+
+  It 'M_EX_CASE_SUCC が 0 と OK の受理ルール列を生成すること'
+    When call load_declaration 'M_CONST([|EX_CASE_SUCC|])'
+    The status should be success
+    The variable SX_EX_CASE_SUCC should equal "'a' '0' 'a' 'OK' 'r' '*'"
   End
 End

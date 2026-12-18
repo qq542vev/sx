@@ -19,12 +19,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_ex_is_sts() {
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in
-			M_EX_ACCEPT_STS) continue;;
-		esac
-
-		unset CLEANUP
-		return 1
+		M_RULE_CASE([|EX_STS|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
 	done
 
 	unset CLEANUP
