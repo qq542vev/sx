@@ -137,7 +137,7 @@ define([|__M_RULE_CASE|], [|ifelse(
 	[|$5|], [||], [|ifelse([|$3|], [||], [||], [|__M_RULE_FLUSH([|$1|], [|$2|], [|$3|], [|$4|])|])|],
 	[|$3|], [||], [|__M_RULE_CASE([|$1|], [|$2|], [|$5|], __M_RULE_PAT([|$6|]), shift(shift(shift(shift(shift(shift($@)))))))|],
 	[|$3|], [|$5|], [|__M_RULE_CASE([|$1|], [|$2|], [|$3|], [|$4|]|__M_RULE_PAT([|$6|]), shift(shift(shift(shift(shift(shift($@)))))))|],
-	[|__M_RULE_FLUSH([|$1|], [|$2|], [|$3|], [|$4|])__M_RULE_CASE([|$1|], [|$2|], [|$5|], [|$4|]|__M_RULE_PAT([|$6|]), shift(shift(shift(shift(shift(shift($@)))))))|])|])dnl
+	[|__M_RULE_FLUSH([|$1|], [|$2|], [|$3|], [|$4|])__M_RULE_CASE([|$1|], [|$2|], [|$5|], __M_RULE_PAT([|$6|]), shift(shift(shift(shift(shift(shift($@)))))))|])|])dnl
 define([|__M_RULE_FLUSH|], [|	$4) ifelse([|$3|], [|a|], [|$1|], [|$2|]);;
 |])dnl
 
