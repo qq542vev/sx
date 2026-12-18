@@ -20,7 +20,7 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_nzufloat() {
-	case "${*}" in *[.Ee]*) ;; *)
+	case "${*}" in *[Ee]*) ;; *)
 		__sx_num_is_nzufixed "${@}" || return
 		return
 	esac
