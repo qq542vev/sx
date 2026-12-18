@@ -218,6 +218,10 @@ M_UNIT([|sx_num_is_pfloat|], [|src/func/num/sx_num_is_pfloat.m4|])dnl
 M_UNIT([|__sx_num_is_pfloat|], [|src/func/num/__sx_num_is_pfloat.m4|])dnl
 M_UNIT([|sx_num_is_nfloat|], [|src/func/num/sx_num_is_nfloat.m4|])dnl
 M_UNIT([|__sx_num_is_nfloat|], [|src/func/num/__sx_num_is_nfloat.m4|])dnl
+M_UNIT([|sx_num_is_nzfloat|], [|src/func/num/sx_num_is_nzfloat.m4|])dnl
+M_UNIT([|__sx_num_is_nzfloat|], [|src/func/num/__sx_num_is_nzfloat.m4|])dnl
+M_UNIT([|sx_num_is_nzufloat|], [|src/func/num/sx_num_is_nzufloat.m4|])dnl
+M_UNIT([|__sx_num_is_nzufloat|], [|src/func/num/__sx_num_is_nzufloat.m4|])dnl
 M_UNIT([|sx_num_is_int|], [|src/func/num/sx_num_is_int.m4|])dnl
 M_UNIT([|__sx_num_is_int|], [|src/func/num/__sx_num_is_int.m4|])dnl
 M_UNIT([|sx_num_is_int8|], [|src/func/num/sx_num_is_int8.m4|])dnl
