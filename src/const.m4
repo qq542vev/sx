@@ -731,6 +731,8 @@ M_UNIT([|SX_NUM_CASE_NZFIXED|], [|src/const/num/SX_NUM_CASE_NZFIXED.m4|])dnl
 M_UNIT([|SX_NUM_CASE_FLOAT|], [|src/const/num/SX_NUM_CASE_FLOAT.m4|])dnl
 M_UNIT([|SX_NUM_CASE_PFLOAT|], [|src/const/num/SX_NUM_CASE_PFLOAT.m4|])dnl
 M_UNIT([|SX_NUM_CASE_NFLOAT|], [|src/const/num/SX_NUM_CASE_NFLOAT.m4|])dnl
+M_UNIT([|SX_NUM_CASE_NNFLOAT|], [|src/const/num/SX_NUM_CASE_NNFLOAT.m4|])dnl
+M_UNIT([|SX_NUM_CASE_NPFLOAT|], [|src/const/num/SX_NUM_CASE_NPFLOAT.m4|])dnl
 M_UNIT([|SX_NUM_CASE_NZFLOAT|], [|src/const/num/SX_NUM_CASE_NZFLOAT.m4|])dnl
 M_UNIT([|SX_NUM_CASE_NZUFLOAT|], [|src/const/num/SX_NUM_CASE_NZUFLOAT.m4|])dnl
 M_UNIT([|SX_NUM_CASE_UFIXED|], [|src/const/num/SX_NUM_CASE_UFIXED.m4|])dnl

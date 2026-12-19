@@ -30,6 +30,16 @@ Describe 'sx_num_is_nfloat'
     The status should be failure
   End
 
+  It '指数表記を含む引数の後にゼロ表記が続く場合を拒否すること'
+    When call sx_num_is_nfloat "-1e3" "-0" "-0.0" "-0e5"
+    The status should be failure
+  End
+
+  It '指数部に先行ゼロがある表記を拒否すること'
+    When call sx_num_is_nfloat "-1e03" "-1e00" "-1E+03" "-1e-03"
+    The status should be failure
+  End
+
   It '不完全な小数表記や不正な指数表記を拒否すること'
     When call sx_num_is_nfloat "-." "-1." "-1e" "-e3" "-1e+"
     The status should be failure

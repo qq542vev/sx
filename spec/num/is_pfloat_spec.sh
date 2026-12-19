@@ -30,6 +30,16 @@ Describe 'sx_num_is_pfloat'
     The status should be failure
   End
 
+  It '指数表記を含む引数の後にゼロ表記が続く場合を拒否すること'
+    When call sx_num_is_pfloat "1e3" "0" "+0" "0.0" "0e5"
+    The status should be failure
+  End
+
+  It '指数部に先行ゼロがある表記を拒否すること'
+    When call sx_num_is_pfloat "1e03" "1e00" "1E03" "1e+03" "1e-03"
+    The status should be failure
+  End
+
   It '不完全な小数表記や不正な指数表記を拒否すること'
     When call sx_num_is_pfloat ".5" "1." "+.5" "+1." "1e" "e3" "1e+" "1e3.2"
     The status should be failure
