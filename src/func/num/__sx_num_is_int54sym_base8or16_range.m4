@@ -22,9 +22,7 @@ __sx_num_is_int54sym_base8or16_range() {
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 
-		case "${#Q_arg}:${Q_arg}" in
-			?:* | 1[012345]:* | 16:0[Xx]1* | 1[678]:0[!Xx]* | 19:0[123]*) continue;;
-		esac
+		M_RULE_CASE([|NUM_MAG53_BASE8OR16|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
 
 		unset CLEANUP
 		return 1

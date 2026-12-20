@@ -19,9 +19,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_uint53_base8or16_range() {
 	for Q_arg in "${@}"; do
-		case "${#Q_arg}:${Q_arg}" in
-			?:* | 1[0-5]:* | 16:0[xX]1* | 16:0[!Xx]* | 17:0[!Xx]* | 18:0[!Xx]* | 19:0[0123]*) continue;;
-		esac
+		M_RULE_CASE([|NUM_MAG53_BASE8OR16|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
 
 		unset CLEANUP
 		return 1
