@@ -23,7 +23,7 @@ __sx_num_is_int54sym_base8_range() {
 		Q_arg="${Q_arg#[+-]}"
 
 		case "${#Q_arg}:${Q_arg}" in
-			?:* | 1[012345678]:* | 18:0[01234567]* | 19:0[0123]*) continue;;
+			?:* | 1[012345678]:* | 19:0[0123]*) continue;;
 		esac
 
 		unset CLEANUP
