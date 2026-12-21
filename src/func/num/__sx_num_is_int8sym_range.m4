@@ -23,8 +23,9 @@ __sx_num_is_int8sym_range() {
 		Q_arg="${Q_arg#[+-]}"
 
 		case "${#Q_arg}:${Q_arg}" in
-			[56789]* | ?[!:]* | 4:0[!1Xx]* | 4:[!0]* | 4:0[Xx][89ABCDEFabcdef]*) ;;
-			[12]* | *:0* | *:1[01]* | *:12[01234567]) continue;;
+			[12]:* | 3:0* | 4:0[1Xx][01234567]*) continue;;
+			[456789]* | ?[!:]*) ;;
+			*:1[01]* | *:12[01234567]) continue;;
 		esac
 
 		unset CLEANUP
