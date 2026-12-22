@@ -34,6 +34,16 @@ Describe 'sx_num_is_uint32_base10or16'
       The status should be failure
     End
 
+    It '11桁の16進表記で上限を超える値を拒否すること'
+      When call sx_num_is_uint32_base10or16 "0x100000000" "0X100000000" "0xfffffffff" "0x123456789"
+      The status should be failure
+    End
+
+    It '上限の16進表記を受理すること'
+      When call sx_num_is_uint32_base10or16 "0xffffffff" "0xFFFFFFFF" "4294967295"
+      The status should be success
+    End
+
     It '桁数が上限を超える値を拒否すること'
       When call sx_num_is_uint32_base10or16 "10000000000" "0xFFFFFFFFF"
       The status should be failure

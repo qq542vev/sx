@@ -21,6 +21,11 @@ Describe 'sx_num_is_uint128_base10'
       The status should be success
     End
 
+    It '30-38桁の範囲内の値を受理すること'
+      When call sx_num_is_uint128_base10 "400000000000000000000000000000" "900000000000000000000000000000" "373809755185161774482785759636" "99999999999999999999999999999999999999"
+      The status should be success
+    End
+
     It '引数なしで成功を返すこと'
       When call sx_num_is_uint128_base10
       The status should be success
@@ -31,6 +36,11 @@ Describe 'sx_num_is_uint128_base10'
   Context '境界値'
     It '上限を超える値を拒否すること'
       When call sx_num_is_uint128_base10 "340282366920938463463374607431768211456"
+      The status should be failure
+    End
+
+    It '39桁の上限を超える値を拒否すること'
+      When call sx_num_is_uint128_base10 "999999999999999999999999999999999999999"
       The status should be failure
     End
 
