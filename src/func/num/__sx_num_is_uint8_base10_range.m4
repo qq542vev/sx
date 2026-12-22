@@ -20,7 +20,9 @@ define([|CLEANUP|], [|Q_arg|])dnl
 __sx_num_is_uint8_base10_range() {
 	for Q_arg in "${@}"; do
 		case "${#Q_arg}:${Q_arg}" in
-			[12]:* | 3:1* | 3:2[01234]* | 3:25[012345]) continue;;
+			[12]:*) continue;;
+			[456789]* | ?[!:]*) ;;
+			*:1* | *:2[01234]* | *:25[012345]) continue;;
 		esac
 
 		unset CLEANUP
