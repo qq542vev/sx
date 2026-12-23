@@ -24,9 +24,9 @@ __sx_num_is_int8sym_base10or16_range() {
 		Q_arg="${Q_arg#[+-]}"
 
 		case "${#Q_arg}:${Q_arg}" in
-			[12]:* | 3:0* | 4:0?[1234567]*) continue;;
+			[12]:* | 3:[01][01Xx]* | 4:0?[1234567]*) continue;;
 			[456789]* | ?[!:]*) ;;
-			*:1[01]* | *:12[01234567]) continue;;
+			*:12[01234567]) continue;;
 		esac
 
 		unset CLEANUP
