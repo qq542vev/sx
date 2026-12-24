@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_var_is_chain'
-  sxtest_load ./build/modules/SX_VAR_CASE_CHAIN.sh ./build/modules/sx_var_is_chain.sh
+  sxtest_load ./build/modules/SX_VAR_CASE_CHAIN.sh ./build/modules/SX_VAR_ERE_CHAIN.sh ./build/modules/sx_var_is_chain.sh ./build/modules/sx_var_is_ro.sh
 
   It '有効な右方向連鎖式に対して成功を返すこと'
     When call sx_var_is_chain "a-b-c"
@@ -84,6 +84,47 @@ Describe 'sx_var_is_chain'
     It '定数だけで連鎖式が不完全な値を拒否すること'
       When call is_chain_case a-
       The status should be failure
+    End
+  End
+
+  Describe 'SX_VAR_ERE_CHAIN'
+    is_chain_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_VAR_ERE_CHAIN" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_VAR_ERE_CHAIN should equal '^([ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*(-[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*)*|[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*(=[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*)*)$'
+    End
+
+    It 'POSIX ERE として単一の変数名に一致すること'
+      When call is_chain_ere myvar
+      The status should be success
+    End
+
+    It 'POSIX ERE として - 区切りの連鎖式に一致すること'
+      When call is_chain_ere a-b-c
+      The status should be success
+    End
+
+    It 'POSIX ERE として = 区切りの連鎖式に一致すること'
+      When call is_chain_ere a=b=c
+      The status should be success
+    End
+
+    It 'POSIX ERE として区切り記号が混在した連鎖式に一致しないこと'
+      When call is_chain_ere a-b=c
+      The status should be failure
+    End
+
+    It 'POSIX ERE として空文字列に一致しないこと'
+      When call is_chain_ere ""
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_VAR_ERE_CHAIN
+      The status should be success
     End
   End
 End

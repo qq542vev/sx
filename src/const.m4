@@ -15,11 +15,17 @@ M_UNIT([|SX_EX_PROTOCOL|], [|src/const/ex/SX_EX_PROTOCOL.m4|])dnl
 M_UNIT([|SX_EX_NOPERM|], [|src/const/ex/SX_EX_NOPERM.m4|])dnl
 M_UNIT([|SX_EX_CONFIG|], [|src/const/ex/SX_EX_CONFIG.m4|])dnl
 M_UNIT([|SX_EX_CASE_STSNUM|], [|src/const/ex/SX_EX_CASE_STSNUM.m4|])dnl
+M_UNIT([|SX_EX_ERE_STSNUM|], [|src/const/ex/SX_EX_ERE_STSNUM.m4|])dnl
 M_UNIT([|SX_EX_CASE_STS|], [|src/const/ex/SX_EX_CASE_STS.m4|])dnl
+M_UNIT([|SX_EX_ERE_STS|], [|src/const/ex/SX_EX_ERE_STS.m4|])dnl
 M_UNIT([|SX_EX_CASE_ERRNUM|], [|src/const/ex/SX_EX_CASE_ERRNUM.m4|])dnl
+M_UNIT([|SX_EX_ERE_ERRNUM|], [|src/const/ex/SX_EX_ERE_ERRNUM.m4|])dnl
 M_UNIT([|SX_EX_CASE_ERR|], [|src/const/ex/SX_EX_CASE_ERR.m4|])dnl
+M_UNIT([|SX_EX_ERE_ERR|], [|src/const/ex/SX_EX_ERE_ERR.m4|])dnl
 M_UNIT([|SX_EX_CASE_SUCCNUM|], [|src/const/ex/SX_EX_CASE_SUCCNUM.m4|])dnl
+M_UNIT([|SX_EX_ERE_SUCCNUM|], [|src/const/ex/SX_EX_ERE_SUCCNUM.m4|])dnl
 M_UNIT([|SX_EX_CASE_SUCC|], [|src/const/ex/SX_EX_CASE_SUCC.m4|])dnl
+M_UNIT([|SX_EX_ERE_SUCC|], [|src/const/ex/SX_EX_ERE_SUCC.m4|])dnl
 M_UNIT([|SX_EX_STS0|], [|src/const/ex/SX_EX_STS0.m4|])dnl
 M_UNIT([|SX_EX_STS64|], [|src/const/ex/SX_EX_STS64.m4|])dnl
 M_UNIT([|SX_EX_STS65|], [|src/const/ex/SX_EX_STS65.m4|])dnl
@@ -526,7 +532,9 @@ M_UNIT([|SX_SH_ERE_PARAM|], [|src/const/sh/SX_SH_ERE_PARAM.m4|])dnl
 M_UNIT([|SX_SH_CASE_POS|], [|src/const/sh/SX_SH_CASE_POS.m4|])dnl
 M_UNIT([|SX_SH_ERE_POS|], [|src/const/sh/SX_SH_ERE_POS.m4|])dnl
 M_UNIT([|SX_VAR_CASE_NAME|], [|src/const/var/SX_VAR_CASE_NAME.m4|])dnl
+M_UNIT([|SX_VAR_ERE_NAME|], [|src/const/var/SX_VAR_ERE_NAME.m4|])dnl
 M_UNIT([|SX_VAR_CASE_CHAIN|], [|src/const/var/SX_VAR_CASE_CHAIN.m4|])dnl
+M_UNIT([|SX_VAR_ERE_CHAIN|], [|src/const/var/SX_VAR_ERE_CHAIN.m4|])dnl
 M_UNIT([|SX_GLOB_SP_NORM|], [|src/const/glob/SX_GLOB_SP_NORM.m4|])dnl
 M_UNIT([|SX_GLOB_SP_NORM_ARGS|], [|src/const/glob/SX_GLOB_SP_NORM_ARGS.m4|])dnl
 M_UNIT([|SX_GLOB_SP_NORM_ESC_ARGS|], [|src/const/glob/SX_GLOB_SP_NORM_ESC_ARGS.m4|])dnl

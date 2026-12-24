@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_ex_is_stsnum'
-  sxtest_load ./build/modules/sx_ex_is_stsnum.sh
+  sxtest_load ./build/modules/SX_EX_ERE_STSNUM.sh ./build/modules/sx_ex_is_stsnum.sh ./build/modules/sx_var_is_ro.sh
 
   Describe '有効な10進数のステータス'
     It '0 を検証すること'
@@ -58,6 +58,42 @@ Describe 'sx_ex_is_stsnum'
     It 'いずれかのステータスが無効な場合に拒否すること'
       When call sx_ex_is_stsnum 0 256 255
       The status should be failure
+    End
+  End
+
+  Describe 'SX_EX_ERE_STSNUM'
+    is_stsnum_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_STSNUM" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_EX_ERE_STSNUM should equal '^([0123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345])$'
+    End
+
+    It 'POSIX ERE として境界値に一致すること'
+      When call is_stsnum_ere 0
+      The status should be success
+    End
+
+    It 'POSIX ERE として 255 に一致すること'
+      When call is_stsnum_ere 255
+      The status should be success
+    End
+
+    It 'POSIX ERE として 256 に一致しないこと'
+      When call is_stsnum_ere 256
+      The status should be failure
+    End
+
+    It 'POSIX ERE として先頭に 0 がある数値に一致しないこと'
+      When call is_stsnum_ere 01
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_EX_ERE_STSNUM
+      The status should be success
     End
   End
 End

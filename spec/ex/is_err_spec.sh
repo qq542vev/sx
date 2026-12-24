@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_ex_is_err'
-  sxtest_load ./build/modules/sx_ex_is_err.sh
+  sxtest_load ./build/modules/SX_EX_ERE_ERR.sh ./build/modules/sx_ex_is_err.sh ./build/modules/sx_var_is_ro.sh
 
   Describe '有効な10進数のエラーステータス'
     It '1 を検証すること'
@@ -92,6 +92,37 @@ Describe 'sx_ex_is_err'
     It '空文字列を拒否すること'
       When call sx_ex_is_err ""
       The status should be failure
+    End
+  End
+
+  Describe 'SX_EX_ERE_ERR'
+    is_err_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_ERR" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_EX_ERE_ERR should equal '^([123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345]|USAGE|DATAERR|NOINPUT|NOUSER|NOHOST|UNAVAILABLE|SOFTWARE|OSERR|OSFILE|CANTCREAT|IOERR|TEMPFAIL|PROTOCOL|NOPERM|CONFIG)$'
+    End
+
+    It 'POSIX ERE として数値ステータスに一致すること'
+      When call is_err_ere 255
+      The status should be success
+    End
+
+    It 'POSIX ERE として名前付きステータスに一致すること'
+      When call is_err_ere USAGE
+      The status should be success
+    End
+
+    It 'POSIX ERE として OK に一致しないこと'
+      When call is_err_ere OK
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_EX_ERE_ERR
+      The status should be success
     End
   End
 End

@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_ex_is_succ'
-  sxtest_load ./build/modules/sx_ex_is_succ.sh
+  sxtest_load ./build/modules/SX_EX_ERE_SUCC.sh ./build/modules/sx_ex_is_succ.sh ./build/modules/sx_var_is_ro.sh
 
   Describe '有効な成功ステータス'
     It '0 を検証すること'
@@ -48,6 +48,37 @@ Describe 'sx_ex_is_succ'
     It 'いずれかのステータスが無効な場合に拒否すること'
       When call sx_ex_is_succ 0 1 OK
       The status should be failure
+    End
+  End
+
+  Describe 'SX_EX_ERE_SUCC'
+    is_succ_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_SUCC" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_EX_ERE_SUCC should equal '^(0|OK)$'
+    End
+
+    It 'POSIX ERE として 0 に一致すること'
+      When call is_succ_ere 0
+      The status should be success
+    End
+
+    It 'POSIX ERE として OK に一致すること'
+      When call is_succ_ere OK
+      The status should be success
+    End
+
+    It 'POSIX ERE として USAGE に一致しないこと'
+      When call is_succ_ere USAGE
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_EX_ERE_SUCC
+      The status should be success
     End
   End
 End
