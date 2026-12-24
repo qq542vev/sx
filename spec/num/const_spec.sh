@@ -1,0 +1,128 @@
+#!/bin/sh
+# shellcheck shell=sh
+# 数値判定用 POSIX ERE 定数を検証する。
+# shellcheck disable=SC2154
+
+eval "$(shellspec - -c) exit 1"
+
+Describe 'SX_NUM_ERE_* 定数'
+  sxtest_load ./build/modules/SX_NUM_ERE_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_NAT1_BASE16.sh ./build/modules/sx_var_is_ro.sh
+
+  Describe 'SX_NUM_ERE_NAT1_BASE8'
+    is_nat1_base8_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1_BASE8" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_NAT1_BASE8 should equal '^0[1234567][01234567]*$'
+    End
+
+    It 'POSIX ERE として有効な8進数に一致すること'
+      When call is_nat1_base8_ere 0123
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ表現に一致しないこと'
+      When call is_nat1_base8_ere 00
+      The status should be failure
+    End
+
+    It 'POSIX ERE として接頭辞のない数値に一致しないこと'
+      When call is_nat1_base8_ere 7
+      The status should be failure
+    End
+
+    It 'POSIX ERE として不正な数字を含む数値に一致しないこと'
+      When call is_nat1_base8_ere 019
+      The status should be failure
+    End
+
+    It 'POSIX ERE として前後に余分な文字がある場合に一致しないこと'
+      When call is_nat1_base8_ere x01
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_NAT1_BASE8
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_NAT1_BASE10'
+    is_nat1_base10_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1_BASE10" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_NAT1_BASE10 should equal '^[123456789][0123456789]*$'
+    End
+
+    It 'POSIX ERE として有効な10進数に一致すること'
+      When call is_nat1_base10_ere 123
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロに一致しないこと'
+      When call is_nat1_base10_ere 0
+      The status should be failure
+    End
+
+    It 'POSIX ERE として先行する0がある数値に一致しないこと'
+      When call is_nat1_base10_ere 01
+      The status should be failure
+    End
+
+    It 'POSIX ERE として符号付きの数値に一致しないこと'
+      When call is_nat1_base10_ere +1
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_NAT1_BASE10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_NAT1_BASE16'
+    is_nat1_base16_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1_BASE16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_NAT1_BASE16 should equal '^0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*$'
+    End
+
+    It 'POSIX ERE として有効な16進数に一致すること'
+      When call is_nat1_base16_ere 0xABC
+      The status should be success
+    End
+
+    It 'POSIX ERE として大文字の接頭辞にも一致すること'
+      When call is_nat1_base16_ere 0X1
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ表現に一致しないこと'
+      When call is_nat1_base16_ere 0x0
+      The status should be failure
+    End
+
+    It 'POSIX ERE として接頭辞後の先行ゼロに一致しないこと'
+      When call is_nat1_base16_ere 0x01
+      The status should be failure
+    End
+
+    It 'POSIX ERE として接頭辞のない数値に一致しないこと'
+      When call is_nat1_base16_ere F
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_NAT1_BASE16
+      The status should be success
+    End
+  End
+End

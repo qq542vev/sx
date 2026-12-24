@@ -266,3 +266,11 @@ M_RULE_DEF([|NUM_UFLOAT|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[
 define([|M_NUM_CASE_UFLOAT|], [|M_RULE_QUOTED([|NUM_UFLOAT|], [|a|])|])dnl
 M_RULE_DEF([|NUM_NZUFLOAT|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()][!.Ee]*|], [|r|], [|*[!M_STR_DIGIT()Ee][!M_STR_DIGIT()]*|], [|r|], [|*[!Ee][!M_STR_DIGIT().Ee]*|], [|r|], [|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()+-]*?|], [|r|], [|*[!M_STR_DIGIT()]*[!Ee][!M_STR_DIGIT()Ee]*|], [|r|], [|*[!M_STR_DIGIT().]*?*[!M_STR_DIGIT()]*|], [|a|], [|*[M_STR_NZDIGIT()]*[Ee]*|], [|r|], [|*[Ee]*|], [|a|], [|*[M_STR_NZDIGIT()]*|])dnl
 define([|M_NUM_CASE_NZUFLOAT|], [|M_RULE_QUOTED([|NUM_NZUFLOAT|], [|r|])|])dnl
+
+dnl 基数別の非ゼロ自然数判定用 POSIX ERE (M_NUM_ERE_*)
+define([|M_NUM_ERE_NAT1_BASE8_BODY|], [|M_NUM_BASE8_PREFIX()[M_STR_NZOCT()][M_STR_OCT()]*|])dnl
+define([|M_NUM_ERE_NAT1_BASE8|], [|^M_NUM_ERE_NAT1_BASE8_BODY()$|])dnl
+define([|M_NUM_ERE_NAT1_BASE10_BODY|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]*|])dnl
+define([|M_NUM_ERE_NAT1_BASE10|], [|^M_NUM_ERE_NAT1_BASE10_BODY()$|])dnl
+define([|M_NUM_ERE_NAT1_BASE16_BODY|], [|M_NUM_BASE16_PREFIX()[M_STR_NZXDIGIT()][M_STR_XDIGIT()]*|])dnl
+define([|M_NUM_ERE_NAT1_BASE16|], [|^M_NUM_ERE_NAT1_BASE16_BODY()$|])dnl
