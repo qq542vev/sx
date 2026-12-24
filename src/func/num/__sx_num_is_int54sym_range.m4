@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_uint53_range|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_int54sym_range - すべての引数が 54 ビット符号付き整数の対称範囲（-9007199254740991..9007199254740991）内か確認する（範囲検査 / 内部用）
@@ -18,6 +18,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_int54sym_range() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_uint53_range "${@}"
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 

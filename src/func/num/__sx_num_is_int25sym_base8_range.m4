@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_uint24_base8_range|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_int25sym_base8_range - すべての引数が 25 ビット符号付き整数の対称範囲（-077777777..077777777）であるか確認する（基数 8 / 範囲検査 / 内部用）
@@ -19,6 +19,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_int25sym_base8_range() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_uint24_base8_range "${@}"
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 
