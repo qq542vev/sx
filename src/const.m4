@@ -522,7 +522,9 @@ M_UNIT([|SX_STR_CHUNK_SKIP_LONG|], [|src/const/str/SX_STR_CHUNK_SKIP_LONG.m4|])d
 M_UNIT([|SX_STR_RCHUNK_SKIP_SHORT|], [|src/const/str/SX_STR_RCHUNK_SKIP_SHORT.m4|])dnl
 M_UNIT([|SX_STR_RCHUNK_SKIP_LONG|], [|src/const/str/SX_STR_RCHUNK_SKIP_LONG.m4|])dnl
 M_UNIT([|SX_SH_CASE_PARAM|], [|src/const/sh/SX_SH_CASE_PARAM.m4|])dnl
+M_UNIT([|SX_SH_ERE_PARAM|], [|src/const/sh/SX_SH_ERE_PARAM.m4|])dnl
 M_UNIT([|SX_SH_CASE_POS|], [|src/const/sh/SX_SH_CASE_POS.m4|])dnl
+M_UNIT([|SX_SH_ERE_POS|], [|src/const/sh/SX_SH_ERE_POS.m4|])dnl
 M_UNIT([|SX_VAR_CASE_NAME|], [|src/const/var/SX_VAR_CASE_NAME.m4|])dnl
 M_UNIT([|SX_VAR_CASE_CHAIN|], [|src/const/var/SX_VAR_CASE_CHAIN.m4|])dnl
 M_UNIT([|SX_GLOB_SP_NORM|], [|src/const/glob/SX_GLOB_SP_NORM.m4|])dnl
@@ -559,6 +561,7 @@ M_UNIT([|SX_URI_SCHEME_ARGS|], [|src/const/uri/SX_URI_SCHEME_ARGS.m4|])dnl
 M_UNIT([|SX_URI_SCHEME_FIRST|], [|src/const/uri/SX_URI_SCHEME_FIRST.m4|])dnl
 M_UNIT([|SX_URI_SCHEME_FIRST_ARGS|], [|src/const/uri/SX_URI_SCHEME_FIRST_ARGS.m4|])dnl
 M_UNIT([|SX_URI_CASE_PCT_ENCODED|], [|src/const/uri/SX_URI_CASE_PCT_ENCODED.m4|])dnl
+M_UNIT([|SX_URI_ERE_PCT_ENCODED|], [|src/const/uri/SX_URI_ERE_PCT_ENCODED.m4|])dnl
 M_UNIT([|SX_NUM_I8_MAX|], [|src/const/num/SX_NUM_I8_MAX.m4|])dnl
 M_UNIT([|SX_NUM_I8_MIN|], [|src/const/num/SX_NUM_I8_MIN.m4|])dnl
 M_UNIT([|SX_NUM_I8_NMAX|], [|src/const/num/SX_NUM_I8_NMAX.m4|])dnl

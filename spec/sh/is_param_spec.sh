@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_sh_is_param'
-  sxtest_load ./build/modules/SX_SH_CASE_PARAM.sh ./build/modules/sx_sh_is_param.sh
+  sxtest_load ./build/modules/SX_SH_CASE_PARAM.sh ./build/modules/SX_SH_ERE_PARAM.sh ./build/modules/sx_sh_is_param.sh ./build/modules/sx_var_is_ro.sh
 
   It '特殊パラメータに対して成功を返すこと'
     When call sx_sh_is_param @ '*' '#' '?' '-' '$' '!'
@@ -106,6 +106,73 @@ Describe 'sx_sh_is_param'
     It '定数だけで単一引用符を拒否すること'
       When call is_param_case "'"
       The status should be failure
+    End
+  End
+
+  Describe 'SX_SH_ERE_PARAM'
+    all_match_ere() {
+      Q_ere=$1
+      shift
+      for Q_v in "$@"; do
+        printf '%s\n' "$Q_v" | grep -E "$Q_ere" >/dev/null || return 1
+      done
+      return 0
+    }
+
+    no_match_ere() {
+      Q_ere=$1
+      shift
+      for Q_v in "$@"; do
+        if printf '%s\n' "$Q_v" | grep -E "$Q_ere" >/dev/null; then
+          return 1
+        fi
+      done
+      return 0
+    }
+
+    It 'パラメータ名の POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_SH_ERE_PARAM should equal '^([-!#*0?@$]|[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*|[0123456789]*[123456789][0123456789]*)$'
+    End
+
+    It 'POSIX ERE として特殊パラメータに一致すること'
+      When call all_match_ere "$SX_SH_ERE_PARAM" - '!' '#' '*' 0 '?' '@' '$'
+      The status should be success
+    End
+
+    It 'POSIX ERE として変数名に一致すること'
+      When call all_match_ere "$SX_SH_ERE_PARAM" aaa _ _x a1 a0 VAR_123
+      The status should be success
+    End
+
+    It 'POSIX ERE として位置パラメータに一致すること'
+      When call all_match_ere "$SX_SH_ERE_PARAM" 1 5 10 09 008 0008 010 0000008
+      The status should be success
+    End
+
+    It 'POSIX ERE として全て 0 の位置パラメータに一致しないこと'
+      When call no_match_ere "$SX_SH_ERE_PARAM" 00 000
+      The status should be success
+    End
+
+    It 'POSIX ERE として記号や空白を含む文字列に一致しないこと'
+      When call no_match_ere "$SX_SH_ERE_PARAM" '&' 'a-b' 'a.b' 'aaa ' '0aa'
+      The status should be success
+    End
+
+    It 'POSIX ERE として不正な位置パラメータや非 WORD で始まる文字列に一致しないこと'
+      When call no_match_ere "$SX_SH_ERE_PARAM" 1ggg 12a 1_ 9a 0x1 01a 0a -1 +1 '$1' "'"
+      The status should be success
+    End
+
+    It 'POSIX ERE として空文字列に一致しないこと'
+      When call no_match_ere "$SX_SH_ERE_PARAM" ""
+      The status should be success
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_SH_ERE_PARAM
+      The status should be success
     End
   End
 End

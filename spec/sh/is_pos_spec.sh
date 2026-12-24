@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_sh_is_pos'
-  sxtest_load ./build/modules/SX_SH_CASE_POS.sh ./build/modules/sx_sh_is_pos.sh
+  sxtest_load ./build/modules/SX_SH_CASE_POS.sh ./build/modules/SX_SH_ERE_POS.sh ./build/modules/sx_sh_is_pos.sh ./build/modules/sx_var_is_ro.sh
 
   It '位置パラメータに対して成功を返すこと'
     When call sx_sh_is_pos 1 09 57 000006
@@ -81,6 +81,52 @@ Describe 'sx_sh_is_pos'
     It '定数だけで空文字列を拒否すること'
       When call is_pos_case ""
       The status should be failure
+    End
+  End
+
+  Describe 'SX_SH_ERE_POS'
+    is_pos_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_SH_ERE_POS" >/dev/null
+    }
+
+    It '位置パラメータの POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_SH_ERE_POS should equal '^[0123456789]*[123456789][0123456789]*$'
+    End
+
+    It 'POSIX ERE として有効な位置パラメータに一致すること'
+      When call is_pos_ere 000006
+      The status should be success
+    End
+
+    It 'POSIX ERE として先頭に 0 が付いた位置パラメータに一致すること'
+      When call is_pos_ere 09
+      The status should be success
+    End
+
+    It 'POSIX ERE として全て 0 の位置パラメータに一致しないこと'
+      When call is_pos_ere 00
+      The status should be failure
+    End
+
+    It 'POSIX ERE として数字以外を含む文字列に一致しないこと'
+      When call is_pos_ere a1
+      The status should be failure
+    End
+
+    It 'POSIX ERE として空文字列に一致しないこと'
+      When call is_pos_ere ""
+      The status should be failure
+    End
+
+    It 'POSIX ERE として余分な文字を含む文字列に一致しないこと'
+      When call is_pos_ere 001a
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_SH_ERE_POS
+      The status should be success
     End
   End
 End
