@@ -1,0 +1,2 @@
+M_REQUIRE([||])dnl
+M_CONST([|NUM_ERE_PART_NINT_BASE16|])dnl

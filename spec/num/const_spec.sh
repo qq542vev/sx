@@ -6,7 +6,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'SX_NUM_ERE_* 定数'
-  sxtest_load ./build/modules/SX_NUM_ERE_FULL_NAT0.sh ./build/modules/SX_NUM_ERE_PART_NAT0.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1.sh ./build/modules/SX_NUM_ERE_PART_NAT1.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10OR16.sh ./build/modules/sx_var_is_ro.sh
+  sxtest_load ./build/modules/SX_NUM_ERE_FULL_NAT0.sh ./build/modules/SX_NUM_ERE_PART_NAT0.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1.sh ./build/modules/SX_NUM_ERE_PART_NAT1.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT.sh ./build/modules/SX_NUM_ERE_PART_PINT.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT.sh ./build/modules/SX_NUM_ERE_PART_NINT.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT.sh ./build/modules/SX_NUM_ERE_PART_NZINT.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10OR16.sh ./build/modules/sx_var_is_ro.sh
 
   Describe 'SX_NUM_ERE_FULL_NAT0'
     is_nat0_ere() {
@@ -1055,4 +1055,1099 @@ Describe 'SX_NUM_ERE_* 定数'
       The status should be success
     End
   End
+
+  Describe 'SX_NUM_ERE_FULL_PINT'
+    is_pint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_PINT" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_PINT should equal '^([+]?0[1234567][01234567]*|[+]?[123456789][0123456789]*|[+]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な正の整数に一致すること'
+      When call is_pint_ere 1 +123 01 +0123 0xABC +0xABC
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・負数・不正な桁に一致しないこと'
+      When call is_pint_ere 0 00 0x0 +0 -1
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_PINT
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_PINT_BASE8'
+    is_pint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_PINT_BASE8" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_PINT_BASE8 should equal '^([+]?0[1234567][01234567]*)$'
+    End
+
+    It 'POSIX ERE として有効な正の整数に一致すること'
+      When call is_pint_ere 01 +0123
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・負数・不正な桁に一致しないこと'
+      When call is_pint_ere 0 +0 7 -1
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_PINT_BASE8
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_PINT_BASE10'
+    is_pint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_PINT_BASE10" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_PINT_BASE10 should equal '^([+]?[123456789][0123456789]*)$'
+    End
+
+    It 'POSIX ERE として有効な正の整数に一致すること'
+      When call is_pint_ere 1 +123
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・負数・不正な桁に一致しないこと'
+      When call is_pint_ere 0 +0 01 -1
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_PINT_BASE10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_PINT_BASE16'
+    is_pint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_PINT_BASE16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_PINT_BASE16 should equal '^([+]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な正の整数に一致すること'
+      When call is_pint_ere 0x1 +0xABC
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・負数・不正な桁に一致しないこと'
+      When call is_pint_ere 0x0 0x01 F -0x1
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_PINT_BASE16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_PINT_BASE8OR10'
+    is_pint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_PINT_BASE8OR10" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_PINT_BASE8OR10 should equal '^([+]?0[1234567][01234567]*|[+]?[123456789][0123456789]*)$'
+    End
+
+    It 'POSIX ERE として有効な正の整数に一致すること'
+      When call is_pint_ere 01 +123
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・負数・不正な桁に一致しないこと'
+      When call is_pint_ere 0 +0 08 -1
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_PINT_BASE8OR10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_PINT_BASE8OR16'
+    is_pint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_PINT_BASE8OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_PINT_BASE8OR16 should equal '^([+]?0[1234567][01234567]*|[+]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な正の整数に一致すること'
+      When call is_pint_ere 01 0xABC +0x1
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・負数・不正な桁に一致しないこと'
+      When call is_pint_ere 0 1 0x0 -0x1
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_PINT_BASE8OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_PINT_BASE10OR16'
+    is_pint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_PINT_BASE10OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_PINT_BASE10OR16 should equal '^([+]?[123456789][0123456789]*|[+]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な正の整数に一致すること'
+      When call is_pint_ere 1 0xABC +0x1
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・負数・不正な桁に一致しないこと'
+      When call is_pint_ere 0 +0 01 -1
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_PINT_BASE10OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_PINT'
+    is_pint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_PINT" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_PINT should equal '([+]?0[1234567][01234567]*|[+]?[123456789][0123456789]*|[+]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pint_part_ere 'x+123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_PINT
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_PINT_BASE8'
+    is_pint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_PINT_BASE8" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_PINT_BASE8 should equal '([+]?0[1234567][01234567]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pint_part_ere 'x0123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pint_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_PINT_BASE8
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_PINT_BASE10'
+    is_pint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_PINT_BASE10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_PINT_BASE10 should equal '([+]?[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pint_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_PINT_BASE10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_PINT_BASE16'
+    is_pint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_PINT_BASE16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_PINT_BASE16 should equal '([+]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pint_part_ere 'x0xABCy'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pint_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_PINT_BASE16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_PINT_BASE8OR10'
+    is_pint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_PINT_BASE8OR10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_PINT_BASE8OR10 should equal '([+]?0[1234567][01234567]*|[+]?[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pint_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_PINT_BASE8OR10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_PINT_BASE8OR16'
+    is_pint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_PINT_BASE8OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_PINT_BASE8OR16 should equal '([+]?0[1234567][01234567]*|[+]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pint_part_ere 'x0123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pint_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_PINT_BASE8OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_PINT_BASE10OR16'
+    is_pint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_PINT_BASE10OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_PINT_BASE10OR16 should equal '([+]?[123456789][0123456789]*|[+]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pint_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_PINT_BASE10OR16
+      The status should be success
+    End
+  End
+
+
+  Describe 'SX_NUM_ERE_FULL_NINT'
+    is_nint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NINT" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NINT should equal '^(-0[1234567][01234567]*|-[123456789][0123456789]*|-0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な負の整数に一致すること'
+      When call is_nint_ere '-1' '-123' '-01' '-0123' '-0xABC'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・正数・不正な桁に一致しないこと'
+      When call is_nint_ere '0' '-0' '-00' '-0x0' '1' '+1'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NINT
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NINT_BASE8'
+    is_nint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NINT_BASE8" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NINT_BASE8 should equal '^(-0[1234567][01234567]*)$'
+    End
+
+    It 'POSIX ERE として有効な負の整数に一致すること'
+      When call is_nint_ere '-01' '-0123'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・正数・不正な桁に一致しないこと'
+      When call is_nint_ere '0' '-0' '-00' '01' '7' '+1'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NINT_BASE8
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NINT_BASE10'
+    is_nint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NINT_BASE10" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NINT_BASE10 should equal '^(-[123456789][0123456789]*)$'
+    End
+
+    It 'POSIX ERE として有効な負の整数に一致すること'
+      When call is_nint_ere '-1' '-123'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・正数・不正な桁に一致しないこと'
+      When call is_nint_ere '0' '-0' '01' '1' '+1'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NINT_BASE10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NINT_BASE16'
+    is_nint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NINT_BASE16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NINT_BASE16 should equal '^(-0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な負の整数に一致すること'
+      When call is_nint_ere '-0x1' '-0xABC'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・正数・不正な桁に一致しないこと'
+      When call is_nint_ere '0' '-0' '-0x0' '-0x01' '0x1'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NINT_BASE16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NINT_BASE8OR10'
+    is_nint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NINT_BASE8OR10" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NINT_BASE8OR10 should equal '^(-0[1234567][01234567]*|-[123456789][0123456789]*)$'
+    End
+
+    It 'POSIX ERE として有効な負の整数に一致すること'
+      When call is_nint_ere '-01' '-123'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・正数・不正な桁に一致しないこと'
+      When call is_nint_ere '0' '-0' '01' '08' '1'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NINT_BASE8OR10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NINT_BASE8OR16'
+    is_nint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NINT_BASE8OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NINT_BASE8OR16 should equal '^(-0[1234567][01234567]*|-0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な負の整数に一致すること'
+      When call is_nint_ere '-01' '-0x1'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・正数・不正な桁に一致しないこと'
+      When call is_nint_ere '0' '-0' '01' '0x1' '-0x0' '1'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NINT_BASE8OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NINT_BASE10OR16'
+    is_nint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NINT_BASE10OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NINT_BASE10OR16 should equal '^(-[123456789][0123456789]*|-0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な負の整数に一致すること'
+      When call is_nint_ere '-1' '-0x1'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・正数・不正な桁に一致しないこと'
+      When call is_nint_ere '0' '-0' '01' '1' '+1'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NINT_BASE10OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NINT'
+    is_nint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NINT" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NINT should equal '(-0[1234567][01234567]*|-[123456789][0123456789]*|-0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nint_part_ere 'x-123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NINT
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NINT_BASE8'
+    is_nint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NINT_BASE8" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NINT_BASE8 should equal '(-0[1234567][01234567]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nint_part_ere 'x-0123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nint_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NINT_BASE8
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NINT_BASE10'
+    is_nint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NINT_BASE10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NINT_BASE10 should equal '(-[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nint_part_ere 'x-123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NINT_BASE10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NINT_BASE16'
+    is_nint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NINT_BASE16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NINT_BASE16 should equal '(-0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nint_part_ere 'x-0xABCy'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nint_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NINT_BASE16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NINT_BASE8OR10'
+    is_nint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NINT_BASE8OR10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NINT_BASE8OR10 should equal '(-0[1234567][01234567]*|-[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nint_part_ere 'x-123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NINT_BASE8OR10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NINT_BASE8OR16'
+    is_nint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NINT_BASE8OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NINT_BASE8OR16 should equal '(-0[1234567][01234567]*|-0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nint_part_ere 'x-01y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nint_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NINT_BASE8OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NINT_BASE10OR16'
+    is_nint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NINT_BASE10OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NINT_BASE10OR16 should equal '(-[123456789][0123456789]*|-0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nint_part_ere 'x-123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NINT_BASE10OR16
+      The status should be success
+    End
+  End
+
+
+  Describe 'SX_NUM_ERE_FULL_NZINT'
+    is_nzint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NZINT" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NZINT should equal '^([+-]?0[1234567][01234567]*|[+-]?[123456789][0123456789]*|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な 0 でない整数に一致すること'
+      When call is_nzint_ere '1' '+123' '-123' '01' '+0123' '-0xABC'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・不正な桁に一致しないこと'
+      When call is_nzint_ere '0' '+0' '-0' '00' '0x0' '+0x0' '-0x0'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NZINT
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NZINT_BASE8'
+    is_nzint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NZINT_BASE8" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NZINT_BASE8 should equal '^([+-]?0[1234567][01234567]*)$'
+    End
+
+    It 'POSIX ERE として有効な 0 でない整数に一致すること'
+      When call is_nzint_ere '01' '+0123' '-01'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・不正な桁に一致しないこと'
+      When call is_nzint_ere '0' '+0' '-0' '00' '+00' '-00' '7'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NZINT_BASE8
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NZINT_BASE10'
+    is_nzint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NZINT_BASE10" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NZINT_BASE10 should equal '^([+-]?[123456789][0123456789]*)$'
+    End
+
+    It 'POSIX ERE として有効な 0 でない整数に一致すること'
+      When call is_nzint_ere '1' '+123' '-123'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・不正な桁に一致しないこと'
+      When call is_nzint_ere '0' '+0' '-0' '01' '-01'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NZINT_BASE10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NZINT_BASE16'
+    is_nzint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NZINT_BASE16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NZINT_BASE16 should equal '^([+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な 0 でない整数に一致すること'
+      When call is_nzint_ere '0x1' '+0xABC' '-0x1'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・不正な桁に一致しないこと'
+      When call is_nzint_ere '0' '+0' '-0' '0x0' '-0x0' '-0x01' 'F'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NZINT_BASE16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NZINT_BASE8OR10'
+    is_nzint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NZINT_BASE8OR10" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NZINT_BASE8OR10 should equal '^([+-]?0[1234567][01234567]*|[+-]?[123456789][0123456789]*)$'
+    End
+
+    It 'POSIX ERE として有効な 0 でない整数に一致すること'
+      When call is_nzint_ere '01' '+123' '-0123'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・不正な桁に一致しないこと'
+      When call is_nzint_ere '0' '+0' '-0' '00' '08'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NZINT_BASE8OR10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NZINT_BASE8OR16'
+    is_nzint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NZINT_BASE8OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NZINT_BASE8OR16 should equal '^([+-]?0[1234567][01234567]*|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な 0 でない整数に一致すること'
+      When call is_nzint_ere '01' '-0x1' '+0123'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・不正な桁に一致しないこと'
+      When call is_nzint_ere '0' '+0' '-0' '00' '0x0' '1'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NZINT_BASE8OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NZINT_BASE10OR16'
+    is_nzint_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NZINT_BASE10OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NZINT_BASE10OR16 should equal '^([+-]?[123456789][0123456789]*|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+    End
+
+    It 'POSIX ERE として有効な 0 でない整数に一致すること'
+      When call is_nzint_ere '1' '-123' '+0xABC'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・不正な桁に一致しないこと'
+      When call is_nzint_ere '0' '+0' '-0' '01' '-01'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NZINT_BASE10OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NZINT'
+    is_nzint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NZINT" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NZINT should equal '([+-]?0[1234567][01234567]*|[+-]?[123456789][0123456789]*|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nzint_part_ere 'x-123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nzint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NZINT
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NZINT_BASE8'
+    is_nzint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NZINT_BASE8" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NZINT_BASE8 should equal '([+-]?0[1234567][01234567]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nzint_part_ere 'x+0123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nzint_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NZINT_BASE8
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NZINT_BASE10'
+    is_nzint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NZINT_BASE10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NZINT_BASE10 should equal '([+-]?[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nzint_part_ere 'x-123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nzint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NZINT_BASE10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NZINT_BASE16'
+    is_nzint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NZINT_BASE16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NZINT_BASE16 should equal '([+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nzint_part_ere 'x-0xABCy'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nzint_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NZINT_BASE16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NZINT_BASE8OR10'
+    is_nzint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NZINT_BASE8OR10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NZINT_BASE8OR10 should equal '([+-]?0[1234567][01234567]*|[+-]?[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nzint_part_ere 'x+123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nzint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NZINT_BASE8OR10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NZINT_BASE8OR16'
+    is_nzint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NZINT_BASE8OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NZINT_BASE8OR16 should equal '([+-]?0[1234567][01234567]*|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nzint_part_ere 'x-01y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nzint_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NZINT_BASE8OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NZINT_BASE10OR16'
+    is_nzint_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NZINT_BASE10OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NZINT_BASE10OR16 should equal '([+-]?[123456789][0123456789]*|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nzint_part_ere 'x+0x1y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nzint_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NZINT_BASE10OR16
+      The status should be success
+    End
+  End
+
 End
