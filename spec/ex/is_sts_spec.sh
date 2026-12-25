@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_ex_is_sts'
-  sxtest_load ./build/modules/SX_EX_ERE_STS.sh ./build/modules/sx_ex_is_sts.sh ./build/modules/sx_var_is_ro.sh
+  sxtest_load ./build/modules/SX_EX_ERE_FULL_STS.sh ./build/modules/SX_EX_ERE_PART_STS.sh ./build/modules/sx_ex_is_sts.sh ./build/modules/sx_var_is_ro.sh
 
   Describe '有効な数値ステータス'
     It '0 を検証すること'
@@ -80,14 +80,14 @@ Describe 'sx_ex_is_sts'
     End
   End
 
-  Describe 'SX_EX_ERE_STS'
+  Describe 'SX_EX_ERE_FULL_STS'
     is_sts_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_STS" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_FULL_STS" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_EX_ERE_STS should equal '^([0123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345]|OK|USAGE|DATAERR|NOINPUT|NOUSER|NOHOST|UNAVAILABLE|SOFTWARE|OSERR|OSFILE|CANTCREAT|IOERR|TEMPFAIL|PROTOCOL|NOPERM|CONFIG)$'
+      The variable SX_EX_ERE_FULL_STS should equal '^([0123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345]|OK|USAGE|DATAERR|NOINPUT|NOUSER|NOHOST|UNAVAILABLE|SOFTWARE|OSERR|OSFILE|CANTCREAT|IOERR|TEMPFAIL|PROTOCOL|NOPERM|CONFIG)$'
     End
 
     It 'POSIX ERE として数値ステータスに一致すること'
@@ -106,7 +106,33 @@ Describe 'sx_ex_is_sts'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_EX_ERE_STS
+      When call sx_var_is_ro SX_EX_ERE_FULL_STS
+      The status should be success
+    End
+  End
+
+  Describe 'SX_EX_ERE_PART_STS'
+    is_sts_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_PART_STS" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_EX_ERE_PART_STS should equal '([0123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345]|OK|USAGE|DATAERR|NOINPUT|NOUSER|NOHOST|UNAVAILABLE|SOFTWARE|OSERR|OSFILE|CANTCREAT|IOERR|TEMPFAIL|PROTOCOL|NOPERM|CONFIG)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_sts_part_ere 'xUSAGEy'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_sts_part_ere 'xINVALIDy'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_EX_ERE_PART_STS
       The status should be success
     End
   End

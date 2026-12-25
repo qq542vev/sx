@@ -6,6 +6,9 @@ M_RULE_DEF([|VAR_CHAIN|], [|r|], [||], [|r|], [|*[!"M_STR_WORD()"]|], [|r|], [|[
 define([|M_VAR_CASE_CHAIN|], [|M_RULE_QUOTED([|VAR_CHAIN|], [|a|])|])dnl
 
 dnl 変数名・連鎖式判定用の POSIX ERE (M_VAR_ERE_*)
-define([|M_VAR_ERE_NAME_BODY|], [|[M_STR_ALUND()][M_STR_WORD()]*|])dnl
-define([|M_VAR_ERE_NAME|], [|^M_VAR_ERE_NAME_BODY()$|])dnl
-define([|M_VAR_ERE_CHAIN|], [|^(M_VAR_ERE_NAME_BODY()(-M_VAR_ERE_NAME_BODY())*|M_VAR_ERE_NAME_BODY()(=M_VAR_ERE_NAME_BODY())*)$|])dnl
+define([|M_VAR_ERE_BODY_NAME|], [|[M_STR_ALUND()][M_STR_WORD()]*|])dnl
+define([|M_VAR_ERE_FULL_NAME|], [|^(M_VAR_ERE_BODY_NAME())$|])dnl
+define([|M_VAR_ERE_PART_NAME|], [|(M_VAR_ERE_BODY_NAME())|])dnl
+define([|M_VAR_ERE_BODY_CHAIN|], [|M_VAR_ERE_BODY_NAME()(-M_VAR_ERE_BODY_NAME())*|M_VAR_ERE_BODY_NAME()(=M_VAR_ERE_BODY_NAME())*|])dnl
+define([|M_VAR_ERE_FULL_CHAIN|], [|^(M_VAR_ERE_BODY_CHAIN())$|])dnl
+define([|M_VAR_ERE_PART_CHAIN|], [|(M_VAR_ERE_BODY_CHAIN())|])dnl

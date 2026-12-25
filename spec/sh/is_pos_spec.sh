@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_sh_is_pos'
-  sxtest_load ./build/modules/SX_SH_CASE_POS.sh ./build/modules/SX_SH_ERE_POS.sh ./build/modules/sx_sh_is_pos.sh ./build/modules/sx_var_is_ro.sh
+  sxtest_load ./build/modules/SX_SH_CASE_POS.sh ./build/modules/SX_SH_ERE_FULL_POS.sh ./build/modules/SX_SH_ERE_PART_POS.sh ./build/modules/sx_sh_is_pos.sh ./build/modules/sx_var_is_ro.sh
 
   It '位置パラメータに対して成功を返すこと'
     When call sx_sh_is_pos 1 09 57 000006
@@ -84,14 +84,14 @@ Describe 'sx_sh_is_pos'
     End
   End
 
-  Describe 'SX_SH_ERE_POS'
+  Describe 'SX_SH_ERE_FULL_POS'
     is_pos_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_SH_ERE_POS" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_SH_ERE_FULL_POS" >/dev/null
     }
 
     It '位置パラメータの POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_SH_ERE_POS should equal '^[0123456789]*[123456789][0123456789]*$'
+      The variable SX_SH_ERE_FULL_POS should equal '^([0123456789]*[123456789][0123456789]*)$'
     End
 
     It 'POSIX ERE として有効な位置パラメータに一致すること'
@@ -125,7 +125,33 @@ Describe 'sx_sh_is_pos'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_SH_ERE_POS
+      When call sx_var_is_ro SX_SH_ERE_FULL_POS
+      The status should be success
+    End
+  End
+
+  Describe 'SX_SH_ERE_PART_POS'
+    is_pos_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_SH_ERE_PART_POS" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_SH_ERE_PART_POS should equal '([0123456789]*[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pos_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pos_part_ere 'x000y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_SH_ERE_PART_POS
       The status should be success
     End
   End

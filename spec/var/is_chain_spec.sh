@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_var_is_chain'
-  sxtest_load ./build/modules/SX_VAR_CASE_CHAIN.sh ./build/modules/SX_VAR_ERE_CHAIN.sh ./build/modules/sx_var_is_chain.sh ./build/modules/sx_var_is_ro.sh
+  sxtest_load ./build/modules/SX_VAR_CASE_CHAIN.sh ./build/modules/SX_VAR_ERE_FULL_CHAIN.sh ./build/modules/SX_VAR_ERE_PART_CHAIN.sh ./build/modules/sx_var_is_chain.sh ./build/modules/sx_var_is_ro.sh
 
   It '有効な右方向連鎖式に対して成功を返すこと'
     When call sx_var_is_chain "a-b-c"
@@ -87,14 +87,14 @@ Describe 'sx_var_is_chain'
     End
   End
 
-  Describe 'SX_VAR_ERE_CHAIN'
+  Describe 'SX_VAR_ERE_FULL_CHAIN'
     is_chain_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_VAR_ERE_CHAIN" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_VAR_ERE_FULL_CHAIN" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_VAR_ERE_CHAIN should equal '^([ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*(-[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*)*|[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*(=[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*)*)$'
+      The variable SX_VAR_ERE_FULL_CHAIN should equal '^([ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*(-[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*)*|[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*(=[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*)*)$'
     End
 
     It 'POSIX ERE として単一の変数名に一致すること'
@@ -123,7 +123,33 @@ Describe 'sx_var_is_chain'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_VAR_ERE_CHAIN
+      When call sx_var_is_ro SX_VAR_ERE_FULL_CHAIN
+      The status should be success
+    End
+  End
+
+  Describe 'SX_VAR_ERE_PART_CHAIN'
+    is_chain_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_VAR_ERE_PART_CHAIN" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_VAR_ERE_PART_CHAIN should equal '([ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*(-[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*)*|[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*(=[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz][0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]*)*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_chain_part_ere 'xa-b-cy'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_chain_part_ere '123-456'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_VAR_ERE_PART_CHAIN
       The status should be success
     End
   End

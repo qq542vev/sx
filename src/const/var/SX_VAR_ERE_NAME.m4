@@ -1,2 +1,0 @@
-M_REQUIRE([||])dnl
-M_CONST([|VAR_ERE_NAME|])

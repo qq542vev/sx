@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_ex_is_errnum'
-  sxtest_load ./build/modules/SX_EX_ERE_ERRNUM.sh ./build/modules/sx_ex_is_errnum.sh ./build/modules/sx_var_is_ro.sh
+  sxtest_load ./build/modules/SX_EX_ERE_FULL_ERRNUM.sh ./build/modules/SX_EX_ERE_PART_ERRNUM.sh ./build/modules/sx_ex_is_errnum.sh ./build/modules/sx_var_is_ro.sh
 
   Describe '有効な10進数のエラーステータス'
     It '1 を検証すること'
@@ -51,14 +51,14 @@ Describe 'sx_ex_is_errnum'
     End
   End
 
-  Describe 'SX_EX_ERE_ERRNUM'
+  Describe 'SX_EX_ERE_FULL_ERRNUM'
     is_errnum_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_ERRNUM" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_FULL_ERRNUM" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_EX_ERE_ERRNUM should equal '^([123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345])$'
+      The variable SX_EX_ERE_FULL_ERRNUM should equal '^([123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345])$'
     End
 
     It 'POSIX ERE として 1 に一致すること'
@@ -82,7 +82,33 @@ Describe 'sx_ex_is_errnum'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_EX_ERE_ERRNUM
+      When call sx_var_is_ro SX_EX_ERE_FULL_ERRNUM
+      The status should be success
+    End
+  End
+
+  Describe 'SX_EX_ERE_PART_ERRNUM'
+    is_errnum_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_PART_ERRNUM" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_EX_ERE_PART_ERRNUM should equal '([123456789]|[123456789][0123456789]|1[0123456789][0123456789]|2[01234][0123456789]|25[012345])'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_errnum_part_ere 'x1y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_errnum_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_EX_ERE_PART_ERRNUM
       The status should be success
     End
   End

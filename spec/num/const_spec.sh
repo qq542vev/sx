@@ -6,16 +6,16 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'SX_NUM_ERE_* 定数'
-  sxtest_load ./build/modules/SX_NUM_ERE_NAT0.sh ./build/modules/SX_NUM_ERE_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_NAT1.sh ./build/modules/SX_NUM_ERE_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_NAT1_BASE10OR16.sh ./build/modules/sx_var_is_ro.sh
+  sxtest_load ./build/modules/SX_NUM_ERE_FULL_NAT0.sh ./build/modules/SX_NUM_ERE_PART_NAT0.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1.sh ./build/modules/SX_NUM_ERE_PART_NAT1.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10OR16.sh ./build/modules/sx_var_is_ro.sh
 
-  Describe 'SX_NUM_ERE_NAT0'
+  Describe 'SX_NUM_ERE_FULL_NAT0'
     is_nat0_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT0" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT0" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT0 should equal '^(00|0[1234567][01234567]*|0|[123456789][0123456789]*|0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_NAT0 should equal '^(00|0[1234567][01234567]*|0|[123456789][0123456789]*|0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
     End
 
     It 'POSIX ERE として10進数のゼロに一致すること'
@@ -69,19 +69,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT0
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT0
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT0_BASE8'
+  Describe 'SX_NUM_ERE_FULL_NAT0_BASE8'
     is_nat0_base8_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT0_BASE8" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT0_BASE8" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT0_BASE8 should equal '^(00|0[1234567][01234567]*)$'
+      The variable SX_NUM_ERE_FULL_NAT0_BASE8 should equal '^(00|0[1234567][01234567]*)$'
     End
 
     It 'POSIX ERE として8進数のゼロに一致すること'
@@ -115,19 +115,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT0_BASE8
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT0_BASE8
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT0_BASE10'
+  Describe 'SX_NUM_ERE_FULL_NAT0_BASE10'
     is_nat0_base10_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT0_BASE10" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT0_BASE10" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT0_BASE10 should equal '^(0|[123456789][0123456789]*)$'
+      The variable SX_NUM_ERE_FULL_NAT0_BASE10 should equal '^(0|[123456789][0123456789]*)$'
     End
 
     It 'POSIX ERE として10進数のゼロに一致すること'
@@ -156,19 +156,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT0_BASE10
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT0_BASE10
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT0_BASE16'
+  Describe 'SX_NUM_ERE_FULL_NAT0_BASE16'
     is_nat0_base16_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT0_BASE16" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT0_BASE16" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT0_BASE16 should equal '^(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_NAT0_BASE16 should equal '^(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
     End
 
     It 'POSIX ERE として小文字接頭辞の16進数のゼロに一致すること'
@@ -212,19 +212,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT0_BASE16
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT0_BASE16
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT1'
+  Describe 'SX_NUM_ERE_FULL_NAT1'
     is_nat1_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT1" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT1 should equal '^(0[1234567][01234567]*|[123456789][0123456789]*|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_NAT1 should equal '^(0[1234567][01234567]*|[123456789][0123456789]*|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
     End
 
     It 'POSIX ERE として10進数に一致すること'
@@ -268,19 +268,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT1
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT1
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT1_BASE8'
+  Describe 'SX_NUM_ERE_FULL_NAT1_BASE8'
     is_nat1_base8_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1_BASE8" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT1_BASE8" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT1_BASE8 should equal '^0[1234567][01234567]*$'
+      The variable SX_NUM_ERE_FULL_NAT1_BASE8 should equal '^(0[1234567][01234567]*)$'
     End
 
     It 'POSIX ERE として有効な8進数に一致すること'
@@ -309,19 +309,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT1_BASE8
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT1_BASE8
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT1_BASE10'
+  Describe 'SX_NUM_ERE_FULL_NAT1_BASE10'
     is_nat1_base10_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1_BASE10" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT1_BASE10" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT1_BASE10 should equal '^[123456789][0123456789]*$'
+      The variable SX_NUM_ERE_FULL_NAT1_BASE10 should equal '^([123456789][0123456789]*)$'
     End
 
     It 'POSIX ERE として有効な10進数に一致すること'
@@ -345,19 +345,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT1_BASE10
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT1_BASE10
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT1_BASE16'
+  Describe 'SX_NUM_ERE_FULL_NAT1_BASE16'
     is_nat1_base16_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1_BASE16" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT1_BASE16" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT1_BASE16 should equal '^0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*$'
+      The variable SX_NUM_ERE_FULL_NAT1_BASE16 should equal '^(0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
     End
 
     It 'POSIX ERE として有効な16進数に一致すること'
@@ -386,19 +386,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT1_BASE16
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT1_BASE16
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT0_BASE8OR10'
+  Describe 'SX_NUM_ERE_FULL_NAT0_BASE8OR10'
     is_nat0_base8or10_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT0_BASE8OR10" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT0_BASE8OR10" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT0_BASE8OR10 should equal '^(00|0[1234567][01234567]*|0|[123456789][0123456789]*)$'
+      The variable SX_NUM_ERE_FULL_NAT0_BASE8OR10 should equal '^(00|0[1234567][01234567]*|0|[123456789][0123456789]*)$'
     End
 
     It 'POSIX ERE として10進数のゼロに一致すること'
@@ -437,19 +437,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT0_BASE8OR10
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT0_BASE8OR10
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT0_BASE8OR16'
+  Describe 'SX_NUM_ERE_FULL_NAT0_BASE8OR16'
     is_nat0_base8or16_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT0_BASE8OR16" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT0_BASE8OR16" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT0_BASE8OR16 should equal '^(00|0[1234567][01234567]*|0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_NAT0_BASE8OR16 should equal '^(00|0[1234567][01234567]*|0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
     End
 
     It 'POSIX ERE として8進数のゼロに一致すること'
@@ -493,19 +493,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT0_BASE8OR16
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT0_BASE8OR16
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT0_BASE10OR16'
+  Describe 'SX_NUM_ERE_FULL_NAT0_BASE10OR16'
     is_nat0_base10or16_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT0_BASE10OR16" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT0_BASE10OR16" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT0_BASE10OR16 should equal '^(0|[123456789][0123456789]*|0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_NAT0_BASE10OR16 should equal '^(0|[123456789][0123456789]*|0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
     End
 
     It 'POSIX ERE として10進数のゼロに一致すること'
@@ -549,19 +549,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT0_BASE10OR16
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT0_BASE10OR16
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT1_BASE8OR10'
+  Describe 'SX_NUM_ERE_FULL_NAT1_BASE8OR10'
     is_nat1_base8or10_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1_BASE8OR10" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT1_BASE8OR10" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT1_BASE8OR10 should equal '^(0[1234567][01234567]*|[123456789][0123456789]*)$'
+      The variable SX_NUM_ERE_FULL_NAT1_BASE8OR10 should equal '^(0[1234567][01234567]*|[123456789][0123456789]*)$'
     End
 
     It 'POSIX ERE として8進数に一致すること'
@@ -595,19 +595,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT1_BASE8OR10
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT1_BASE8OR10
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT1_BASE8OR16'
+  Describe 'SX_NUM_ERE_FULL_NAT1_BASE8OR16'
     is_nat1_base8or16_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1_BASE8OR16" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT1_BASE8OR16" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT1_BASE8OR16 should equal '^(0[1234567][01234567]*|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_NAT1_BASE8OR16 should equal '^(0[1234567][01234567]*|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
     End
 
     It 'POSIX ERE として8進数に一致すること'
@@ -641,19 +641,19 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT1_BASE8OR16
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT1_BASE8OR16
       The status should be success
     End
   End
 
-  Describe 'SX_NUM_ERE_NAT1_BASE10OR16'
+  Describe 'SX_NUM_ERE_FULL_NAT1_BASE10OR16'
     is_nat1_base10or16_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_NAT1_BASE10OR16" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_FULL_NAT1_BASE10OR16" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_NAT1_BASE10OR16 should equal '^([123456789][0123456789]*|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_NAT1_BASE10OR16 should equal '^([123456789][0123456789]*|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
     End
 
     It 'POSIX ERE として10進数に一致すること'
@@ -687,7 +687,371 @@ Describe 'SX_NUM_ERE_* 定数'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_NUM_ERE_NAT1_BASE10OR16
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NAT1_BASE10OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT0'
+    is_nat0_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT0" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT0 should equal '(00|0[1234567][01234567]*|0|[123456789][0123456789]*|0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat0_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat0_part_ere 'xABy'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT0
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT0_BASE8'
+    is_nat0_base8_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT0_BASE8" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT0_BASE8 should equal '(00|0[1234567][01234567]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat0_base8_part_ere 'x0123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat0_base8_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT0_BASE8
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT0_BASE10'
+    is_nat0_base10_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT0_BASE10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT0_BASE10 should equal '(0|[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat0_base10_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat0_base10_part_ere 'xABy'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT0_BASE10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT0_BASE16'
+    is_nat0_base16_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT0_BASE16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT0_BASE16 should equal '(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat0_base16_part_ere 'x0xABCy'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat0_base16_part_ere 'x0xGy'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT0_BASE16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT1'
+    is_nat1_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT1" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT1 should equal '(0[1234567][01234567]*|[123456789][0123456789]*|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat1_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat1_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT1
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT1_BASE8'
+    is_nat1_base8_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT1_BASE8" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT1_BASE8 should equal '(0[1234567][01234567]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat1_base8_part_ere 'x0123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat1_base8_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT1_BASE8
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT1_BASE10'
+    is_nat1_base10_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT1_BASE10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT1_BASE10 should equal '([123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat1_base10_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat1_base10_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT1_BASE10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT1_BASE16'
+    is_nat1_base16_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT1_BASE16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT1_BASE16 should equal '(0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat1_base16_part_ere 'x0xABCy'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat1_base16_part_ere 'x0xGy'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT1_BASE16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT0_BASE8OR10'
+    is_nat0_base8or10_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT0_BASE8OR10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT0_BASE8OR10 should equal '(00|0[1234567][01234567]*|0|[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat0_base8or10_part_ere 'x0123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat0_base8or10_part_ere 'xABy'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT0_BASE8OR10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT0_BASE8OR16'
+    is_nat0_base8or16_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT0_BASE8OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT0_BASE8OR16 should equal '(00|0[1234567][01234567]*|0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat0_base8or16_part_ere 'x0123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat0_base8or16_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT0_BASE8OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT0_BASE10OR16'
+    is_nat0_base10or16_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT0_BASE10OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT0_BASE10OR16 should equal '(0|[123456789][0123456789]*|0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat0_base10or16_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat0_base10or16_part_ere 'xABy'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT0_BASE10OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT1_BASE8OR10'
+    is_nat1_base8or10_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT1_BASE8OR10" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT1_BASE8OR10 should equal '(0[1234567][01234567]*|[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat1_base8or10_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat1_base8or10_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT1_BASE8OR10
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT1_BASE8OR16'
+    is_nat1_base8or16_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT1_BASE8OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT1_BASE8OR16 should equal '(0[1234567][01234567]*|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat1_base8or16_part_ere 'x0123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat1_base8or16_part_ere 'x123y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT1_BASE8OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NAT1_BASE10OR16'
+    is_nat1_base10or16_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_NUM_ERE_PART_NAT1_BASE10OR16" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NAT1_BASE10OR16 should equal '([123456789][0123456789]*|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nat1_base10or16_part_ere 'x123y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nat1_base10or16_part_ere 'x0y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NAT1_BASE10OR16
       The status should be success
     End
   End

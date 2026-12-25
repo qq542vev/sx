@@ -3,7 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_ex_is_succ'
-  sxtest_load ./build/modules/SX_EX_ERE_SUCC.sh ./build/modules/sx_ex_is_succ.sh ./build/modules/sx_var_is_ro.sh
+  sxtest_load ./build/modules/SX_EX_ERE_FULL_SUCC.sh ./build/modules/SX_EX_ERE_PART_SUCC.sh ./build/modules/sx_ex_is_succ.sh ./build/modules/sx_var_is_ro.sh
 
   Describe '有効な成功ステータス'
     It '0 を検証すること'
@@ -51,14 +51,14 @@ Describe 'sx_ex_is_succ'
     End
   End
 
-  Describe 'SX_EX_ERE_SUCC'
+  Describe 'SX_EX_ERE_FULL_SUCC'
     is_succ_ere() {
-      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_SUCC" >/dev/null
+      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_FULL_SUCC" >/dev/null
     }
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_EX_ERE_SUCC should equal '^(0|OK)$'
+      The variable SX_EX_ERE_FULL_SUCC should equal '^(0|OK)$'
     End
 
     It 'POSIX ERE として 0 に一致すること'
@@ -77,7 +77,33 @@ Describe 'sx_ex_is_succ'
     End
 
     It '読み取り専用であること'
-      When call sx_var_is_ro SX_EX_ERE_SUCC
+      When call sx_var_is_ro SX_EX_ERE_FULL_SUCC
+      The status should be success
+    End
+  End
+
+  Describe 'SX_EX_ERE_PART_SUCC'
+    is_succ_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_EX_ERE_PART_SUCC" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_EX_ERE_PART_SUCC should equal '(0|OK)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_succ_part_ere 'xOKy'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_succ_part_ere 'xUSAGEy'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_EX_ERE_PART_SUCC
       The status should be success
     End
   End

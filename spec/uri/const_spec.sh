@@ -38,7 +38,7 @@ Describe 'SX_URI_* 定数'
       sxtest_load ./build/modules/SX_URI_SCHEME_FIRST.sh
       sxtest_load ./build/modules/SX_URI_SCHEME_FIRST_ARGS.sh
       sxtest_load ./build/modules/SX_URI_CASE_PCT_ENCODED.sh
-      sxtest_load ./build/modules/SX_URI_ERE_PCT_ENCODED.sh
+      sxtest_load ./build/modules/SX_URI_ERE_FULL_PCT_ENCODED.sh ./build/modules/SX_URI_ERE_PART_PCT_ENCODED.sh
       ;;
   esac
 
@@ -83,7 +83,7 @@ Describe 'SX_URI_* 定数'
 
   It 'pct-encoded の POSIX ERE を全体一致の形で保持すること'
     When call :
-    The variable SX_URI_ERE_PCT_ENCODED should equal '^%[0123456789ABCDEFabcdef][0123456789ABCDEFabcdef]$'
+    The variable SX_URI_ERE_FULL_PCT_ENCODED should equal '^(%[0123456789ABCDEFabcdef][0123456789ABCDEFabcdef])$'
   End
 
   is_pct_encoded() {
@@ -124,30 +124,30 @@ Describe 'SX_URI_* 定数'
   End
 
   is_pct_encoded_ere() {
-    printf '%s\n' "$1" | grep -E "$SX_URI_ERE_PCT_ENCODED" >/dev/null
+    printf '%s\n' "$1" | grep -E "$SX_URI_ERE_FULL_PCT_ENCODED" >/dev/null
   }
 
-  It 'SX_URI_ERE_PCT_ENCODED を POSIX ERE として %HH に一致判定できること'
+  It 'SX_URI_ERE_FULL_PCT_ENCODED を POSIX ERE として %HH に一致判定できること'
     When call is_pct_encoded_ere '%9F'
     The status should be success
   End
 
-  It 'SX_URI_ERE_PCT_ENCODED を POSIX ERE として小文字の %HH に一致判定できること'
+  It 'SX_URI_ERE_FULL_PCT_ENCODED を POSIX ERE として小文字の %HH に一致判定できること'
     When call is_pct_encoded_ere '%ff'
     The status should be success
   End
 
-  It 'SX_URI_ERE_PCT_ENCODED が不正なパーセント表記に一致しないこと'
+  It 'SX_URI_ERE_FULL_PCT_ENCODED が不正なパーセント表記に一致しないこと'
     When call is_pct_encoded_ere '%9G'
     The status should be failure
   End
 
-  It 'SX_URI_ERE_PCT_ENCODED が桁不足のパーセント表記に一致しないこと'
+  It 'SX_URI_ERE_FULL_PCT_ENCODED が桁不足のパーセント表記に一致しないこと'
     When call is_pct_encoded_ere '%9'
     The status should be failure
   End
 
-  It 'SX_URI_ERE_PCT_ENCODED が余分な文字を含む表記に一致しないこと'
+  It 'SX_URI_ERE_FULL_PCT_ENCODED が余分な文字を含む表記に一致しないこと'
     When call is_pct_encoded_ere '%9F0'
     The status should be failure
   End
@@ -167,7 +167,33 @@ Describe 'SX_URI_* 定数'
       SX_URI_FRAGMENT SX_URI_FRAGMENT_ARGS \
       SX_URI_SCHEME SX_URI_SCHEME_ARGS \
       SX_URI_SCHEME_FIRST SX_URI_SCHEME_FIRST_ARGS \
-      SX_URI_CASE_PCT_ENCODED SX_URI_ERE_PCT_ENCODED
+      SX_URI_CASE_PCT_ENCODED SX_URI_ERE_FULL_PCT_ENCODED SX_URI_ERE_PART_PCT_ENCODED
     The status should be success
+  End
+
+  Describe 'SX_URI_ERE_PART_PCT_ENCODED'
+    is_pct_encoded_part_ere() {
+      printf '%s\n' "$1" | grep -E "$SX_URI_ERE_PART_PCT_ENCODED" >/dev/null
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_URI_ERE_PART_PCT_ENCODED should equal '(%[0123456789ABCDEFabcdef][0123456789ABCDEFabcdef])'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pct_encoded_part_ere 'a%9Fb'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pct_encoded_part_ere 'a%9Gb'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_URI_ERE_PART_PCT_ENCODED
+      The status should be success
+    End
   End
 End

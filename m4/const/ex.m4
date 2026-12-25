@@ -49,16 +49,26 @@ define([|M_EX_STS77|], [|NOPERM|])dnl
 define([|M_EX_STS78|], [|CONFIG|])dnl
 
 dnl 終了ステータス判定用の POSIX ERE (M_EX_ERE_*)
-define([|M_EX_ERE_STSNUM_BODY|], [|[M_STR_DIGIT()]|[M_STR_NZDIGIT()][M_STR_DIGIT()]|1[M_STR_DIGIT()][M_STR_DIGIT()]|2[01234][M_STR_DIGIT()]|25[012345]|])dnl
-define([|M_EX_ERE_ERRNUM_BODY|], [|[M_STR_NZDIGIT()]|[M_STR_NZDIGIT()][M_STR_DIGIT()]|1[M_STR_DIGIT()][M_STR_DIGIT()]|2[01234][M_STR_DIGIT()]|25[012345]|])dnl
-define([|M_EX_ERE_STS_NAMES|], [|M_EX_STS0()|M_EX_STS64()|M_EX_STS65()|M_EX_STS66()|M_EX_STS67()|M_EX_STS68()|M_EX_STS69()|M_EX_STS70()|M_EX_STS71()|M_EX_STS72()|M_EX_STS73()|M_EX_STS74()|M_EX_STS75()|M_EX_STS76()|M_EX_STS77()|M_EX_STS78()|])dnl
-define([|M_EX_ERE_ERR_NAMES|], [|M_EX_STS64()|M_EX_STS65()|M_EX_STS66()|M_EX_STS67()|M_EX_STS68()|M_EX_STS69()|M_EX_STS70()|M_EX_STS71()|M_EX_STS72()|M_EX_STS73()|M_EX_STS74()|M_EX_STS75()|M_EX_STS76()|M_EX_STS77()|M_EX_STS78()|])dnl
-define([|M_EX_ERE_STSNUM|], [|^(M_EX_ERE_STSNUM_BODY())$|])dnl
-define([|M_EX_ERE_STS|], [|^(M_EX_ERE_STSNUM_BODY()|M_EX_ERE_STS_NAMES())$|])dnl
-define([|M_EX_ERE_ERRNUM|], [|^(M_EX_ERE_ERRNUM_BODY())$|])dnl
-define([|M_EX_ERE_ERR|], [|^(M_EX_ERE_ERRNUM_BODY()|M_EX_ERE_ERR_NAMES())$|])dnl
-define([|M_EX_ERE_SUCCNUM|], [|^M_EX_OK()$|])dnl
-define([|M_EX_ERE_SUCC|], [|^(M_EX_OK()|M_EX_STS0())$|])dnl
+define([|M_EX_ERE_BODY_STSNUM|], [|[M_STR_DIGIT()]|[M_STR_NZDIGIT()][M_STR_DIGIT()]|1[M_STR_DIGIT()][M_STR_DIGIT()]|2[01234][M_STR_DIGIT()]|25[012345]|])dnl
+define([|M_EX_ERE_BODY_ERRNUM|], [|[M_STR_NZDIGIT()]|[M_STR_NZDIGIT()][M_STR_DIGIT()]|1[M_STR_DIGIT()][M_STR_DIGIT()]|2[01234][M_STR_DIGIT()]|25[012345]|])dnl
+define([|M_EX_ERE_BODY_STS_NAMES|], [|M_EX_STS0()|M_EX_STS64()|M_EX_STS65()|M_EX_STS66()|M_EX_STS67()|M_EX_STS68()|M_EX_STS69()|M_EX_STS70()|M_EX_STS71()|M_EX_STS72()|M_EX_STS73()|M_EX_STS74()|M_EX_STS75()|M_EX_STS76()|M_EX_STS77()|M_EX_STS78()|])dnl
+define([|M_EX_ERE_BODY_ERR_NAMES|], [|M_EX_STS64()|M_EX_STS65()|M_EX_STS66()|M_EX_STS67()|M_EX_STS68()|M_EX_STS69()|M_EX_STS70()|M_EX_STS71()|M_EX_STS72()|M_EX_STS73()|M_EX_STS74()|M_EX_STS75()|M_EX_STS76()|M_EX_STS77()|M_EX_STS78()|])dnl
+define([|M_EX_ERE_BODY_STS|], [|M_EX_ERE_BODY_STSNUM()|M_EX_ERE_BODY_STS_NAMES()|])dnl
+define([|M_EX_ERE_BODY_ERR|], [|M_EX_ERE_BODY_ERRNUM()|M_EX_ERE_BODY_ERR_NAMES()|])dnl
+define([|M_EX_ERE_BODY_SUCCNUM|], [|M_EX_OK()|])dnl
+define([|M_EX_ERE_BODY_SUCC|], [|M_EX_OK()|M_EX_STS0()|])dnl
+define([|M_EX_ERE_FULL_STSNUM|], [|^(M_EX_ERE_BODY_STSNUM())$|])dnl
+define([|M_EX_ERE_PART_STSNUM|], [|(M_EX_ERE_BODY_STSNUM())|])dnl
+define([|M_EX_ERE_FULL_STS|], [|^(M_EX_ERE_BODY_STS())$|])dnl
+define([|M_EX_ERE_PART_STS|], [|(M_EX_ERE_BODY_STS())|])dnl
+define([|M_EX_ERE_FULL_ERRNUM|], [|^(M_EX_ERE_BODY_ERRNUM())$|])dnl
+define([|M_EX_ERE_PART_ERRNUM|], [|(M_EX_ERE_BODY_ERRNUM())|])dnl
+define([|M_EX_ERE_FULL_ERR|], [|^(M_EX_ERE_BODY_ERR())$|])dnl
+define([|M_EX_ERE_PART_ERR|], [|(M_EX_ERE_BODY_ERR())|])dnl
+define([|M_EX_ERE_FULL_SUCCNUM|], [|^(M_EX_ERE_BODY_SUCCNUM())$|])dnl
+define([|M_EX_ERE_PART_SUCCNUM|], [|(M_EX_ERE_BODY_SUCCNUM())|])dnl
+define([|M_EX_ERE_FULL_SUCC|], [|^(M_EX_ERE_BODY_SUCC())$|])dnl
+define([|M_EX_ERE_PART_SUCC|], [|(M_EX_ERE_BODY_SUCC())|])dnl
 
 define([|M_EX_MSG0|], [|EX_OK(0): successful termination|])dnl
 define([|M_EX_MSG64|], [|EX_USAGE(64): command line usage error|])dnl
