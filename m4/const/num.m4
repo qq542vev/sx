@@ -482,3 +482,27 @@ dnl 符号なし 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_UFLOAT)
 define([|M_NUM_ERE_BODY_UFLOAT|], [|(M_NUM_ERE_BODY_UFIXED())([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
 define([|M_NUM_ERE_FULL_UFLOAT|], [|^(M_NUM_ERE_BODY_UFLOAT())$|])dnl
 define([|M_NUM_ERE_PART_UFLOAT|], [|(M_NUM_ERE_BODY_UFLOAT())|])dnl
+dnl 正の 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_PFLOAT)
+define([|M_NUM_ERE_BODY_PFLOAT|], [|(M_NUM_ERE_BODY_PFIXED())([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
+define([|M_NUM_ERE_FULL_PFLOAT|], [|^(M_NUM_ERE_BODY_PFLOAT())$|])dnl
+define([|M_NUM_ERE_PART_PFLOAT|], [|(M_NUM_ERE_BODY_PFLOAT())|])dnl
+dnl 負の 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_NFLOAT)
+define([|M_NUM_ERE_BODY_NFLOAT|], [|(M_NUM_ERE_BODY_NFIXED())([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
+define([|M_NUM_ERE_FULL_NFLOAT|], [|^(M_NUM_ERE_BODY_NFLOAT())$|])dnl
+define([|M_NUM_ERE_PART_NFLOAT|], [|(M_NUM_ERE_BODY_NFLOAT())|])dnl
+dnl 0 でない 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_NZFLOAT)
+define([|M_NUM_ERE_BODY_NZFLOAT|], [|(M_NUM_ERE_BODY_NZFIXED())([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
+define([|M_NUM_ERE_FULL_NZFLOAT|], [|^(M_NUM_ERE_BODY_NZFLOAT())$|])dnl
+define([|M_NUM_ERE_PART_NZFLOAT|], [|(M_NUM_ERE_BODY_NZFLOAT())|])dnl
+dnl 非負の 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_NNFLOAT)
+define([|M_NUM_ERE_BODY_NNFLOAT|], [|(M_NUM_ERE_BODY_NNFIXED())([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
+define([|M_NUM_ERE_FULL_NNFLOAT|], [|^(M_NUM_ERE_BODY_NNFLOAT())$|])dnl
+define([|M_NUM_ERE_PART_NNFLOAT|], [|(M_NUM_ERE_BODY_NNFLOAT())|])dnl
+dnl 非正の 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_NPFLOAT)
+define([|M_NUM_ERE_BODY_NPFLOAT|], [|(M_NUM_ERE_BODY_NPFIXED())([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
+define([|M_NUM_ERE_FULL_NPFLOAT|], [|^(M_NUM_ERE_BODY_NPFLOAT())$|])dnl
+define([|M_NUM_ERE_PART_NPFLOAT|], [|(M_NUM_ERE_BODY_NPFLOAT())|])dnl
+dnl 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_FLOAT)
+define([|M_NUM_ERE_BODY_FLOAT|], [|(M_NUM_ERE_BODY_FIXED())([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
+define([|M_NUM_ERE_FULL_FLOAT|], [|^(M_NUM_ERE_BODY_FLOAT())$|])dnl
+define([|M_NUM_ERE_PART_FLOAT|], [|(M_NUM_ERE_BODY_FLOAT())|])dnl
