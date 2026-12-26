@@ -442,3 +442,35 @@ define([|M_NUM_ERE_PART_NPINT_BASE10OR16|], [|(M_NUM_ERE_BODY_NPINT_BASE10OR16()
 define([|M_NUM_ERE_BODY_NPINT|], [|M_NUM_ERE_BODY_NPINT_BASE8()|M_NUM_ERE_BODY_NPINT_BASE10()|M_NUM_ERE_BODY_NPINT_BASE16()|])dnl
 define([|M_NUM_ERE_FULL_NPINT|], [|^(M_NUM_ERE_BODY_NPINT())$|])dnl
 define([|M_NUM_ERE_PART_NPINT|], [|(M_NUM_ERE_BODY_NPINT())|])dnl
+dnl 非ゼロの符号なし 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_NZUFIXED)
+define([|M_NUM_ERE_BODY_NZUFIXED|], [|M_NUM_ERE_BODY_NAT1_BASE10()([.][M_STR_DIGIT()]+)?|0[.][M_STR_DIGIT()]*[M_STR_NZDIGIT()][M_STR_DIGIT()]*|])dnl
+define([|M_NUM_ERE_FULL_NZUFIXED|], [|^(M_NUM_ERE_BODY_NZUFIXED())$|])dnl
+define([|M_NUM_ERE_PART_NZUFIXED|], [|(M_NUM_ERE_BODY_NZUFIXED())|])dnl
+dnl 符号なし 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_UFIXED)
+define([|M_NUM_ERE_BODY_UFIXED|], [|(M_NUM_ERE_BODY_NAT0_BASE10())([.][M_STR_DIGIT()]+)?|])dnl
+define([|M_NUM_ERE_FULL_UFIXED|], [|^(M_NUM_ERE_BODY_UFIXED())$|])dnl
+define([|M_NUM_ERE_PART_UFIXED|], [|(M_NUM_ERE_BODY_UFIXED())|])dnl
+dnl 正の 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_PFIXED)
+define([|M_NUM_ERE_BODY_PFIXED|], [|[+]?(M_NUM_ERE_BODY_NZUFIXED())|])dnl
+define([|M_NUM_ERE_FULL_PFIXED|], [|^(M_NUM_ERE_BODY_PFIXED())$|])dnl
+define([|M_NUM_ERE_PART_PFIXED|], [|(M_NUM_ERE_BODY_PFIXED())|])dnl
+dnl 負の 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_NFIXED)
+define([|M_NUM_ERE_BODY_NFIXED|], [|-(M_NUM_ERE_BODY_NZUFIXED())|])dnl
+define([|M_NUM_ERE_FULL_NFIXED|], [|^(M_NUM_ERE_BODY_NFIXED())$|])dnl
+define([|M_NUM_ERE_PART_NFIXED|], [|(M_NUM_ERE_BODY_NFIXED())|])dnl
+dnl 0 でない 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_NZFIXED)
+define([|M_NUM_ERE_BODY_NZFIXED|], [|[+-]?(M_NUM_ERE_BODY_NZUFIXED())|])dnl
+define([|M_NUM_ERE_FULL_NZFIXED|], [|^(M_NUM_ERE_BODY_NZFIXED())$|])dnl
+define([|M_NUM_ERE_PART_NZFIXED|], [|(M_NUM_ERE_BODY_NZFIXED())|])dnl
+dnl 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_FIXED)
+define([|M_NUM_ERE_BODY_FIXED|], [|[+-]?(M_NUM_ERE_BODY_UFIXED())|])dnl
+define([|M_NUM_ERE_FULL_FIXED|], [|^(M_NUM_ERE_BODY_FIXED())$|])dnl
+define([|M_NUM_ERE_PART_FIXED|], [|(M_NUM_ERE_BODY_FIXED())|])dnl
+dnl 非負の 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_NNFIXED)
+define([|M_NUM_ERE_BODY_NNFIXED|], [|[+-]?0([.]0+)?|M_NUM_ERE_BODY_PFIXED()|])dnl
+define([|M_NUM_ERE_FULL_NNFIXED|], [|^(M_NUM_ERE_BODY_NNFIXED())$|])dnl
+define([|M_NUM_ERE_PART_NNFIXED|], [|(M_NUM_ERE_BODY_NNFIXED())|])dnl
+dnl 非正の 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_NPFIXED)
+define([|M_NUM_ERE_BODY_NPFIXED|], [|[+-]?0([.]0+)?|M_NUM_ERE_BODY_NFIXED()|])dnl
+define([|M_NUM_ERE_FULL_NPFIXED|], [|^(M_NUM_ERE_BODY_NPFIXED())$|])dnl
+define([|M_NUM_ERE_PART_NPFIXED|], [|(M_NUM_ERE_BODY_NPFIXED())|])dnl

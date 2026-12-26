@@ -6,7 +6,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'SX_NUM_ERE_* 定数'
-  sxtest_load ./build/modules/SX_NUM_ERE_FULL_NAT0.sh ./build/modules/SX_NUM_ERE_PART_NAT0.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1.sh ./build/modules/SX_NUM_ERE_PART_NAT1.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT.sh ./build/modules/SX_NUM_ERE_PART_PINT.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT.sh ./build/modules/SX_NUM_ERE_PART_NINT.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT.sh ./build/modules/SX_NUM_ERE_PART_NZINT.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT.sh ./build/modules/SX_NUM_ERE_PART_INT.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT.sh ./build/modules/SX_NUM_ERE_PART_NNINT.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT.sh ./build/modules/SX_NUM_ERE_PART_NPINT.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE10OR16.sh ./build/modules/sx_var_is_ro.sh
+  sxtest_load ./build/modules/SX_NUM_ERE_FULL_NAT0.sh ./build/modules/SX_NUM_ERE_PART_NAT0.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1.sh ./build/modules/SX_NUM_ERE_PART_NAT1.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT.sh ./build/modules/SX_NUM_ERE_PART_PINT.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT.sh ./build/modules/SX_NUM_ERE_PART_NINT.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT.sh ./build/modules/SX_NUM_ERE_PART_NZINT.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT.sh ./build/modules/SX_NUM_ERE_PART_INT.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT.sh ./build/modules/SX_NUM_ERE_PART_NNINT.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT.sh ./build/modules/SX_NUM_ERE_PART_NPINT.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUFIXED.sh ./build/modules/SX_NUM_ERE_PART_NZUFIXED.sh ./build/modules/SX_NUM_ERE_FULL_UFIXED.sh ./build/modules/SX_NUM_ERE_PART_UFIXED.sh ./build/modules/SX_NUM_ERE_FULL_PFIXED.sh ./build/modules/SX_NUM_ERE_PART_PFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NFIXED.sh ./build/modules/SX_NUM_ERE_PART_NFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NZFIXED.sh ./build/modules/SX_NUM_ERE_PART_NZFIXED.sh ./build/modules/SX_NUM_ERE_FULL_FIXED.sh ./build/modules/SX_NUM_ERE_PART_FIXED.sh ./build/modules/SX_NUM_ERE_FULL_NNFIXED.sh ./build/modules/SX_NUM_ERE_PART_NNFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NPFIXED.sh ./build/modules/SX_NUM_ERE_PART_NPFIXED.sh ./build/modules/sx_var_is_ro.sh
 
   Describe 'SX_NUM_ERE_FULL_NAT0'
     is_nat0_ere() {
@@ -3241,6 +3241,454 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It '読み取り専用であること'
       When call sx_var_is_ro SX_NUM_ERE_PART_NPINT_BASE10OR16
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NZUFIXED'
+    is_nzufixed_ere() {
+      for nzufixed_arg in "${@}"; do
+        printf '%s\n' "$nzufixed_arg" | grep -E "$SX_NUM_ERE_FULL_NZUFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NZUFIXED should equal '^([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*)$'
+    End
+
+    It 'POSIX ERE として有効な非ゼロの符号なし固定小数点に一致すること'
+      When call is_nzufixed_ere '1' '123' '10' '1.5' '1.0' '123.456' '0.1' '0.0001' '10.00'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ値や不正表現に一致しないこと'
+      When call is_nzufixed_ere '0' '0.0' '0.00' '0.000' '0.' '00' '01' '00.1' '1.' '.1' '+1' '-1' '+0' '-0' '1e3' ''
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NZUFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NZUFIXED'
+    is_nzufixed_part_ere() {
+      for nzufixed_arg in "${@}"; do
+        printf '%s\n' "$nzufixed_arg" | grep -E "$SX_NUM_ERE_PART_NZUFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NZUFIXED should equal '([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nzufixed_part_ere 'x1.5y' 'x0.10y' 'x12y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nzufixed_part_ere 'x0y' 'x0.0y' 'x+y'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NZUFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_UFIXED'
+    is_ufixed_ere() {
+      for ufixed_arg in "${@}"; do
+        printf '%s\n' "$ufixed_arg" | grep -E "$SX_NUM_ERE_FULL_UFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_UFIXED should equal '^((0|[123456789][0123456789]*)([.][0123456789]+)?)$'
+    End
+
+    It 'POSIX ERE として有効な符号なし固定小数点に一致すること'
+      When call is_ufixed_ere '0' '0.0' '0.00' '0.000' '0.1' '0.0001' '1' '123' '10' '1.5' '1.0' '123.456' '10.00'
+      The status should be success
+    End
+
+    It 'POSIX ERE として先頭ゼロや省略形・符号・指数表記に一致しないこと'
+      When call is_ufixed_ere '00' '01' '00.1' '0.' '1.' '.1' '+0' '-0' '+1' '-1' '1e3' ''
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_UFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_UFIXED'
+    is_ufixed_part_ere() {
+      for ufixed_arg in "${@}"; do
+        printf '%s\n' "$ufixed_arg" | grep -E "$SX_NUM_ERE_PART_UFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_UFIXED should equal '((0|[123456789][0123456789]*)([.][0123456789]+)?)'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_ufixed_part_ere 'x0y' 'x0.10y' 'x1.5y' 'x12y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_ufixed_part_ere 'x+y' 'x-y' 'x.y' 'x' ''
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_UFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_PFIXED'
+    is_pfixed_ere() {
+      for pfixed_arg in "${@}"; do
+        printf '%s\n' "$pfixed_arg" | grep -E "$SX_NUM_ERE_FULL_PFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_PFIXED should equal '^([+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))$'
+    End
+
+    It 'POSIX ERE として有効な正の固定小数点に一致すること'
+      When call is_pfixed_ere '1' '+1' '123' '0.1' '+0.1' '+0.0001' '1.0' '123.456' '+10.00'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・負の値・不正表現に一致しないこと'
+      When call is_pfixed_ere '0' '+0' '-0' '0.0' '+0.00' '-0.000' '-0.1' '-1' '-1.0' '1.' '.1' '01' '00.1' '+01' '1.2.3' '1e3' '' '+' '-' 'abc'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_PFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_PFIXED'
+    is_pfixed_part_ere() {
+      for pfixed_arg in "${@}"; do
+        printf '%s\n' "$pfixed_arg" | grep -E "$SX_NUM_ERE_PART_PFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_PFIXED should equal '([+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_pfixed_part_ere 'x1.5y' 'x+0.10y' 'x0.1y' 'x12y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_pfixed_part_ere 'x+y' 'x-y' 'x.y' 'x' ''
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_PFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NFIXED'
+    is_nfixed_ere() {
+      for nfixed_arg in "${@}"; do
+        printf '%s\n' "$nfixed_arg" | grep -E "$SX_NUM_ERE_FULL_NFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NFIXED should equal '^(-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))$'
+    End
+
+    It 'POSIX ERE として有効な負の固定小数点に一致すること'
+      When call is_nfixed_ere '-1' '-123' '-0.1' '-0.0001' '-1.0' '-123.456' '-10.00'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロ・正の値・不正表現に一致しないこと'
+      When call is_nfixed_ere '0' '+0' '-0' '0.0' '+0.00' '-0.000' '0.1' '1' '+1' '+1.0' '-1.' '-.1' '-01' '-00.1' '--1' '-+1' '-1.2.3' '-1e3' '' '-' 'abc'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NFIXED'
+    is_nfixed_part_ere() {
+      for nfixed_arg in "${@}"; do
+        printf '%s\n' "$nfixed_arg" | grep -E "$SX_NUM_ERE_PART_NFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NFIXED should equal '(-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nfixed_part_ere 'x-1.5y' 'x-0.10y' 'x-0.1y' 'x-12y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nfixed_part_ere 'x+y' 'x-y' 'x1y' 'x+1y' ''
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NZFIXED'
+    is_nzfixed_ere() {
+      for nzfixed_arg in "${@}"; do
+        printf '%s\n' "$nzfixed_arg" | grep -E "$SX_NUM_ERE_FULL_NZFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NZFIXED should equal '^([+-]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))$'
+    End
+
+    It 'POSIX ERE として有効な非ゼロの符号付き固定小数点に一致すること'
+      When call is_nzfixed_ere '0.0001' '0.1' '1' '+2.5' '1.0' '-0.0001' '-0.1' '-1' '-1.0' '+0.1' '+1'
+      The status should be success
+    End
+
+    It 'POSIX ERE としてゼロや不正表現に一致しないこと'
+      When call is_nzfixed_ere '0' '+0' '-0' '0.0' '+0.00' '-0.000' '0.000' '1.' '.1' '01' '00.1' '+01' '-01' '+-1' '++1' '--1' '1.2.3' '1e3' '' '+' '-' 'abc'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NZFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NZFIXED'
+    is_nzfixed_part_ere() {
+      for nzfixed_arg in "${@}"; do
+        printf '%s\n' "$nzfixed_arg" | grep -E "$SX_NUM_ERE_PART_NZFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NZFIXED should equal '([+-]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nzfixed_part_ere 'x1.5y' 'x-0.10y' 'x+0.1y' 'x12y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nzfixed_part_ere 'x+y' 'x-y' 'x.y' 'x' ''
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NZFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_FIXED'
+    is_fixed_ere() {
+      for fixed_arg in "${@}"; do
+        printf '%s\n' "$fixed_arg" | grep -E "$SX_NUM_ERE_FULL_FIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_FIXED should equal '^([+-]?((0|[123456789][0123456789]*)([.][0123456789]+)?))$'
+    End
+
+    It 'POSIX ERE として有効な符号付き固定小数点に一致すること'
+      When call is_fixed_ere '0' '+0' '-0' '0.0' '+0.00' '-0.000' '123' '+456' '-789' '0.5' '-12.34000' '1.00000000000'
+      The status should be success
+    End
+
+    It 'POSIX ERE として省略形や不正表現に一致しないこと'
+      When call is_fixed_ere '1.' '.1' '01' '00.1' '+01' '-01' '0x1' '1e3' '1.2.3' '' '+' '-' '+-1' 'abc'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_FIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_FIXED'
+    is_fixed_part_ere() {
+      for fixed_arg in "${@}"; do
+        printf '%s\n' "$fixed_arg" | grep -E "$SX_NUM_ERE_PART_FIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_FIXED should equal '([+-]?((0|[123456789][0123456789]*)([.][0123456789]+)?))'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_fixed_part_ere 'x0y' 'x-0.10y' 'x+1.5y' 'x12y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_fixed_part_ere 'x+y' 'x-y' 'x.y' 'x' ''
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_FIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NNFIXED'
+    is_nnfixed_ere() {
+      for nnfixed_arg in "${@}"; do
+        printf '%s\n' "$nnfixed_arg" | grep -E "$SX_NUM_ERE_FULL_NNFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NNFIXED should equal '^([+-]?0([.]0+)?|[+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))$'
+    End
+
+    It 'POSIX ERE として有効な非負の固定小数点に一致すること'
+      When call is_nnfixed_ere '0' '+0' '-0' '0.0' '+0.00' '-0.000' '0.1' '+0.1' '1' '+2.5' '1.0' '0.0001'
+      The status should be success
+    End
+
+    It 'POSIX ERE として負の値や不正表現に一致しないこと'
+      When call is_nnfixed_ere '-0.1' '-0.10' '-0.0001' '-1' '-1.0' '-2.5' '1.' '.1' '01' '00.1' '1.2.3' '1e3' '' '+' '-' 'abc'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NNFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NNFIXED'
+    is_nnfixed_part_ere() {
+      for nnfixed_arg in "${@}"; do
+        printf '%s\n' "$nnfixed_arg" | grep -E "$SX_NUM_ERE_PART_NNFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NNFIXED should equal '([+-]?0([.]0+)?|[+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_nnfixed_part_ere 'x0y' 'x-0.00y' 'x+0.1y' 'x0.10y' 'x1.5y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_nnfixed_part_ere 'x+y' 'x-y' 'x.y' 'x' ''
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NNFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_FULL_NPFIXED'
+    is_npfixed_ere() {
+      for npfixed_arg in "${@}"; do
+        printf '%s\n' "$npfixed_arg" | grep -E "$SX_NUM_ERE_FULL_NPFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を全体一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_FULL_NPFIXED should equal '^([+-]?0([.]0+)?|-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))$'
+    End
+
+    It 'POSIX ERE として有効な非正の固定小数点に一致すること'
+      When call is_npfixed_ere '0' '+0' '-0' '0.0' '+0.00' '-0.000' '-0.0001' '-0.1' '-0.10' '-1' '-2.5' '-1.0'
+      The status should be success
+    End
+
+    It 'POSIX ERE として正の値や不正表現に一致しないこと'
+      When call is_npfixed_ere '0.1' '+0.1' '0.0001' '1' '+1' '+2.5' '1.0' '1.' '.1' '01' '00.1' '1.2.3' '1e3' '' '+' '-' 'abc'
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_FULL_NPFIXED
+      The status should be success
+    End
+  End
+
+  Describe 'SX_NUM_ERE_PART_NPFIXED'
+    is_npfixed_part_ere() {
+      for npfixed_arg in "${@}"; do
+        printf '%s\n' "$npfixed_arg" | grep -E "$SX_NUM_ERE_PART_NPFIXED" >/dev/null || return 1
+      done
+    }
+
+    It 'POSIX ERE を部分一致の形で保持すること'
+      When call :
+      The variable SX_NUM_ERE_PART_NPFIXED should equal '([+-]?0([.]0+)?|-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))'
+    End
+
+    It 'POSIX ERE として文字列中の有効な部分に一致すること'
+      When call is_npfixed_part_ere 'x-1.5y' 'x-0.10y' 'x0y' 'x-0y' 'x+0y'
+      The status should be success
+    End
+
+    It 'POSIX ERE として有効な部分を含まない文字列に一致しないこと'
+      When call is_npfixed_part_ere 'x+y' 'x-y' 'x.y' 'x' ''
+      The status should be failure
+    End
+
+    It '読み取り専用であること'
+      When call sx_var_is_ro SX_NUM_ERE_PART_NPFIXED
       The status should be success
     End
   End
