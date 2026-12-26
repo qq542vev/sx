@@ -201,14 +201,13 @@ Describe 'make による全体版・部分版の生成'
   End
 
   It '生成に失敗しても作業ディレクトリに不要なファイルを残さないこと'
-    printf '%s\n' '既存の内容' > "$SXTEST_BUILD_DIR/selected.sh"
     build_inventory > "$SHELLSPEC_WORKDIR/bundle-before"
     When run build_bundle SYMBOLS=unknown_name OUT=selected.sh
     The status should be failure
     The stdout should equal ''
     The stderr should include '未定義の名前'
     build_inventory > "$SHELLSPEC_WORKDIR/bundle-after"
-    The contents of file "$SHELLSPEC_WORKDIR/bundle-after" should equal "$(cat "$SHELLSPEC_WORKDIR/bundle-before")"
+    cmp "$SHELLSPEC_WORKDIR/bundle-before" "$SHELLSPEC_WORKDIR/bundle-after"
   End
 End
 

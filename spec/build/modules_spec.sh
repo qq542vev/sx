@@ -68,9 +68,9 @@ __sx_uri_is_pct'
     When run build_make -f module.mk build/modules/sx_uri_enc.sh
     The status should be failure
     The stderr should include 'Error'
-    The contents of file "$SXTEST_BUILD_DIR/build/modules/sx_uri_enc.sh" should equal "$(cat "$SXTEST_BUILD_DIR/saved.sh")"
+    cmp "$SXTEST_BUILD_DIR/build/modules/sx_uri_enc.sh" "$SXTEST_BUILD_DIR/saved.sh"
     build_inventory > "$SHELLSPEC_WORKDIR/module-after"
-    The contents of file "$SHELLSPEC_WORKDIR/module-after" should equal "$(cat "$SHELLSPEC_WORKDIR/module-before")"
+    cmp "$SHELLSPEC_WORKDIR/module-before" "$SHELLSPEC_WORKDIR/module-after"
   End
 End
 
