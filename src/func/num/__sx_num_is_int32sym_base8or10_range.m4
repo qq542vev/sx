@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_uint31_base8or10_range|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_int32sym_base8or10_range - すべての引数が 32 ビット符号付き整数の対称範囲（-2147483647..2147483647）であるか確認する（基数 8or10 / 範囲検査 / 内部用）
@@ -20,6 +20,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_int32sym_base8or10_range() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_uint31_base8or10_range "${@}"
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 

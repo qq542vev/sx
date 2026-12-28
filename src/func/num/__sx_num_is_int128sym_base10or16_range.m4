@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_uint127_base10or16_range|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_int128sym_base10or16_range - すべての引数が 128 ビット符号付き整数の対称範囲（-170141183460469231731687303715884105727..170141183460469231731687303715884105727）であるか確認する（基数 10or16 / 範囲検査 / 内部用）
@@ -20,6 +20,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_int128sym_base10or16_range() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_uint127_base10or16_range "${@}"
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 
