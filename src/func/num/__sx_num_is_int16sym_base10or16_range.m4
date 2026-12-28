@@ -23,14 +23,7 @@ __sx_num_is_int16sym_base10or16_range() {
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 
-		case "${#Q_arg}:${Q_arg}" in
-			[1234]:* | 5:[012]* | 6:0?[1234567]*) continue;;
-			[6789]* | ?[!:]*) ;;
-			*:3[01]* | *:32[0123456]* | *:327[012345]* | *:3276[01234567]) continue;;
-		esac
-
-		unset CLEANUP
-		return 1
+		M_RULE_CASE([|NUM_MAG15_BASE10OR16|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
 	done
 
 	unset CLEANUP

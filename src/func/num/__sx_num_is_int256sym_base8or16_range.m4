@@ -23,12 +23,7 @@ __sx_num_is_int256sym_base8or16_range() {
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 
-		case "${#Q_arg}:${Q_arg}" in ?:* | [12345]?:* | 6[012345]:* | 66:0?[01234567]* | 6[789]:0[!Xx]* | 7?:0[!Xx]* | 8[0123456]:0[!Xx]*)
-			continue
-		esac
-
-		unset CLEANUP
-		return 1
+		M_RULE_CASE([|NUM_MAG255_BASE8OR16|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
 	done
 
 	unset CLEANUP
