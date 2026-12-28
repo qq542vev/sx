@@ -6,7 +6,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'SX_NUM_ERE_* 定数'
-  sxtest_load ./build/modules/SX_NUM_ERE_FULL_NAT0.sh ./build/modules/SX_NUM_ERE_PART_NAT0.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1.sh ./build/modules/SX_NUM_ERE_PART_NAT1.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT.sh ./build/modules/SX_NUM_ERE_PART_PINT.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT.sh ./build/modules/SX_NUM_ERE_PART_NINT.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT.sh ./build/modules/SX_NUM_ERE_PART_NZINT.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT.sh ./build/modules/SX_NUM_ERE_PART_INT.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT.sh ./build/modules/SX_NUM_ERE_PART_NNINT.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT.sh ./build/modules/SX_NUM_ERE_PART_NPINT.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUFIXED.sh ./build/modules/SX_NUM_ERE_PART_NZUFIXED.sh ./build/modules/SX_NUM_ERE_FULL_UFIXED.sh ./build/modules/SX_NUM_ERE_PART_UFIXED.sh ./build/modules/SX_NUM_ERE_FULL_PFIXED.sh ./build/modules/SX_NUM_ERE_PART_PFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NFIXED.sh ./build/modules/SX_NUM_ERE_PART_NFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NZFIXED.sh ./build/modules/SX_NUM_ERE_PART_NZFIXED.sh ./build/modules/SX_NUM_ERE_FULL_FIXED.sh ./build/modules/SX_NUM_ERE_PART_FIXED.sh ./build/modules/SX_NUM_ERE_FULL_NNFIXED.sh ./build/modules/SX_NUM_ERE_PART_NNFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NPFIXED.sh ./build/modules/SX_NUM_ERE_PART_NPFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NZUFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NZUFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_UFLOAT.sh ./build/modules/SX_NUM_ERE_PART_UFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_PFLOAT.sh ./build/modules/SX_NUM_ERE_PART_PFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NZFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NZFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NNFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NNFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NPFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NPFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_FLOAT.sh ./build/modules/SX_NUM_ERE_PART_FLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT8.sh ./build/modules/SX_NUM_ERE_PART_UINT8.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT16.sh ./build/modules/SX_NUM_ERE_PART_UINT16.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT24.sh ./build/modules/SX_NUM_ERE_PART_UINT24.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT32.sh ./build/modules/SX_NUM_ERE_PART_UINT32.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT53.sh ./build/modules/SX_NUM_ERE_PART_UINT53.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT64.sh ./build/modules/SX_NUM_ERE_PART_UINT64.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT128.sh ./build/modules/SX_NUM_ERE_PART_UINT128.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT256.sh ./build/modules/SX_NUM_ERE_PART_UINT256.sh ./build/modules/sx_var_is_ro.sh
+  sxtest_load ./build/modules/SX_NUM_ERE_FULL_NAT0.sh ./build/modules/SX_NUM_ERE_PART_NAT0.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT0_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1.sh ./build/modules/SX_NUM_ERE_PART_NAT1.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NAT1_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT.sh ./build/modules/SX_NUM_ERE_PART_PINT.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT.sh ./build/modules/SX_NUM_ERE_PART_NINT.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT.sh ./build/modules/SX_NUM_ERE_PART_NZINT.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT.sh ./build/modules/SX_NUM_ERE_PART_INT.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_INT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT.sh ./build/modules/SX_NUM_ERE_PART_NNINT.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT.sh ./build/modules/SX_NUM_ERE_PART_NPINT.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUFIXED.sh ./build/modules/SX_NUM_ERE_PART_NZUFIXED.sh ./build/modules/SX_NUM_ERE_FULL_UFIXED.sh ./build/modules/SX_NUM_ERE_PART_UFIXED.sh ./build/modules/SX_NUM_ERE_FULL_PFIXED.sh ./build/modules/SX_NUM_ERE_PART_PFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NFIXED.sh ./build/modules/SX_NUM_ERE_PART_NFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NZFIXED.sh ./build/modules/SX_NUM_ERE_PART_NZFIXED.sh ./build/modules/SX_NUM_ERE_FULL_FIXED.sh ./build/modules/SX_NUM_ERE_PART_FIXED.sh ./build/modules/SX_NUM_ERE_FULL_NNFIXED.sh ./build/modules/SX_NUM_ERE_PART_NNFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NPFIXED.sh ./build/modules/SX_NUM_ERE_PART_NPFIXED.sh ./build/modules/SX_NUM_ERE_FULL_NZUFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NZUFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_UFLOAT.sh ./build/modules/SX_NUM_ERE_PART_UFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_PFLOAT.sh ./build/modules/SX_NUM_ERE_PART_PFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NZFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NZFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NNFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NNFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NPFLOAT.sh ./build/modules/SX_NUM_ERE_PART_NPFLOAT.sh ./build/modules/SX_NUM_ERE_FULL_FLOAT.sh ./build/modules/SX_NUM_ERE_PART_FLOAT.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT8_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT8_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT16_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT16_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT24_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT24_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT32_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT32_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT53_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT53_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT64_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT64_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT128_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT128_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZUINT256_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZUINT256_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT8_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT8_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT8.sh ./build/modules/SX_NUM_ERE_PART_UINT8.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT16_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT16_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT16.sh ./build/modules/SX_NUM_ERE_PART_UINT16.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT24_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT24_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT24.sh ./build/modules/SX_NUM_ERE_PART_UINT24.sh ./build/modules/SX_NUM_ERE_FULL_INT25SYM_BASE8.sh ./build/modules/SX_NUM_ERE_PART_INT25SYM_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_INT25SYM_BASE10.sh ./build/modules/SX_NUM_ERE_PART_INT25SYM_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_INT25SYM_BASE16.sh ./build/modules/SX_NUM_ERE_PART_INT25SYM_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_INT25SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_INT25SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_INT25SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_INT25SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT25SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_INT25SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT25SYM.sh ./build/modules/SX_NUM_ERE_PART_INT25SYM.sh ./build/modules/SX_NUM_ERE_FULL_PINT25_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_PINT25_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_PINT25_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_PINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_PINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT25.sh ./build/modules/SX_NUM_ERE_PART_PINT25_BASE8.sh ./build/modules/SX_NUM_ERE_PART_PINT25_BASE10.sh ./build/modules/SX_NUM_ERE_PART_PINT25_BASE16.sh ./build/modules/SX_NUM_ERE_PART_PINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_PINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT25.sh ./build/modules/SX_NUM_ERE_FULL_NINT25SYM_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NINT25SYM_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NINT25SYM_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NINT25SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NINT25SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT25SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT25SYM.sh ./build/modules/SX_NUM_ERE_PART_NINT25SYM_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NINT25SYM_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NINT25SYM_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NINT25SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NINT25SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT25SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT25SYM.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25SYM_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25SYM_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25SYM_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25SYM.sh ./build/modules/SX_NUM_ERE_PART_NZINT25SYM_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZINT25SYM_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZINT25SYM_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZINT25SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZINT25SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT25SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT25SYM.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT32_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT32_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT32.sh ./build/modules/SX_NUM_ERE_PART_UINT32.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT53_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT53_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT53.sh ./build/modules/SX_NUM_ERE_PART_UINT53.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT64_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT64_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT64.sh ./build/modules/SX_NUM_ERE_PART_UINT64.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT128_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT128_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT128.sh ./build/modules/SX_NUM_ERE_PART_UINT128.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE8.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE10.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE16.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT256_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_UINT256_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_UINT256.sh ./build/modules/SX_NUM_ERE_PART_UINT256.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25SYM_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NPINT25SYM_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25SYM_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NPINT25SYM_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25SYM_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NPINT25SYM_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NPINT25SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT25SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT25SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25SYM.sh ./build/modules/SX_NUM_ERE_PART_NPINT25SYM.sh ./build/modules/SX_NUM_ERE_FULL_NNINT25_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NNINT25_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NNINT25_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NNINT25_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT25_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NNINT25_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NNINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT25.sh ./build/modules/SX_NUM_ERE_PART_NNINT25.sh ./build/modules/SX_NUM_ERE_FULL_INT25_BASE8.sh ./build/modules/SX_NUM_ERE_PART_INT25_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_INT25_BASE10.sh ./build/modules/SX_NUM_ERE_PART_INT25_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_INT25_BASE16.sh ./build/modules/SX_NUM_ERE_PART_INT25_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_INT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_INT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_INT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_INT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_INT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT25.sh ./build/modules/SX_NUM_ERE_PART_INT25.sh ./build/modules/SX_NUM_ERE_FULL_NINT25_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NINT25_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NINT25_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NINT25_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NINT25_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NINT25_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT25.sh ./build/modules/SX_NUM_ERE_PART_NINT25.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZINT25_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZINT25_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZINT25_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT25.sh ./build/modules/SX_NUM_ERE_PART_NZINT25.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NPINT25_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NPINT25_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NPINT25_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NPINT25_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT25_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT25_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT25.sh ./build/modules/SX_NUM_ERE_PART_NPINT25.sh ./build/modules/sx_var_is_ro.sh ./build/modules/SX_NUM_ERE_FULL_INT54SYM_BASE8.sh ./build/modules/SX_NUM_ERE_PART_INT54SYM_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_INT54SYM_BASE10.sh ./build/modules/SX_NUM_ERE_PART_INT54SYM_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_INT54SYM_BASE16.sh ./build/modules/SX_NUM_ERE_PART_INT54SYM_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_INT54SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_INT54SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_INT54SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_INT54SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT54SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_INT54SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT54SYM.sh ./build/modules/SX_NUM_ERE_PART_INT54SYM.sh ./build/modules/SX_NUM_ERE_FULL_PINT54_BASE8.sh ./build/modules/SX_NUM_ERE_PART_PINT54_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_PINT54_BASE10.sh ./build/modules/SX_NUM_ERE_PART_PINT54_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_PINT54_BASE16.sh ./build/modules/SX_NUM_ERE_PART_PINT54_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_PINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_PINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_PINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_PINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_PINT54.sh ./build/modules/SX_NUM_ERE_PART_PINT54.sh ./build/modules/SX_NUM_ERE_FULL_NINT54SYM_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NINT54SYM_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NINT54SYM_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NINT54SYM_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NINT54SYM_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NINT54SYM_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NINT54SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NINT54SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NINT54SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT54SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT54SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT54SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT54SYM.sh ./build/modules/SX_NUM_ERE_PART_NINT54SYM.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54SYM_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZINT54SYM_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54SYM_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZINT54SYM_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54SYM_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZINT54SYM_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZINT54SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT54SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT54SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54SYM.sh ./build/modules/SX_NUM_ERE_PART_NZINT54SYM.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54SYM_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NPINT54SYM_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54SYM_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NPINT54SYM_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54SYM_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NPINT54SYM_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NPINT54SYM_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT54SYM_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT54SYM_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54SYM.sh ./build/modules/SX_NUM_ERE_PART_NPINT54SYM.sh ./build/modules/SX_NUM_ERE_FULL_NNINT54_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NNINT54_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NNINT54_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NNINT54_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT54_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NNINT54_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NNINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NNINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NNINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NNINT54.sh ./build/modules/SX_NUM_ERE_PART_NNINT54.sh ./build/modules/SX_NUM_ERE_FULL_INT54_BASE8.sh ./build/modules/SX_NUM_ERE_PART_INT54_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_INT54_BASE10.sh ./build/modules/SX_NUM_ERE_PART_INT54_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_INT54_BASE16.sh ./build/modules/SX_NUM_ERE_PART_INT54_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_INT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_INT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_INT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_INT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_INT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_INT54.sh ./build/modules/SX_NUM_ERE_PART_INT54.sh ./build/modules/SX_NUM_ERE_FULL_NINT54_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NINT54_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NINT54_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NINT54_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NINT54_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NINT54_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NINT54.sh ./build/modules/SX_NUM_ERE_PART_NINT54.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NZINT54_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NZINT54_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NZINT54_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NZINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NZINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NZINT54.sh ./build/modules/SX_NUM_ERE_PART_NZINT54.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54_BASE8.sh ./build/modules/SX_NUM_ERE_PART_NPINT54_BASE8.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54_BASE10.sh ./build/modules/SX_NUM_ERE_PART_NPINT54_BASE10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54_BASE16.sh ./build/modules/SX_NUM_ERE_PART_NPINT54_BASE16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_PART_NPINT54_BASE8OR10.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT54_BASE8OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_PART_NPINT54_BASE10OR16.sh ./build/modules/SX_NUM_ERE_FULL_NPINT54.sh ./build/modules/SX_NUM_ERE_PART_NPINT54.sh
 
   Describe 'SX_NUM_ERE_FULL_NAT0'
     is_nat0_ere() {
@@ -5509,6 +5509,1740 @@ Describe 'SX_NUM_ERE_* 定数'
 
       It '有効な部分表現を含まない文字列に一致しないこと'
         When call uint_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'INT25SYM POSIX ERE 定数'
+    int25sym_body_for() {
+      case "$1" in
+        BASE8|BASE10|BASE16|BASE8OR10|BASE8OR16|BASE10OR16) int25sym_suffix="_$1" ;;
+        '') int25sym_suffix= ;;
+      esac
+      eval "int25sym_uint_full=\${SX_NUM_ERE_FULL_UINT24${int25sym_suffix}}"
+      int25sym_uint_body=${int25sym_uint_full#??}
+      int25sym_uint_body=${int25sym_uint_body%??}
+      int25sym_body_value="[+-]?(${int25sym_uint_body})"
+    }
+
+    int25sym_check_defs() {
+      for int25sym_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$int25sym_variant" in
+          '') int25sym_suffix= ;;
+          *) int25sym_suffix="_$int25sym_variant" ;;
+        esac
+        int25sym_body_for "$int25sym_variant"
+        eval "int25sym_full=\${SX_NUM_ERE_FULL_INT25SYM${int25sym_suffix}}"
+        eval "int25sym_part=\${SX_NUM_ERE_PART_INT25SYM${int25sym_suffix}}"
+        [ "$int25sym_full" = "^(${int25sym_body_value})$" ] || return 1
+        [ "$int25sym_part" = "(${int25sym_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_INT25SYM${int25sym_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_INT25SYM${int25sym_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$int25sym_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$int25sym_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    int25sym_match_list() {
+      eval "int25sym_const=\${$1}"
+      for int25sym_arg in $2; do
+        printf '%s\n' "$int25sym_arg" | grep -E "$int25sym_const" >/dev/null || return 1
+      done
+    }
+
+    int25sym_reject_list() {
+      eval "int25sym_const=\${$1}"
+      for int25sym_arg in $2; do
+        if printf '%s\n' "$int25sym_arg" | grep -E "$int25sym_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'UINT24 定数を符号付きに拡張し読み取り専用であること'
+      When call int25sym_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_INT25SYM_BASE8 '00 +00 -00 01 -01 077777777 +077777777 -077777777' '0 000 08 0100000000 0100000001 1 16777215 0x1 ++01 --01'
+        SX_NUM_ERE_FULL_INT25SYM_BASE10 '0 +0 -0 1 +1 -1 16777215 +16777215 -16777215' '00 01 16777216 +16777216 -16777216 077777777 0x1 ++1 --1'
+        SX_NUM_ERE_FULL_INT25SYM_BASE16 '0x0 +0x0 -0x0 0X0 -0X0 0x1 +0x1 -0x1 0xFFFFFF +0xFFFFFF -0xFFFFFF' '0x00 0x01 0x1000000 +0x1000000 -0x1000000 1 ++0x1 --0x1 0xG'
+        SX_NUM_ERE_FULL_INT25SYM_BASE8OR10 '00 +00 -00 01 -01 077777777 -077777777 0 +0 -0 1 -1 16777215 -16777215' '000 08 0100000000 16777216 0x1 ++1'
+        SX_NUM_ERE_FULL_INT25SYM_BASE8OR16 '00 +00 -00 01 -01 077777777 -077777777 0x0 +0x0 -0x0 0x1 -0x1 0xFFFFFF -0xFFFFFF' '000 08 0100000000 0x00 0x1000000 1 ++0x1'
+        SX_NUM_ERE_FULL_INT25SYM_BASE10OR16 '0 +0 -0 1 -1 16777215 -16777215 0x0 +0x0 -0x0 0x1 -0x1 0xFFFFFF -0xFFFFFF' '00 01 16777216 0x00 0x1000000 077777777 ++1'
+        SX_NUM_ERE_FULL_INT25SYM '00 +00 -00 01 -01 077777777 -077777777 0 +0 -0 1 -1 16777215 -16777215 0x0 +0x0 -0x0 0x1 -0x1 0xFFFFFF -0xFFFFFF' '000 08 0100000000 16777216 0x00 0x1000000 ++1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call int25sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call int25sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_INT25SYM_BASE8 'a00z a+00z a-01z a+077777777z a-077777777z' 'xyz G a08z a0x0z'
+        SX_NUM_ERE_PART_INT25SYM_BASE10 'a0z a+0z a-0z a16777215z a-16777215z' 'xyz G a-z'
+        SX_NUM_ERE_PART_INT25SYM_BASE16 'a0x0z a+0x0z a-0x1z a0xFFFFFFz a-0xFFFFFFz' 'a0xz a0xGz xyz'
+        SX_NUM_ERE_PART_INT25SYM_BASE8OR10 'a00z a+00z a-01z a077777777z a-077777777z a0z a+0z a-16777215z' 'xyz G a-z'
+        SX_NUM_ERE_PART_INT25SYM_BASE8OR16 'a00z a+00z a-01z a077777777z a-077777777z a0x0z a+0x1z a-0xFFFFFFz' 'a08z a0xz a0xGz xyz'
+        SX_NUM_ERE_PART_INT25SYM_BASE10OR16 'a0z a+0z a-1z a16777215z a-16777215z a0x0z a+0x1z a-0xFFFFFFz' 'xyz G a-z'
+        SX_NUM_ERE_PART_INT25SYM 'a00z a+00z a-01z a077777777z a-077777777z a0z a+0z a-16777215z a0x0z a+0x1z a-0xFFFFFFz' 'xyz G a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call int25sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call int25sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'PINT25 POSIX ERE 定数'
+    pint25_body_for() {
+      case "$1" in
+        BASE8|BASE10|BASE16|BASE8OR10|BASE8OR16|BASE10OR16) pint25_suffix="_$1" ;;
+        '') pint25_suffix= ;;
+      esac
+      eval "pint25_nzuint_full=\${SX_NUM_ERE_FULL_NZUINT24${pint25_suffix}}"
+      pint25_nzuint_body=${pint25_nzuint_full#??}
+      pint25_nzuint_body=${pint25_nzuint_body%??}
+      pint25_body_value="[+]?(${pint25_nzuint_body})"
+    }
+
+    pint25_check_defs() {
+      for pint25_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$pint25_variant" in
+          '') pint25_suffix= ;;
+          *) pint25_suffix="_$pint25_variant" ;;
+        esac
+        pint25_body_for "$pint25_variant"
+        eval "pint25_full=\${SX_NUM_ERE_FULL_PINT25${pint25_suffix}}"
+        eval "pint25_part=\${SX_NUM_ERE_PART_PINT25${pint25_suffix}}"
+        [ "$pint25_full" = "^(${pint25_body_value})$" ] || return 1
+        [ "$pint25_part" = "(${pint25_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_PINT25${pint25_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_PINT25${pint25_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$pint25_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$pint25_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    pint25_match_list() {
+      eval "pint25_const=\${$1}"
+      for pint25_arg in $2; do
+        printf '%s\n' "$pint25_arg" | grep -E "$pint25_const" >/dev/null || return 1
+      done
+    }
+
+    pint25_reject_list() {
+      eval "pint25_const=\${$1}"
+      for pint25_arg in $2; do
+        if printf '%s\n' "$pint25_arg" | grep -E "$pint25_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'NZUINT24 定数を正の符号付きに拡張し読み取り専用であること'
+      When call pint25_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_PINT25_BASE8 '01 +01 077777777 +077777777' '0 00 +00 -01 0100000000 1 8 0x1 ++01'
+        SX_NUM_ERE_FULL_PINT25_BASE10 '1 +1 16777215 +16777215' '0 +0 -1 01 +01 16777216 +16777216 077777777 0x1 ++1'
+        SX_NUM_ERE_FULL_PINT25_BASE16 '0x1 +0x1 0X1 0xFFFFFF +0xFFFFFF 0XFFFFFF' '0x0 +0x0 -0x1 0x00 0x01 0x1000000 +0x1000000 1 ++0x1 0xG'
+        SX_NUM_ERE_FULL_PINT25_BASE8OR10 '01 +01 077777777 +077777777 1 +1 16777215 +16777215' '0 00 +00 -01 0100000000 16777216 +16777216 0x1 ++1'
+        SX_NUM_ERE_FULL_PINT25_BASE8OR16 '01 +01 077777777 +077777777 0x1 +0x1 0xFFFFFF +0xFFFFFF' '0 00 +00 -01 08 0100000000 0x0 +0x0 0x1000000 1 ++0x1'
+        SX_NUM_ERE_FULL_PINT25_BASE10OR16 '1 +1 16777215 +16777215 0x1 +0x1 0xFFFFFF +0xFFFFFF' '0 +0 -1 01 +01 16777216 +16777216 0x0 +0x0 0x1000000 077777777 ++1'
+        SX_NUM_ERE_FULL_PINT25 '01 +01 077777777 +077777777 1 +1 16777215 +16777215 0x1 +0x1 0xFFFFFF +0xFFFFFF' '0 +0 00 +00 -1 08 0100000000 16777216 +16777216 0x0 +0x0 0x00 0x1000000 +0x1000000 ++1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call pint25_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call pint25_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_PINT25_BASE8 'a01z a+01z a077777777z a+077777777z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_PINT25_BASE10 'a1z a+1z a16777215z a+16777215z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_PINT25_BASE16 'a0x1z a+0x1z a0xFFFFFFz a+0xFFFFFFz' 'xyz G a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_PINT25_BASE8OR10 'a01z a+01z a077777777z a+077777777z a1z a+1z a16777215z a+16777215z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_PINT25_BASE8OR16 'a01z a+01z a077777777z a+077777777z a0x1z a+0x1z a0xFFFFFFz a+0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_PINT25_BASE10OR16 'a1z a+1z a16777215z a+16777215z a0x1z a+0x1z a0xFFFFFFz a+0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_PINT25 'a01z a+01z a077777777z a+077777777z a1z a+1z a16777215z a+16777215z a0x1z a+0x1z a0xFFFFFFz a+0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call pint25_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call pint25_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NINT25SYM POSIX ERE 定数'
+    nint25sym_body_for() {
+      case "$1" in
+        BASE8|BASE10|BASE16|BASE8OR10|BASE8OR16|BASE10OR16) nint25sym_suffix="_$1" ;;
+        '') nint25sym_suffix= ;;
+      esac
+      eval "nint25sym_nzuint_full=\${SX_NUM_ERE_FULL_NZUINT24${nint25sym_suffix}}"
+      nint25sym_nzuint_body=${nint25sym_nzuint_full#??}
+      nint25sym_nzuint_body=${nint25sym_nzuint_body%??}
+      nint25sym_body_value="-(${nint25sym_nzuint_body})"
+    }
+
+    nint25sym_check_defs() {
+      for nint25sym_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$nint25sym_variant" in
+          '') nint25sym_suffix= ;;
+          *) nint25sym_suffix="_$nint25sym_variant" ;;
+        esac
+        nint25sym_body_for "$nint25sym_variant"
+        eval "nint25sym_full=\${SX_NUM_ERE_FULL_NINT25SYM${nint25sym_suffix}}"
+        eval "nint25sym_part=\${SX_NUM_ERE_PART_NINT25SYM${nint25sym_suffix}}"
+        [ "$nint25sym_full" = "^(${nint25sym_body_value})$" ] || return 1
+        [ "$nint25sym_part" = "(${nint25sym_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_NINT25SYM${nint25sym_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_NINT25SYM${nint25sym_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$nint25sym_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$nint25sym_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    nint25sym_match_list() {
+      eval "nint25sym_const=\${$1}"
+      for nint25sym_arg in $2; do
+        printf '%s\n' "$nint25sym_arg" | grep -E "$nint25sym_const" >/dev/null || return 1
+      done
+    }
+
+    nint25sym_reject_list() {
+      eval "nint25sym_const=\${$1}"
+      for nint25sym_arg in $2; do
+        if printf '%s\n' "$nint25sym_arg" | grep -E "$nint25sym_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'NZUINT24 定数を負の符号付きに拡張し読み取り専用であること'
+      When call nint25sym_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NINT25SYM_BASE8 '-01 -077777777' '0 1 -0 -00 -1 -0100000000 077777777 0x1 +01 --01'
+        SX_NUM_ERE_FULL_NINT25SYM_BASE10 '-1 -16777215' '0 1 -0 -01 -16777216 -0100000000 077777777 0x1 +01 --1'
+        SX_NUM_ERE_FULL_NINT25SYM_BASE16 '-0x1 -0X1 -0xFFFFFF -0XFFFFFF' '0x0 0x1 -0x0 -0x00 -0x01 -0x1000000 1 +0x1 --0x1 -0xG'
+        SX_NUM_ERE_FULL_NINT25SYM_BASE8OR10 '-01 -077777777 -1 -16777215' '0 1 -0 -00 -0100000000 -16777216 0x1 +01 --1'
+        SX_NUM_ERE_FULL_NINT25SYM_BASE8OR16 '-01 -077777777 -0x1 -0xFFFFFF' '0 1 -0 -00 -08 -0100000000 -0x1000000 16777215 +01 --0x1'
+        SX_NUM_ERE_FULL_NINT25SYM_BASE10OR16 '-1 -16777215 -0x1 -0xFFFFFF' '0 1 -0 -01 -16777216 -0x1000000 077777777 0x1 +01 --1'
+        SX_NUM_ERE_FULL_NINT25SYM '-01 -077777777 -1 -16777215 -0x1 -0xFFFFFF' '0 1 -0 -00 -16777216 -0100000000 -0x1000000 077777777 +01 --1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call nint25sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call nint25sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NINT25SYM_BASE8 'a-01z a-077777777z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT25SYM_BASE10 'a-1z a-16777215z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT25SYM_BASE16 'a-0x1z a-0xFFFFFFz' 'xyz G a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT25SYM_BASE8OR10 'a-01z a-077777777z a-1z a-16777215z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT25SYM_BASE8OR16 'a-01z a-077777777z a-0x1z a-0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT25SYM_BASE10OR16 'a-1z a-16777215z a-0x1z a-0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT25SYM 'a-01z a-077777777z a-1z a-16777215z a-0x1z a-0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call nint25sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call nint25sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NZINT25SYM POSIX ERE 定数'
+    nzint25sym_body_for() {
+      case "$1" in
+        BASE8|BASE10|BASE16|BASE8OR10|BASE8OR16|BASE10OR16) nzint25sym_suffix="_$1" ;;
+        '') nzint25sym_suffix= ;;
+      esac
+      eval "nzint25sym_nzuint_full=\${SX_NUM_ERE_FULL_NZUINT24${nzint25sym_suffix}}"
+      nzint25sym_nzuint_body=${nzint25sym_nzuint_full#??}
+      nzint25sym_nzuint_body=${nzint25sym_nzuint_body%??}
+      nzint25sym_body_value="[+-]?(${nzint25sym_nzuint_body})"
+    }
+
+    nzint25sym_check_defs() {
+      for nzint25sym_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$nzint25sym_variant" in
+          '') nzint25sym_suffix= ;;
+          *) nzint25sym_suffix="_$nzint25sym_variant" ;;
+        esac
+        nzint25sym_body_for "$nzint25sym_variant"
+        eval "nzint25sym_full=\${SX_NUM_ERE_FULL_NZINT25SYM${nzint25sym_suffix}}"
+        eval "nzint25sym_part=\${SX_NUM_ERE_PART_NZINT25SYM${nzint25sym_suffix}}"
+        [ "$nzint25sym_full" = "^(${nzint25sym_body_value})$" ] || return 1
+        [ "$nzint25sym_part" = "(${nzint25sym_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_NZINT25SYM${nzint25sym_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_NZINT25SYM${nzint25sym_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$nzint25sym_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$nzint25sym_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    nzint25sym_match_list() {
+      eval "nzint25sym_const=\${$1}"
+      for nzint25sym_arg in $2; do
+        printf '%s\n' "$nzint25sym_arg" | grep -E "$nzint25sym_const" >/dev/null || return 1
+      done
+    }
+
+    nzint25sym_reject_list() {
+      eval "nzint25sym_const=\${$1}"
+      for nzint25sym_arg in $2; do
+        if printf '%s\n' "$nzint25sym_arg" | grep -E "$nzint25sym_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'NZUINT24 定数を符号付き0以外に拡張し読み取り専用であること'
+      When call nzint25sym_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NZINT25SYM_BASE8 '01 +01 -01 077777777 +077777777 -077777777' '0 +0 -0 00 -00 0100000000 1 0x1 ++01 --01'
+        SX_NUM_ERE_FULL_NZINT25SYM_BASE10 '1 +1 -1 16777215 +16777215 -16777215' '0 +0 -0 01 +01 -01 16777216 +16777216 -16777216 077777777 0x1 ++1 --1'
+        SX_NUM_ERE_FULL_NZINT25SYM_BASE16 '0x1 +0x1 -0x1 0XFFFFFF -0XFFFFFF +0xFFFFFF' '0x0 +0x0 -0x0 0x00 0x01 0x1000000 1 ++0x1 --0x1 0xG'
+        SX_NUM_ERE_FULL_NZINT25SYM_BASE8OR10 '01 +01 -01 077777777 +077777777 -077777777 1 +1 -1 16777215 +16777215 -16777215' '0 +0 -0 00 -00 0100000000 16777216 +16777216 -16777216 0x1 ++1 --1'
+        SX_NUM_ERE_FULL_NZINT25SYM_BASE8OR16 '01 +01 -01 077777777 +077777777 -077777777 0x1 +0x1 -0x1 0xFFFFFF +0xFFFFFF -0xFFFFFF' '0 +0 -0 00 -00 08 0100000000 0x0 +0x0 -0x0 0x1000000 1 ++0x1 --0x1'
+        SX_NUM_ERE_FULL_NZINT25SYM_BASE10OR16 '1 +1 -1 16777215 +16777215 -16777215 0x1 +0x1 -0x1 0xFFFFFF +0xFFFFFF -0xFFFFFF' '0 +0 -0 01 +01 -01 16777216 +16777216 -16777216 0x0 +0x0 -0x0 0x1000000 077777777 ++1 --1'
+        SX_NUM_ERE_FULL_NZINT25SYM '01 +01 -01 077777777 +077777777 -077777777 1 +1 -1 16777215 +16777215 -16777215 0x1 +0x1 -0x1 0xFFFFFF +0xFFFFFF -0xFFFFFF' '0 +0 -0 00 -00 08 0100000000 16777216 +16777216 -16777216 0x0 +0x0 -0x0 0x00 0x1000000 +0x1000000 -0x1000000 ++1 --1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call nzint25sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call nzint25sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NZINT25SYM_BASE8 'a01z a+01z a-01z a077777777z a+077777777z a-077777777z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_NZINT25SYM_BASE10 'a1z a+1z a-1z a16777215z a+16777215z a-16777215z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_NZINT25SYM_BASE16 'a0x1z a+0x1z a-0x1z a0xFFFFFFz a+0xFFFFFFz a-0xFFFFFFz' 'xyz G a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_NZINT25SYM_BASE8OR10 'a01z a+01z a-01z a077777777z a+077777777z a-077777777z a1z a+1z a-1z a16777215z a+16777215z a-16777215z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_NZINT25SYM_BASE8OR16 'a01z a+01z a-01z a077777777z a+077777777z a-077777777z a0x1z a+0x1z a-0x1z a0xFFFFFFz a+0xFFFFFFz a-0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_NZINT25SYM_BASE10OR16 'a1z a+1z a-1z a16777215z a+16777215z a-16777215z a0x1z a+0x1z a-0x1z a0xFFFFFFz a+0xFFFFFFz a-0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_NZINT25SYM 'a01z a+01z a-01z a077777777z a+077777777z a-077777777z a1z a+1z a-1z a16777215z a+16777215z a-16777215z a0x1z a+0x1z a-0x1z a0xFFFFFFz a+0xFFFFFFz a-0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call nzint25sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call nzint25sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NPINT25SYM POSIX ERE 定数'
+    npint25sym_bases() {
+      npint25sym_f8=$SX_NUM_ERE_FULL_NINT25SYM_BASE8
+      npint25sym_f8=${npint25sym_f8#??}
+      npint25sym_f8=${npint25sym_f8%??}
+      npint25sym_f10=$SX_NUM_ERE_FULL_NINT25SYM_BASE10
+      npint25sym_f10=${npint25sym_f10#??}
+      npint25sym_f10=${npint25sym_f10%??}
+      npint25sym_f16=$SX_NUM_ERE_FULL_NINT25SYM_BASE16
+      npint25sym_f16=${npint25sym_f16#??}
+      npint25sym_f16=${npint25sym_f16%??}
+      npint25sym_v8="[+-]?00|${npint25sym_f8}"
+      npint25sym_v10="[+-]?0|${npint25sym_f10}"
+      npint25sym_v16="[+-]?0[Xx]0|${npint25sym_f16}"
+    }
+
+    npint25sym_body_for() {
+      npint25sym_bases
+      case "$1" in
+        BASE8) npint25sym_body_value=$npint25sym_v8 ;;
+        BASE10) npint25sym_body_value=$npint25sym_v10 ;;
+        BASE16) npint25sym_body_value=$npint25sym_v16 ;;
+        BASE8OR10) npint25sym_body_value="$npint25sym_v8|$npint25sym_v10" ;;
+        BASE8OR16) npint25sym_body_value="$npint25sym_v8|$npint25sym_v16" ;;
+        BASE10OR16) npint25sym_body_value="$npint25sym_v10|$npint25sym_v16" ;;
+        '') npint25sym_body_value="$npint25sym_v8|$npint25sym_v10|$npint25sym_v16" ;;
+      esac
+    }
+
+    npint25sym_check_defs() {
+      for npint25sym_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$npint25sym_variant" in
+          '') npint25sym_suffix= ;;
+          *) npint25sym_suffix="_$npint25sym_variant" ;;
+        esac
+        npint25sym_body_for "$npint25sym_variant"
+        eval "npint25sym_full=\${SX_NUM_ERE_FULL_NPINT25SYM${npint25sym_suffix}}"
+        eval "npint25sym_part=\${SX_NUM_ERE_PART_NPINT25SYM${npint25sym_suffix}}"
+        [ "$npint25sym_full" = "^(${npint25sym_body_value})$" ] || return 1
+        [ "$npint25sym_part" = "(${npint25sym_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_NPINT25SYM${npint25sym_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_NPINT25SYM${npint25sym_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$npint25sym_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$npint25sym_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    npint25sym_match_list() {
+      eval "npint25sym_const=\${$1}"
+      for npint25sym_arg in $2; do
+        printf '%s\n' "$npint25sym_arg" | grep -E "$npint25sym_const" >/dev/null || return 1
+      done
+    }
+
+    npint25sym_reject_list() {
+      eval "npint25sym_const=\${$1}"
+      for npint25sym_arg in $2; do
+        if printf '%s\n' "$npint25sym_arg" | grep -E "$npint25sym_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'NINT25SYM 定数にゼロ枝を追加し読み取り専用であること'
+      When call npint25sym_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NPINT25SYM_BASE8 '00 +00 -00 -01 -077777777' '0 01 +01 -0100000000 1 0x1 ++00 --00 -08'
+        SX_NUM_ERE_FULL_NPINT25SYM_BASE10 '0 +0 -0 -1 -16777215' '1 +1 -16777216 01 -01 0x1 ++0 --0'
+        SX_NUM_ERE_FULL_NPINT25SYM_BASE16 '0x0 +0x0 -0x0 -0x1 -0xFFFFFF' '0x1 +0x1 -0x1000000 0 +0 -0 00 -00 0xG ++0x0'
+        SX_NUM_ERE_FULL_NPINT25SYM_BASE8OR10 '00 +00 -00 -01 -077777777 0 +0 -0 -1 -16777215' '1 01 -0x1 -0100000000 -16777216 ++0 --0'
+        SX_NUM_ERE_FULL_NPINT25SYM_BASE8OR16 '00 -00 -01 -077777777 0x0 -0x0 -0x1 -0xFFFFFF' '0 01 1 -0100000000 -0x1000000 -16777216 ++01 --01'
+        SX_NUM_ERE_FULL_NPINT25SYM_BASE10OR16 '0 -0 -1 -16777215 0x0 -0x0 -0x1 -0xFFFFFF' '00 -00 01 1 -0100000000 -0x1000000 -16777216 ++1 --1'
+        SX_NUM_ERE_FULL_NPINT25SYM '0 -0 00 -00 0x0 -0x0 -1 -01 -0x1 -16777215 -077777777 -0xFFFFFF' '1 +1 01 +01 0x1 16777216 -16777216 -0100000000 -0x1000000 ++0 --0 0xG'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call npint25sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call npint25sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NPINT25SYM_BASE8 'a00z a+00z a-00z a-01z a-077777777z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25SYM_BASE10 'a0z a+0z a-0z a-1z a-16777215z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25SYM_BASE16 'a0x0z a+0x0z a-0x0z a-0x1z a-0xFFFFFFz' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25SYM_BASE8OR10 'a00z a+00z a-00z a-01z a-077777777z a0z a+0z a-0z a-1z a-16777215z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25SYM_BASE8OR16 'a00z a+00z a-00z a-01z a-077777777z a0x0z a+0x0z a-0x0z a-0x1z a-0xFFFFFFz' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25SYM_BASE10OR16 'a0z a+0z a-0z a-1z a-16777215z a0x0z a+0x0z a-0x0z a-0x1z a-0xFFFFFFz' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25SYM 'a00z a+00z a-00z a-01z a-077777777z a0z a+0z a-0z a-1z a-16777215z a0x0z a+0x0z a-0x0z a-0x1z a-0xFFFFFFz' 'xyz G abz a1z a+1z a-z a+z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call npint25sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call npint25sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NNINT25 POSIX ERE 定数'
+    nnint25_bases() {
+      nnint25_f8=$SX_NUM_ERE_FULL_PINT25_BASE8
+      nnint25_f8=${nnint25_f8#??}
+      nnint25_f8=${nnint25_f8%??}
+      nnint25_f10=$SX_NUM_ERE_FULL_PINT25_BASE10
+      nnint25_f10=${nnint25_f10#??}
+      nnint25_f10=${nnint25_f10%??}
+      nnint25_f16=$SX_NUM_ERE_FULL_PINT25_BASE16
+      nnint25_f16=${nnint25_f16#??}
+      nnint25_f16=${nnint25_f16%??}
+      nnint25_v8="[+-]?00|${nnint25_f8}"
+      nnint25_v10="[+-]?0|${nnint25_f10}"
+      nnint25_v16="[+-]?0[Xx]0|${nnint25_f16}"
+    }
+
+    nnint25_body_for() {
+      nnint25_bases
+      case "$1" in
+        BASE8) nnint25_body_value=$nnint25_v8 ;;
+        BASE10) nnint25_body_value=$nnint25_v10 ;;
+        BASE16) nnint25_body_value=$nnint25_v16 ;;
+        BASE8OR10) nnint25_body_value="$nnint25_v8|$nnint25_v10" ;;
+        BASE8OR16) nnint25_body_value="$nnint25_v8|$nnint25_v16" ;;
+        BASE10OR16) nnint25_body_value="$nnint25_v10|$nnint25_v16" ;;
+        '') nnint25_body_value="$nnint25_v8|$nnint25_v10|$nnint25_v16" ;;
+      esac
+    }
+
+    nnint25_check_defs() {
+      for nnint25_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$nnint25_variant" in
+          '') nnint25_suffix= ;;
+          *) nnint25_suffix="_$nnint25_variant" ;;
+        esac
+        nnint25_body_for "$nnint25_variant"
+        eval "nnint25_full=\${SX_NUM_ERE_FULL_NNINT25${nnint25_suffix}}"
+        eval "nnint25_part=\${SX_NUM_ERE_PART_NNINT25${nnint25_suffix}}"
+        [ "$nnint25_full" = "^(${nnint25_body_value})$" ] || return 1
+        [ "$nnint25_part" = "(${nnint25_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_NNINT25${nnint25_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_NNINT25${nnint25_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$nnint25_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$nnint25_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    nnint25_match_list() {
+      eval "nnint25_const=\${$1}"
+      for nnint25_arg in $2; do
+        printf '%s\n' "$nnint25_arg" | grep -E "$nnint25_const" >/dev/null || return 1
+      done
+    }
+
+    nnint25_reject_list() {
+      eval "nnint25_const=\${$1}"
+      for nnint25_arg in $2; do
+        if printf '%s\n' "$nnint25_arg" | grep -E "$nnint25_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'PINT25 定数にゼロ枝を追加し読み取り専用であること'
+      When call nnint25_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NNINT25_BASE8 '00 +00 -00 01 +01 077777777 +077777777' '0 1 +1 -1 -01 0100000000 ++01 --01 -077777777'
+        SX_NUM_ERE_FULL_NNINT25_BASE10 '0 +0 -0 1 +1 16777215 +16777215' '01 +01 -1 -16777215 16777216 +16777216 ++0 --0 0x1'
+        SX_NUM_ERE_FULL_NNINT25_BASE16 '0x0 +0x0 -0x0 0x1 +0x1 0xFFFFFF +0xFFFFFF' '0 1 -1 -0x1 0x00 0x1000000 +0x1000000 ++0x0 --0x0 0xG'
+        SX_NUM_ERE_FULL_NNINT25_BASE8OR10 '00 +00 -00 01 +01 077777777 +077777777 0 +0 -0 1 +1 16777215 +16777215' '0x0 0x1 -1 -01 0100000000 -0x0 16777216 +16777216 ++0 --0'
+        SX_NUM_ERE_FULL_NNINT25_BASE8OR16 '00 +00 -00 01 +01 077777777 +077777777 0x0 +0x0 -0x0 0x1 +0x1 0xFFFFFF +0xFFFFFF' '0 +0 -0 1 +1 0x00 0x1000000 -0x1 0100000000 -077777777 ++0 --0'
+        SX_NUM_ERE_FULL_NNINT25_BASE10OR16 '0 +0 -0 1 +1 16777215 +16777215 0x0 +0x0 -0x0 0x1 +0x1 0xFFFFFF +0xFFFFFF' '00 -00 01 +01 -01 0x00 -0x1 0x1000000 0100000000 -077777777 ++1 --1'
+        SX_NUM_ERE_FULL_NNINT25 '0 +0 -0 00 +00 -00 0x0 +0x0 -0x0 1 +1 01 +01 0x1 +0x1 16777215 +16777215 077777777 +077777777 0xFFFFFF +0xFFFFFF' '16777216 +16777216 0100000000 0x1000000 -0100000000 -0x1000000 -1 -01 -0x1 -077777777 0x00 ++0 --0'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call nnint25_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call nnint25_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NNINT25_BASE8 'a00z a+00z a-00z a01z a+01z a077777777z a+077777777z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT25_BASE10 'a0z a+0z a-0z a1z a+1z a16777215z a+16777215z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT25_BASE16 'a0x0z a+0x0z a-0x0z a0x1z a+0x1z a0xFFFFFFz a+0xFFFFFFz' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT25_BASE8OR10 'a00z a+00z a-00z a01z a+01z a077777777z a+077777777z a0z a+0z a-0z a1z a+1z a16777215z a+16777215z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT25_BASE8OR16 'a00z a+00z a-00z a01z a+01z a077777777z a+077777777z a0x0z a+0x0z a-0x0z a0x1z a+0x1z a0xFFFFFFz a+0xFFFFFFz' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT25_BASE10OR16 'a0z a+0z a-0z a1z a+1z a16777215z a+16777215z a0x0z a+0x0z a-0x0z a0x1z a+0x1z a0xFFFFFFz a+0xFFFFFFz' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT25 'a00z a+00z a-00z a01z a+01z a077777777z a+077777777z a0z a+0z a-0z a1z a+1z a16777215z a+16777215z a0x0z a+0x0z a-0x0z a0x1z a+0x1z a0xFFFFFFz a+0xFFFFFFz' 'xyz G abz a+z a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call nnint25_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call nnint25_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  ere25min_bases_for() {
+    case "$1" in
+      BASE8) ere25min_bases='BASE8' ;;
+      BASE10) ere25min_bases='BASE10' ;;
+      BASE16) ere25min_bases='BASE16' ;;
+      BASE8OR10) ere25min_bases='BASE8 BASE10' ;;
+      BASE8OR16) ere25min_bases='BASE8 BASE16' ;;
+      BASE10OR16) ere25min_bases='BASE10 BASE16' ;;
+      '') ere25min_bases='BASE8 BASE10 BASE16' ;;
+    esac
+  }
+
+  ere25min_min_for() {
+    case "$1" in
+      BASE8) ere25min_min='-0100000000' ;;
+      BASE10) ere25min_min='-16777216' ;;
+      BASE16) ere25min_min='-0[Xx]1000000' ;;
+    esac
+  }
+
+  ere25min_expected_body() {
+    ere25min_bases_for "$2"
+    ere25min_expected=
+    for ere25min_base in $ere25min_bases; do
+      ere25min_min_for "$ere25min_base"
+      eval "ere25min_sym_full=\${SX_NUM_ERE_FULL_${1}_${ere25min_base}}"
+      ere25min_sym_body=${ere25min_sym_full#??}
+      ere25min_sym_body=${ere25min_sym_body%??}
+      if [ -n "$ere25min_expected" ]; then ere25min_expected="${ere25min_expected}|"; fi
+      ere25min_expected="${ere25min_expected}${ere25min_min}|${ere25min_sym_body}"
+    done
+  }
+
+  ere25min_check_defs() {
+    for ere25min_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+      case "$ere25min_variant" in
+        '') ere25min_suffix= ;;
+        *) ere25min_suffix="_$ere25min_variant" ;;
+      esac
+      ere25min_expected_body "$2" "$ere25min_variant"
+      eval "ere25min_full=\${SX_NUM_ERE_FULL_${1}${ere25min_suffix}}"
+      eval "ere25min_part=\${SX_NUM_ERE_PART_${1}${ere25min_suffix}}"
+      [ "$ere25min_full" = "^(${ere25min_expected})$" ] || return 1
+      [ "$ere25min_part" = "(${ere25min_expected})" ] || return 1
+      sx_var_is_ro "SX_NUM_ERE_FULL_${1}${ere25min_suffix}" || return 1
+      sx_var_is_ro "SX_NUM_ERE_PART_${1}${ere25min_suffix}" || return 1
+      if printf '%s\n' '' | grep -E "$ere25min_full" >/dev/null; then return 1; fi
+      if printf '%s\n' '' | grep -E "$ere25min_part" >/dev/null; then return 1; fi
+    done
+  }
+
+  ere25min_match_list() {
+    eval "ere25min_const=\${$1}"
+    for ere25min_arg in $2; do
+      printf '%s\n' "$ere25min_arg" | grep -E "$ere25min_const" >/dev/null || return 1
+    done
+  }
+
+  ere25min_reject_list() {
+    eval "ere25min_const=\${$1}"
+    for ere25min_arg in $2; do
+      if printf '%s\n' "$ere25min_arg" | grep -E "$ere25min_const" >/dev/null; then return 1; fi
+    done
+  }
+
+  Describe 'INT25 POSIX ERE 定数'
+    It '25 ビット最小値を含み読み取り専用であること'
+      When call ere25min_check_defs INT25 INT25SYM
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_INT25_BASE8 '-0100000000 -01 -077777777 +01 00 +00 -00 077777777' '0 000 08 0100000000 +0100000000 -0010000000 0100000001 -0100000001 16777215 0x1 ++01 --01'
+        SX_NUM_ERE_FULL_INT25_BASE10 '-16777216 -1 -16777215 0 +0 1 +1 16777215' '-16777217 +16777216 16777216 00 01 -01 ++1 --1 0x1'
+        SX_NUM_ERE_FULL_INT25_BASE16 '-0x1000000 -0X1000000 -0x1 -0XFFFFFF 0x0 +0x0 -0x0 0x1 +0xFFFFFF -0xFFFFFF' '-0x1000001 +0x1000000 0x1000000 0x00 1 -0x00 0xG ++0x1 --0x1'
+        SX_NUM_ERE_FULL_INT25_BASE8OR10 '-0100000000 -01 077777777 -16777216 -1 16777215 0 +0 00' '-0x1000000 0x1 -0100000001 +0100000000 -16777217 +16777216 000'
+        SX_NUM_ERE_FULL_INT25_BASE8OR16 '-0100000000 -01 077777777 -0x1000000 -0X1000000 -0x1 0xFFFFFF 0x0' '-0100000001 -0x1000001 0x1000000 1 -16777216 08 0x00'
+        SX_NUM_ERE_FULL_INT25_BASE10OR16 '-16777216 -1 16777215 -0x1000000 -0X1000000 -0x1 0xFFFFFF 0' '-0100000000 01 077777777 -16777217 -0x1000001 +0x1000000 0x00 0xG'
+        SX_NUM_ERE_FULL_INT25 '-0100000000 -01 077777777 -16777216 -1 16777215 -0x1000000 -0X1000000 -0x1 0xFFFFFF 0 00 0x0' '-0100000001 -16777217 -0x1000001 +0100000000 +16777216 +0x1000000 0100000000 0x1000000 16777216 ++1 --1 000 08 0x00'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call ere25min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call ere25min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_INT25_BASE8 'a-0100000000z a-01z a-077777777z a+01z a077777777z a00z' 'xyz G a08z a0x0z a-z'
+        SX_NUM_ERE_PART_INT25_BASE10 'a-16777216z a-1z a-16777215z a+1z a16777215z a0z' 'xyz G a-z'
+        SX_NUM_ERE_PART_INT25_BASE16 'a-0x1000000z a-0X1000000z a-0x1z a0xFFFFFFz a0x0z' 'a0xz a0xGz xyz'
+        SX_NUM_ERE_PART_INT25_BASE8OR10 'a-0100000000z a-01z a-077777777z a-16777216z a-1z a-16777215z a+1z a0z a00z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_INT25_BASE8OR16 'a-0100000000z a-01z a077777777z a-0x1000000z a-0x1z a0xFFFFFFz a0x0z' 'xyz G a08z a0xz a0xGz a-z'
+        SX_NUM_ERE_PART_INT25_BASE10OR16 'a-16777216z a-1z a16777215z a-0x1000000z a-0x1z a0xFFFFFFz a0z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_INT25 'a-0100000000z a-01z a077777777z a-16777216z a-1z a16777215z a-0x1000000z a-0x1z a0xFFFFFFz a0z a00z a0x0z' 'xyz G abz a+z a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call ere25min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call ere25min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NINT25 POSIX ERE 定数'
+    It '25 ビット最小値を含み読み取り専用であること'
+      When call ere25min_check_defs NINT25 NINT25SYM
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NINT25_BASE8 '-0100000000 -01 -077777777' '0 1 -0 -00 -0100000001 -0010000000 077777777 +01 --01 0x1'
+        SX_NUM_ERE_FULL_NINT25_BASE10 '-16777216 -1 -16777215' '0 1 -0 -01 -16777217 -0100000000 077777777 +1 --1 0x1'
+        SX_NUM_ERE_FULL_NINT25_BASE16 '-0x1000000 -0X1000000 -0x1 -0xFFFFFF -0XFFFFFF' '0x0 0x1 -0 -0x0 -0x00 -0x1000001 -16777216 1 --0x1'
+        SX_NUM_ERE_FULL_NINT25_BASE8OR10 '-0100000000 -01 -077777777 -16777216 -1 -16777215' '0 1 -0 -00 -0100000001 -16777217 -0x1000000 077777777 0x1 +01 --1'
+        SX_NUM_ERE_FULL_NINT25_BASE8OR16 '-0100000000 -01 -077777777 -0x1000000 -0X1000000 -0x1 -0xFFFFFF' '0 1 -0 -00 -0x0 -0100000001 -0x1000001 -16777216 077777777 0x1 +01 --0x1'
+        SX_NUM_ERE_FULL_NINT25_BASE10OR16 '-16777216 -1 -16777215 -0x1000000 -0X1000000 -0x1 -0xFFFFFF' '0 1 -0 -01 -0x0 -16777217 -0x1000001 -0100000000 077777777 0x1 +1 --0x1'
+        SX_NUM_ERE_FULL_NINT25 '-0100000000 -01 -077777777 -16777216 -1 -16777215 -0x1000000 -0X1000000 -0x1 -0xFFFFFF' '0 1 -0 -00 -16777217 -0100000001 -0x1000001 077777777 0x1 +1 --1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call ere25min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call ere25min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NINT25_BASE8 'a-0100000000z a-01z a-077777777z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT25_BASE10 'a-16777216z a-1z a-16777215z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT25_BASE16 'a-0x1000000z a-0X1000000z a-0x1z a-0xFFFFFFz' 'xyz G a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT25_BASE8OR10 'a-0100000000z a-01z a-077777777z a-16777216z a-1z a-16777215z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT25_BASE8OR16 'a-0100000000z a-01z a-077777777z a-0x1000000z a-0x1z a-0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT25_BASE10OR16 'a-16777216z a-1z a-16777215z a-0x1000000z a-0x1z a-0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT25 'a-0100000000z a-01z a-077777777z a-16777216z a-1z a-16777215z a-0x1000000z a-0x1z a-0xFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call ere25min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call ere25min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NZINT25 POSIX ERE 定数'
+    It '25 ビット最小値を含み読み取り専用であること'
+      When call ere25min_check_defs NZINT25 NZINT25SYM
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NZINT25_BASE8 '-0100000000 -01 -077777777 +01 077777777' '0 00 +00 -00 000 08 -0100000001 +0100000000 -0010000000 0x1'
+        SX_NUM_ERE_FULL_NZINT25_BASE10 '-16777216 -1 -16777215 +1 16777215' '0 +0 -0 00 01 -01 -16777217 +16777216 0x1'
+        SX_NUM_ERE_FULL_NZINT25_BASE16 '-0x1000000 -0X1000000 -0x1 0x1 +0x1 -0xFFFFFF 0xFFFFFF' '0x0 +0x0 -0x0 0x00 -0x1000001 +0x1000000 0xG'
+        SX_NUM_ERE_FULL_NZINT25_BASE8OR10 '-0100000000 -01 077777777 -16777216 -1 16777215 +1' '0 00 +00 -00 -0100000001 -16777217 -0x1000000 0x1'
+        SX_NUM_ERE_FULL_NZINT25_BASE8OR16 '-0100000000 -01 077777777 -0x1000000 -0X1000000 -0x1 0x1 0xFFFFFF' '0 00 -00 -0100000001 -0x1000001 -16777216 1 0x00 0x0'
+        SX_NUM_ERE_FULL_NZINT25_BASE10OR16 '-16777216 -1 16777215 +1 -0x1000000 -0x1 0x1 0xFFFFFF' '0 +0 -0 01 -01 -16777217 -0x1000001 077777777 0x0 0x00'
+        SX_NUM_ERE_FULL_NZINT25 '-0100000000 -01 077777777 -16777216 -1 16777215 -0x1000000 -0X1000000 -0x1 0x1 0xFFFFFF' '0 +0 -0 00 +00 -00 0x0 +0x0 -0x0 -0100000001 -16777217 -0x1000001 +0100000000 +16777216 0x1000000 0x00'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call ere25min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call ere25min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NZINT25_BASE8 'a-0100000000z a-01z a-077777777z a+01z a077777777z' 'xyz G a0z a00z a08z a0x0z a-z'
+        SX_NUM_ERE_PART_NZINT25_BASE10 'a-16777216z a-1z a-16777215z a1z a16777215z' 'xyz G a0z a+0z a-0z a-z'
+        SX_NUM_ERE_PART_NZINT25_BASE16 'a-0x1000000z a-0x1z a0x1z a0xFFFFFFz' 'a0xz a0xGz a0x0z a-0x0z xyz'
+        SX_NUM_ERE_PART_NZINT25_BASE8OR10 'a-0100000000z a-01z a-077777777z a+01z a-16777216z a-1z a-16777215z a1z' 'xyz G a0z a00z a-z'
+        SX_NUM_ERE_PART_NZINT25_BASE8OR16 'a-0100000000z a-01z a-077777777z a-0x1000000z a-0x1z a0x1z a0xFFFFFFz' 'xyz G a0z a00z a08z a0xz a0xGz a-z'
+        SX_NUM_ERE_PART_NZINT25_BASE10OR16 'a-16777216z a-1z a-16777215z a1z a-0x1000000z a-0x1z a0x1z a0xFFFFFFz' 'xyz G a0z a+0z a-0z a0xz a0xGz a-z'
+        SX_NUM_ERE_PART_NZINT25 'a-0100000000z a-01z a-077777777z a+01z a-16777216z a-1z a-16777215z a1z a-0x1000000z a-0x1z a0x1z a0xFFFFFFz' 'xyz G a0z a00z a+0z a0xz a0xGz a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call ere25min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call ere25min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NPINT25 POSIX ERE 定数'
+    It '25 ビット最小値を含み読み取り専用であること'
+      When call ere25min_check_defs NPINT25 NPINT25SYM
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NPINT25_BASE8 '-0100000000 -01 -077777777 00 +00 -00' '0 01 +01 1 +1 -0100000001 +0100000000 -0010000000 08 0x1 ++00 --00'
+        SX_NUM_ERE_FULL_NPINT25_BASE10 '-16777216 -1 -16777215 0 +0 -0' '1 +1 -16777217 -0100000000 00 01 -01 0x1 ++0 --0'
+        SX_NUM_ERE_FULL_NPINT25_BASE16 '-0x1000000 -0X1000000 -0x1 -0xFFFFFF 0x0 +0x0 -0x0 -0XFFFFFF' '0 1 +1 -0x00 0x00 0x1 +0x1 -0x1000001 -16777216 0xG'
+        SX_NUM_ERE_FULL_NPINT25_BASE8OR10 '-0100000000 -01 -077777777 00 +00 -00 -16777216 -1 -16777215 0 +0 -0' '1 +1 -0100000001 -16777217 -0x1000000 0x1 01'
+        SX_NUM_ERE_FULL_NPINT25_BASE8OR16 '-0100000000 -01 -077777777 00 +00 -00 -0x1000000 -0X1000000 -0x1 0x0' '1 +1 -0100000001 -0x1000001 -16777216 0x1 077777777 01'
+        SX_NUM_ERE_FULL_NPINT25_BASE10OR16 '-16777216 -1 -16777215 0 +0 -0 -0x1000000 -0X1000000 -0x1 0x0' '1 +1 -16777217 -0x1000001 -0100000000 0x1 077777777 01'
+        SX_NUM_ERE_FULL_NPINT25 '-0100000000 -077777777 -16777216 -16777215 -0x1000000 -0xFFFFFF -1 0 00 0x0' '1 +1 -0100000001 -16777217 -0x1000001 0x1000000 0100000000 16777216 0x1 01 ++0 --0'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call ere25min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call ere25min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NPINT25_BASE8 'a-0100000000z a-01z a-077777777z a00z a+00z a-00z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25_BASE10 'a-16777216z a-1z a-0z a0z a+0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25_BASE16 'a-0x1000000z a-0x1z a0x0z a+0x0z a-0x0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25_BASE8OR10 'a-0100000000z a-01z a00z a-16777216z a-1z a0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25_BASE8OR16 'a-0100000000z a-01z a00z a-0x1000000z a-0x1z a0x0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25_BASE10OR16 'a-16777216z a-1z a0z a-0x1000000z a-0x1z a0x0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT25 'a-0100000000z a-01z a00z a-16777216z a-1z a0z a-0x1000000z a-0x1z a0x0z' 'xyz G abz a1z a+1z a-z a+z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call ere25min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call ere25min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'INT54SYM POSIX ERE 定数'
+    int54sym_body_for() {
+      case "$1" in
+        BASE8|BASE10|BASE16|BASE8OR10|BASE8OR16|BASE10OR16) int54sym_suffix="_$1" ;;
+        '') int54sym_suffix= ;;
+      esac
+      eval "int54sym_uint_full=\${SX_NUM_ERE_FULL_UINT53${int54sym_suffix}}"
+      int54sym_uint_body=${int54sym_uint_full#??}
+      int54sym_uint_body=${int54sym_uint_body%??}
+      int54sym_body_value="[+-]?(${int54sym_uint_body})"
+    }
+
+    int54sym_check_defs() {
+      for int54sym_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$int54sym_variant" in
+          '') int54sym_suffix= ;;
+          *) int54sym_suffix="_$int54sym_variant" ;;
+        esac
+        int54sym_body_for "$int54sym_variant"
+        eval "int54sym_full=\${SX_NUM_ERE_FULL_INT54SYM${int54sym_suffix}}"
+        eval "int54sym_part=\${SX_NUM_ERE_PART_INT54SYM${int54sym_suffix}}"
+        [ "$int54sym_full" = "^(${int54sym_body_value})$" ] || return 1
+        [ "$int54sym_part" = "(${int54sym_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_INT54SYM${int54sym_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_INT54SYM${int54sym_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$int54sym_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$int54sym_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    int54sym_match_list() {
+      eval "int54sym_const=\${$1}"
+      for int54sym_arg in $2; do
+        printf '%s\n' "$int54sym_arg" | grep -E "$int54sym_const" >/dev/null || return 1
+      done
+    }
+
+    int54sym_reject_list() {
+      eval "int54sym_const=\${$1}"
+      for int54sym_arg in $2; do
+        if printf '%s\n' "$int54sym_arg" | grep -E "$int54sym_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'UINT53 定数を符号付きに拡張し読み取り専用であること'
+      When call int54sym_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_INT54SYM_BASE8 '00 +00 -00 01 -01 0377777777777777777 +0377777777777777777 -0377777777777777777' '0 000 08 0400000000000000000 0400000000000000001 1 9007199254740991 0x1 ++01 --01'
+        SX_NUM_ERE_FULL_INT54SYM_BASE10 '0 +0 -0 1 +1 -1 9007199254740991 +9007199254740991 -9007199254740991' '00 01 9007199254740992 +9007199254740992 -9007199254740992 0377777777777777777 0x1 ++1 --1'
+        SX_NUM_ERE_FULL_INT54SYM_BASE16 '0x0 +0x0 -0x0 0X0 -0X0 0x1 +0x1 -0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF -0x1FFFFFFFFFFFFF' '0x00 0x01 0x20000000000000 +0x20000000000000 -0x20000000000000 1 ++0x1 --0x1 0xG'
+        SX_NUM_ERE_FULL_INT54SYM_BASE8OR10 '00 +00 -00 01 -01 0377777777777777777 -0377777777777777777 0 +0 -0 1 -1 9007199254740991 -9007199254740991' '000 08 0400000000000000000 9007199254740992 0x1 ++1'
+        SX_NUM_ERE_FULL_INT54SYM_BASE8OR16 '00 +00 -00 01 -01 0377777777777777777 -0377777777777777777 0x0 +0x0 -0x0 0x1 -0x1 0x1FFFFFFFFFFFFF -0x1FFFFFFFFFFFFF' '000 08 0400000000000000000 0x00 0x20000000000000 1 ++0x1'
+        SX_NUM_ERE_FULL_INT54SYM_BASE10OR16 '0 +0 -0 1 -1 9007199254740991 -9007199254740991 0x0 +0x0 -0x0 0x1 -0x1 0x1FFFFFFFFFFFFF -0x1FFFFFFFFFFFFF' '00 01 9007199254740992 0x00 0x20000000000000 0377777777777777777 ++1'
+        SX_NUM_ERE_FULL_INT54SYM '00 +00 -00 01 -01 0377777777777777777 -0377777777777777777 0 +0 -0 1 -1 9007199254740991 -9007199254740991 0x0 +0x0 -0x0 0x1 -0x1 0x1FFFFFFFFFFFFF -0x1FFFFFFFFFFFFF' '000 08 0400000000000000000 9007199254740992 0x00 0x20000000000000 ++1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call int54sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call int54sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_INT54SYM_BASE8 'a00z a+00z a-01z a+0377777777777777777z a-0377777777777777777z' 'xyz G a08z a0x0z'
+        SX_NUM_ERE_PART_INT54SYM_BASE10 'a0z a+0z a-0z a9007199254740991z a-9007199254740991z' 'xyz G a-z'
+        SX_NUM_ERE_PART_INT54SYM_BASE16 'a0x0z a+0x0z a-0x1z a0x1FFFFFFFFFFFFFz a-0x1FFFFFFFFFFFFFz' 'a0xz a0xGz xyz'
+        SX_NUM_ERE_PART_INT54SYM_BASE8OR10 'a00z a+00z a-01z a0377777777777777777z a-0377777777777777777z a0z a+0z a-9007199254740991z' 'xyz G a-z'
+        SX_NUM_ERE_PART_INT54SYM_BASE8OR16 'a00z a+00z a-01z a0377777777777777777z a-0377777777777777777z a0x0z a+0x1z a-0x1FFFFFFFFFFFFFz' 'a08z a0xz a0xGz xyz'
+        SX_NUM_ERE_PART_INT54SYM_BASE10OR16 'a0z a+0z a-1z a9007199254740991z a-9007199254740991z a0x0z a+0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a-z'
+        SX_NUM_ERE_PART_INT54SYM 'a00z a+00z a-01z a0377777777777777777z a-0377777777777777777z a0z a+0z a-9007199254740991z a0x0z a+0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call int54sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call int54sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'PINT54 POSIX ERE 定数'
+    pint54_body_for() {
+      case "$1" in
+        BASE8|BASE10|BASE16|BASE8OR10|BASE8OR16|BASE10OR16) pint54_suffix="_$1" ;;
+        '') pint54_suffix= ;;
+      esac
+      eval "pint54_nzuint_full=\${SX_NUM_ERE_FULL_NZUINT53${pint54_suffix}}"
+      pint54_nzuint_body=${pint54_nzuint_full#??}
+      pint54_nzuint_body=${pint54_nzuint_body%??}
+      pint54_body_value="[+]?(${pint54_nzuint_body})"
+    }
+
+    pint54_check_defs() {
+      for pint54_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$pint54_variant" in
+          '') pint54_suffix= ;;
+          *) pint54_suffix="_$pint54_variant" ;;
+        esac
+        pint54_body_for "$pint54_variant"
+        eval "pint54_full=\${SX_NUM_ERE_FULL_PINT54${pint54_suffix}}"
+        eval "pint54_part=\${SX_NUM_ERE_PART_PINT54${pint54_suffix}}"
+        [ "$pint54_full" = "^(${pint54_body_value})$" ] || return 1
+        [ "$pint54_part" = "(${pint54_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_PINT54${pint54_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_PINT54${pint54_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$pint54_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$pint54_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    pint54_match_list() {
+      eval "pint54_const=\${$1}"
+      for pint54_arg in $2; do
+        printf '%s\n' "$pint54_arg" | grep -E "$pint54_const" >/dev/null || return 1
+      done
+    }
+
+    pint54_reject_list() {
+      eval "pint54_const=\${$1}"
+      for pint54_arg in $2; do
+        if printf '%s\n' "$pint54_arg" | grep -E "$pint54_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'NZUINT53 定数を正の符号付きに拡張し読み取り専用であること'
+      When call pint54_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_PINT54_BASE8 '01 +01 0377777777777777777 +0377777777777777777' '0 00 +00 -01 0400000000000000000 1 8 0x1 ++01'
+        SX_NUM_ERE_FULL_PINT54_BASE10 '1 +1 9007199254740991 +9007199254740991' '0 +0 -1 01 +01 9007199254740992 +9007199254740992 0377777777777777777 0x1 ++1'
+        SX_NUM_ERE_FULL_PINT54_BASE16 '0x1 +0x1 0X1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF 0X1FFFFFFFFFFFFF' '0x0 +0x0 -0x1 0x00 0x01 0x20000000000000 +0x20000000000000 1 ++0x1 0xG'
+        SX_NUM_ERE_FULL_PINT54_BASE8OR10 '01 +01 0377777777777777777 +0377777777777777777 1 +1 9007199254740991 +9007199254740991' '0 00 +00 -01 0400000000000000000 9007199254740992 +9007199254740992 0x1 ++1'
+        SX_NUM_ERE_FULL_PINT54_BASE8OR16 '01 +01 0377777777777777777 +0377777777777777777 0x1 +0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF' '0 00 +00 -01 08 0400000000000000000 0x0 +0x0 0x20000000000000 1 ++0x1'
+        SX_NUM_ERE_FULL_PINT54_BASE10OR16 '1 +1 9007199254740991 +9007199254740991 0x1 +0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF' '0 +0 -1 01 +01 9007199254740992 +9007199254740992 0x0 +0x0 0x20000000000000 0377777777777777777 ++1'
+        SX_NUM_ERE_FULL_PINT54 '01 +01 0377777777777777777 +0377777777777777777 1 +1 9007199254740991 +9007199254740991 0x1 +0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF' '0 +0 00 +00 -1 08 0400000000000000000 9007199254740992 +9007199254740992 0x0 +0x0 0x00 0x20000000000000 +0x20000000000000 ++1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call pint54_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call pint54_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_PINT54_BASE8 'a01z a+01z a0377777777777777777z a+0377777777777777777z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_PINT54_BASE10 'a1z a+1z a9007199254740991z a+9007199254740991z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_PINT54_BASE16 'a0x1z a+0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz' 'xyz G a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_PINT54_BASE8OR10 'a01z a+01z a0377777777777777777z a+0377777777777777777z a1z a+1z a9007199254740991z a+9007199254740991z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_PINT54_BASE8OR16 'a01z a+01z a0377777777777777777z a+0377777777777777777z a0x1z a+0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_PINT54_BASE10OR16 'a1z a+1z a9007199254740991z a+9007199254740991z a0x1z a+0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_PINT54 'a01z a+01z a0377777777777777777z a+0377777777777777777z a1z a+1z a9007199254740991z a+9007199254740991z a0x1z a+0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call pint54_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call pint54_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NINT54SYM POSIX ERE 定数'
+    nint54sym_body_for() {
+      case "$1" in
+        BASE8|BASE10|BASE16|BASE8OR10|BASE8OR16|BASE10OR16) nint54sym_suffix="_$1" ;;
+        '') nint54sym_suffix= ;;
+      esac
+      eval "nint54sym_nzuint_full=\${SX_NUM_ERE_FULL_NZUINT53${nint54sym_suffix}}"
+      nint54sym_nzuint_body=${nint54sym_nzuint_full#??}
+      nint54sym_nzuint_body=${nint54sym_nzuint_body%??}
+      nint54sym_body_value="-(${nint54sym_nzuint_body})"
+    }
+
+    nint54sym_check_defs() {
+      for nint54sym_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$nint54sym_variant" in
+          '') nint54sym_suffix= ;;
+          *) nint54sym_suffix="_$nint54sym_variant" ;;
+        esac
+        nint54sym_body_for "$nint54sym_variant"
+        eval "nint54sym_full=\${SX_NUM_ERE_FULL_NINT54SYM${nint54sym_suffix}}"
+        eval "nint54sym_part=\${SX_NUM_ERE_PART_NINT54SYM${nint54sym_suffix}}"
+        [ "$nint54sym_full" = "^(${nint54sym_body_value})$" ] || return 1
+        [ "$nint54sym_part" = "(${nint54sym_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_NINT54SYM${nint54sym_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_NINT54SYM${nint54sym_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$nint54sym_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$nint54sym_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    nint54sym_match_list() {
+      eval "nint54sym_const=\${$1}"
+      for nint54sym_arg in $2; do
+        printf '%s\n' "$nint54sym_arg" | grep -E "$nint54sym_const" >/dev/null || return 1
+      done
+    }
+
+    nint54sym_reject_list() {
+      eval "nint54sym_const=\${$1}"
+      for nint54sym_arg in $2; do
+        if printf '%s\n' "$nint54sym_arg" | grep -E "$nint54sym_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'NZUINT53 定数を負の符号付きに拡張し読み取り専用であること'
+      When call nint54sym_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NINT54SYM_BASE8 '-01 -0377777777777777777' '0 1 -0 -00 -1 -0400000000000000000 0377777777777777777 0x1 +01 --01'
+        SX_NUM_ERE_FULL_NINT54SYM_BASE10 '-1 -9007199254740991' '0 1 -0 -01 -9007199254740992 -0400000000000000000 0377777777777777777 0x1 +01 --1'
+        SX_NUM_ERE_FULL_NINT54SYM_BASE16 '-0x1 -0X1 -0x1FFFFFFFFFFFFF -0X1FFFFFFFFFFFFF' '0x0 0x1 -0x0 -0x00 -0x01 -0x20000000000000 1 +0x1 --0x1 -0xG'
+        SX_NUM_ERE_FULL_NINT54SYM_BASE8OR10 '-01 -0377777777777777777 -1 -9007199254740991' '0 1 -0 -00 -0400000000000000000 -9007199254740992 0x1 +01 --1'
+        SX_NUM_ERE_FULL_NINT54SYM_BASE8OR16 '-01 -0377777777777777777 -0x1 -0x1FFFFFFFFFFFFF' '0 1 -0 -00 -08 -0400000000000000000 -0x20000000000000 9007199254740991 +01 --0x1'
+        SX_NUM_ERE_FULL_NINT54SYM_BASE10OR16 '-1 -9007199254740991 -0x1 -0x1FFFFFFFFFFFFF' '0 1 -0 -01 -9007199254740992 -0x20000000000000 0377777777777777777 0x1 +01 --1'
+        SX_NUM_ERE_FULL_NINT54SYM '-01 -0377777777777777777 -1 -9007199254740991 -0x1 -0x1FFFFFFFFFFFFF' '0 1 -0 -00 -9007199254740992 -0400000000000000000 -0x20000000000000 0377777777777777777 +01 --1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call nint54sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call nint54sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NINT54SYM_BASE8 'a-01z a-0377777777777777777z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT54SYM_BASE10 'a-1z a-9007199254740991z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT54SYM_BASE16 'a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT54SYM_BASE8OR10 'a-01z a-0377777777777777777z a-1z a-9007199254740991z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT54SYM_BASE8OR16 'a-01z a-0377777777777777777z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT54SYM_BASE10OR16 'a-1z a-9007199254740991z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT54SYM 'a-01z a-0377777777777777777z a-1z a-9007199254740991z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call nint54sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call nint54sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NZINT54SYM POSIX ERE 定数'
+    nzint54sym_body_for() {
+      case "$1" in
+        BASE8|BASE10|BASE16|BASE8OR10|BASE8OR16|BASE10OR16) nzint54sym_suffix="_$1" ;;
+        '') nzint54sym_suffix= ;;
+      esac
+      eval "nzint54sym_nzuint_full=\${SX_NUM_ERE_FULL_NZUINT53${nzint54sym_suffix}}"
+      nzint54sym_nzuint_body=${nzint54sym_nzuint_full#??}
+      nzint54sym_nzuint_body=${nzint54sym_nzuint_body%??}
+      nzint54sym_body_value="[+-]?(${nzint54sym_nzuint_body})"
+    }
+
+    nzint54sym_check_defs() {
+      for nzint54sym_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$nzint54sym_variant" in
+          '') nzint54sym_suffix= ;;
+          *) nzint54sym_suffix="_$nzint54sym_variant" ;;
+        esac
+        nzint54sym_body_for "$nzint54sym_variant"
+        eval "nzint54sym_full=\${SX_NUM_ERE_FULL_NZINT54SYM${nzint54sym_suffix}}"
+        eval "nzint54sym_part=\${SX_NUM_ERE_PART_NZINT54SYM${nzint54sym_suffix}}"
+        [ "$nzint54sym_full" = "^(${nzint54sym_body_value})$" ] || return 1
+        [ "$nzint54sym_part" = "(${nzint54sym_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_NZINT54SYM${nzint54sym_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_NZINT54SYM${nzint54sym_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$nzint54sym_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$nzint54sym_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    nzint54sym_match_list() {
+      eval "nzint54sym_const=\${$1}"
+      for nzint54sym_arg in $2; do
+        printf '%s\n' "$nzint54sym_arg" | grep -E "$nzint54sym_const" >/dev/null || return 1
+      done
+    }
+
+    nzint54sym_reject_list() {
+      eval "nzint54sym_const=\${$1}"
+      for nzint54sym_arg in $2; do
+        if printf '%s\n' "$nzint54sym_arg" | grep -E "$nzint54sym_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'NZUINT53 定数を符号付き0以外に拡張し読み取り専用であること'
+      When call nzint54sym_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NZINT54SYM_BASE8 '01 +01 -01 0377777777777777777 +0377777777777777777 -0377777777777777777' '0 +0 -0 00 -00 0400000000000000000 1 0x1 ++01 --01'
+        SX_NUM_ERE_FULL_NZINT54SYM_BASE10 '1 +1 -1 9007199254740991 +9007199254740991 -9007199254740991' '0 +0 -0 01 +01 -01 9007199254740992 +9007199254740992 -9007199254740992 0377777777777777777 0x1 ++1 --1'
+        SX_NUM_ERE_FULL_NZINT54SYM_BASE16 '0x1 +0x1 -0x1 0X1FFFFFFFFFFFFF -0X1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF' '0x0 +0x0 -0x0 0x00 0x01 0x20000000000000 1 ++0x1 --0x1 0xG'
+        SX_NUM_ERE_FULL_NZINT54SYM_BASE8OR10 '01 +01 -01 0377777777777777777 +0377777777777777777 -0377777777777777777 1 +1 -1 9007199254740991 +9007199254740991 -9007199254740991' '0 +0 -0 00 -00 0400000000000000000 9007199254740992 +9007199254740992 -9007199254740992 0x1 ++1 --1'
+        SX_NUM_ERE_FULL_NZINT54SYM_BASE8OR16 '01 +01 -01 0377777777777777777 +0377777777777777777 -0377777777777777777 0x1 +0x1 -0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF -0x1FFFFFFFFFFFFF' '0 +0 -0 00 -00 08 0400000000000000000 0x0 +0x0 -0x0 0x20000000000000 1 ++0x1 --0x1'
+        SX_NUM_ERE_FULL_NZINT54SYM_BASE10OR16 '1 +1 -1 9007199254740991 +9007199254740991 -9007199254740991 0x1 +0x1 -0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF -0x1FFFFFFFFFFFFF' '0 +0 -0 01 +01 -01 9007199254740992 +9007199254740992 -9007199254740992 0x0 +0x0 -0x0 0x20000000000000 0377777777777777777 ++1 --1'
+        SX_NUM_ERE_FULL_NZINT54SYM '01 +01 -01 0377777777777777777 +0377777777777777777 -0377777777777777777 1 +1 -1 9007199254740991 +9007199254740991 -9007199254740991 0x1 +0x1 -0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF -0x1FFFFFFFFFFFFF' '0 +0 -0 00 -00 08 0400000000000000000 9007199254740992 +9007199254740992 -9007199254740992 0x0 +0x0 -0x0 0x00 0x20000000000000 +0x20000000000000 -0x20000000000000 ++1 --1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call nzint54sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call nzint54sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NZINT54SYM_BASE8 'a01z a+01z a-01z a0377777777777777777z a+0377777777777777777z a-0377777777777777777z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_NZINT54SYM_BASE10 'a1z a+1z a-1z a9007199254740991z a+9007199254740991z a-9007199254740991z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_NZINT54SYM_BASE16 'a0x1z a+0x1z a-0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz a-0x1FFFFFFFFFFFFFz' 'xyz G a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_NZINT54SYM_BASE8OR10 'a01z a+01z a-01z a0377777777777777777z a+0377777777777777777z a-0377777777777777777z a1z a+1z a-1z a9007199254740991z a+9007199254740991z a-9007199254740991z' 'xyz G a0z a0xz a0x0z'
+        SX_NUM_ERE_PART_NZINT54SYM_BASE8OR16 'a01z a+01z a-01z a0377777777777777777z a+0377777777777777777z a-0377777777777777777z a0x1z a+0x1z a-0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz a-0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_NZINT54SYM_BASE10OR16 'a1z a+1z a-1z a9007199254740991z a+9007199254740991z a-9007199254740991z a0x1z a+0x1z a-0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz a-0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+        SX_NUM_ERE_PART_NZINT54SYM 'a01z a+01z a-01z a0377777777777777777z a+0377777777777777777z a-0377777777777777777z a1z a+1z a-1z a9007199254740991z a+9007199254740991z a-9007199254740991z a0x1z a+0x1z a-0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz a-0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call nzint54sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call nzint54sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NPINT54SYM POSIX ERE 定数'
+    npint54sym_bases() {
+      npint54sym_f8=$SX_NUM_ERE_FULL_NINT54SYM_BASE8
+      npint54sym_f8=${npint54sym_f8#??}
+      npint54sym_f8=${npint54sym_f8%??}
+      npint54sym_f10=$SX_NUM_ERE_FULL_NINT54SYM_BASE10
+      npint54sym_f10=${npint54sym_f10#??}
+      npint54sym_f10=${npint54sym_f10%??}
+      npint54sym_f16=$SX_NUM_ERE_FULL_NINT54SYM_BASE16
+      npint54sym_f16=${npint54sym_f16#??}
+      npint54sym_f16=${npint54sym_f16%??}
+      npint54sym_v8="[+-]?00|${npint54sym_f8}"
+      npint54sym_v10="[+-]?0|${npint54sym_f10}"
+      npint54sym_v16="[+-]?0[Xx]0|${npint54sym_f16}"
+    }
+
+    npint54sym_body_for() {
+      npint54sym_bases
+      case "$1" in
+        BASE8) npint54sym_body_value=$npint54sym_v8 ;;
+        BASE10) npint54sym_body_value=$npint54sym_v10 ;;
+        BASE16) npint54sym_body_value=$npint54sym_v16 ;;
+        BASE8OR10) npint54sym_body_value="$npint54sym_v8|$npint54sym_v10" ;;
+        BASE8OR16) npint54sym_body_value="$npint54sym_v8|$npint54sym_v16" ;;
+        BASE10OR16) npint54sym_body_value="$npint54sym_v10|$npint54sym_v16" ;;
+        '') npint54sym_body_value="$npint54sym_v8|$npint54sym_v10|$npint54sym_v16" ;;
+      esac
+    }
+
+    npint54sym_check_defs() {
+      for npint54sym_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$npint54sym_variant" in
+          '') npint54sym_suffix= ;;
+          *) npint54sym_suffix="_$npint54sym_variant" ;;
+        esac
+        npint54sym_body_for "$npint54sym_variant"
+        eval "npint54sym_full=\${SX_NUM_ERE_FULL_NPINT54SYM${npint54sym_suffix}}"
+        eval "npint54sym_part=\${SX_NUM_ERE_PART_NPINT54SYM${npint54sym_suffix}}"
+        [ "$npint54sym_full" = "^(${npint54sym_body_value})$" ] || return 1
+        [ "$npint54sym_part" = "(${npint54sym_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_NPINT54SYM${npint54sym_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_NPINT54SYM${npint54sym_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$npint54sym_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$npint54sym_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    npint54sym_match_list() {
+      eval "npint54sym_const=\${$1}"
+      for npint54sym_arg in $2; do
+        printf '%s\n' "$npint54sym_arg" | grep -E "$npint54sym_const" >/dev/null || return 1
+      done
+    }
+
+    npint54sym_reject_list() {
+      eval "npint54sym_const=\${$1}"
+      for npint54sym_arg in $2; do
+        if printf '%s\n' "$npint54sym_arg" | grep -E "$npint54sym_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'NINT54SYM 定数にゼロ枝を追加し読み取り専用であること'
+      When call npint54sym_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NPINT54SYM_BASE8 '00 +00 -00 -01 -0377777777777777777' '0 01 +01 -0400000000000000000 1 0x1 ++00 --00 -08'
+        SX_NUM_ERE_FULL_NPINT54SYM_BASE10 '0 +0 -0 -1 -9007199254740991' '1 +1 -9007199254740992 01 -01 0x1 ++0 --0'
+        SX_NUM_ERE_FULL_NPINT54SYM_BASE16 '0x0 +0x0 -0x0 -0x1 -0x1FFFFFFFFFFFFF' '0x1 +0x1 -0x20000000000000 0 +0 -0 00 -00 0xG ++0x0'
+        SX_NUM_ERE_FULL_NPINT54SYM_BASE8OR10 '00 +00 -00 -01 -0377777777777777777 0 +0 -0 -1 -9007199254740991' '1 01 -0x1 -0400000000000000000 -9007199254740992 ++0 --0'
+        SX_NUM_ERE_FULL_NPINT54SYM_BASE8OR16 '00 -00 -01 -0377777777777777777 0x0 -0x0 -0x1 -0x1FFFFFFFFFFFFF' '0 01 1 -0400000000000000000 -0x20000000000000 -9007199254740992 ++01 --01'
+        SX_NUM_ERE_FULL_NPINT54SYM_BASE10OR16 '0 -0 -1 -9007199254740991 0x0 -0x0 -0x1 -0x1FFFFFFFFFFFFF' '00 -00 01 1 -0400000000000000000 -0x20000000000000 -9007199254740992 ++1 --1'
+        SX_NUM_ERE_FULL_NPINT54SYM '0 -0 00 -00 0x0 -0x0 -1 -01 -0x1 -9007199254740991 -0377777777777777777 -0x1FFFFFFFFFFFFF' '1 +1 01 +01 0x1 9007199254740992 -9007199254740992 -0400000000000000000 -0x20000000000000 ++0 --0 0xG'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call npint54sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call npint54sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NPINT54SYM_BASE8 'a00z a+00z a-00z a-01z a-0377777777777777777z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54SYM_BASE10 'a0z a+0z a-0z a-1z a-9007199254740991z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54SYM_BASE16 'a0x0z a+0x0z a-0x0z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54SYM_BASE8OR10 'a00z a+00z a-00z a-01z a-0377777777777777777z a0z a+0z a-0z a-1z a-9007199254740991z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54SYM_BASE8OR16 'a00z a+00z a-00z a-01z a-0377777777777777777z a0x0z a+0x0z a-0x0z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54SYM_BASE10OR16 'a0z a+0z a-0z a-1z a-9007199254740991z a0x0z a+0x0z a-0x0z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54SYM 'a00z a+00z a-00z a-01z a-0377777777777777777z a0z a+0z a-0z a-1z a-9007199254740991z a0x0z a+0x0z a-0x0z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G abz a1z a+1z a-z a+z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call npint54sym_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call npint54sym_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NNINT54 POSIX ERE 定数'
+    nnint54_bases() {
+      nnint54_f8=$SX_NUM_ERE_FULL_PINT54_BASE8
+      nnint54_f8=${nnint54_f8#??}
+      nnint54_f8=${nnint54_f8%??}
+      nnint54_f10=$SX_NUM_ERE_FULL_PINT54_BASE10
+      nnint54_f10=${nnint54_f10#??}
+      nnint54_f10=${nnint54_f10%??}
+      nnint54_f16=$SX_NUM_ERE_FULL_PINT54_BASE16
+      nnint54_f16=${nnint54_f16#??}
+      nnint54_f16=${nnint54_f16%??}
+      nnint54_v8="[+-]?00|${nnint54_f8}"
+      nnint54_v10="[+-]?0|${nnint54_f10}"
+      nnint54_v16="[+-]?0[Xx]0|${nnint54_f16}"
+    }
+
+    nnint54_body_for() {
+      nnint54_bases
+      case "$1" in
+        BASE8) nnint54_body_value=$nnint54_v8 ;;
+        BASE10) nnint54_body_value=$nnint54_v10 ;;
+        BASE16) nnint54_body_value=$nnint54_v16 ;;
+        BASE8OR10) nnint54_body_value="$nnint54_v8|$nnint54_v10" ;;
+        BASE8OR16) nnint54_body_value="$nnint54_v8|$nnint54_v16" ;;
+        BASE10OR16) nnint54_body_value="$nnint54_v10|$nnint54_v16" ;;
+        '') nnint54_body_value="$nnint54_v8|$nnint54_v10|$nnint54_v16" ;;
+      esac
+    }
+
+    nnint54_check_defs() {
+      for nnint54_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+        case "$nnint54_variant" in
+          '') nnint54_suffix= ;;
+          *) nnint54_suffix="_$nnint54_variant" ;;
+        esac
+        nnint54_body_for "$nnint54_variant"
+        eval "nnint54_full=\${SX_NUM_ERE_FULL_NNINT54${nnint54_suffix}}"
+        eval "nnint54_part=\${SX_NUM_ERE_PART_NNINT54${nnint54_suffix}}"
+        [ "$nnint54_full" = "^(${nnint54_body_value})$" ] || return 1
+        [ "$nnint54_part" = "(${nnint54_body_value})" ] || return 1
+        sx_var_is_ro "SX_NUM_ERE_FULL_NNINT54${nnint54_suffix}" || return 1
+        sx_var_is_ro "SX_NUM_ERE_PART_NNINT54${nnint54_suffix}" || return 1
+        if printf '%s\n' '' | grep -E "$nnint54_full" >/dev/null; then return 1; fi
+        if printf '%s\n' '' | grep -E "$nnint54_part" >/dev/null; then return 1; fi
+      done
+    }
+
+    nnint54_match_list() {
+      eval "nnint54_const=\${$1}"
+      for nnint54_arg in $2; do
+        printf '%s\n' "$nnint54_arg" | grep -E "$nnint54_const" >/dev/null || return 1
+      done
+    }
+
+    nnint54_reject_list() {
+      eval "nnint54_const=\${$1}"
+      for nnint54_arg in $2; do
+        if printf '%s\n' "$nnint54_arg" | grep -E "$nnint54_const" >/dev/null; then return 1; fi
+      done
+    }
+
+    It 'PINT54 定数にゼロ枝を追加し読み取り専用であること'
+      When call nnint54_check_defs
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NNINT54_BASE8 '00 +00 -00 01 +01 0377777777777777777 +0377777777777777777' '0 1 +1 -1 -01 0400000000000000000 ++01 --01 -0377777777777777777'
+        SX_NUM_ERE_FULL_NNINT54_BASE10 '0 +0 -0 1 +1 9007199254740991 +9007199254740991' '01 +01 -1 -9007199254740991 9007199254740992 +9007199254740992 ++0 --0 0x1'
+        SX_NUM_ERE_FULL_NNINT54_BASE16 '0x0 +0x0 -0x0 0x1 +0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF' '0 1 -1 -0x1 0x00 0x20000000000000 +0x20000000000000 ++0x0 --0x0 0xG'
+        SX_NUM_ERE_FULL_NNINT54_BASE8OR10 '00 +00 -00 01 +01 0377777777777777777 +0377777777777777777 0 +0 -0 1 +1 9007199254740991 +9007199254740991' '0x0 0x1 -1 -01 0400000000000000000 -0x0 9007199254740992 +9007199254740992 ++0 --0'
+        SX_NUM_ERE_FULL_NNINT54_BASE8OR16 '00 +00 -00 01 +01 0377777777777777777 +0377777777777777777 0x0 +0x0 -0x0 0x1 +0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF' '0 +0 -0 1 +1 0x00 0x20000000000000 -0x1 0400000000000000000 -0377777777777777777 ++0 --0'
+        SX_NUM_ERE_FULL_NNINT54_BASE10OR16 '0 +0 -0 1 +1 9007199254740991 +9007199254740991 0x0 +0x0 -0x0 0x1 +0x1 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF' '00 -00 01 +01 -01 0x00 -0x1 0x20000000000000 0400000000000000000 -0377777777777777777 ++1 --1'
+        SX_NUM_ERE_FULL_NNINT54 '0 +0 -0 00 +00 -00 0x0 +0x0 -0x0 1 +1 01 +01 0x1 +0x1 9007199254740991 +9007199254740991 0377777777777777777 +0377777777777777777 0x1FFFFFFFFFFFFF +0x1FFFFFFFFFFFFF' '9007199254740992 +9007199254740992 0400000000000000000 0x20000000000000 -0400000000000000000 -0x20000000000000 -1 -01 -0x1 -0377777777777777777 0x00 ++0 --0'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call nnint54_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call nnint54_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NNINT54_BASE8 'a00z a+00z a-00z a01z a+01z a0377777777777777777z a+0377777777777777777z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT54_BASE10 'a0z a+0z a-0z a1z a+1z a9007199254740991z a+9007199254740991z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT54_BASE16 'a0x0z a+0x0z a-0x0z a0x1z a+0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT54_BASE8OR10 'a00z a+00z a-00z a01z a+01z a0377777777777777777z a+0377777777777777777z a0z a+0z a-0z a1z a+1z a9007199254740991z a+9007199254740991z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT54_BASE8OR16 'a00z a+00z a-00z a01z a+01z a0377777777777777777z a+0377777777777777777z a0x0z a+0x0z a-0x0z a0x1z a+0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT54_BASE10OR16 'a0z a+0z a-0z a1z a+1z a9007199254740991z a+9007199254740991z a0x0z a+0x0z a-0x0z a0x1z a+0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_NNINT54 'a00z a+00z a-00z a01z a+01z a0377777777777777777z a+0377777777777777777z a0z a+0z a-0z a1z a+1z a9007199254740991z a+9007199254740991z a0x0z a+0x0z a-0x0z a0x1z a+0x1z a0x1FFFFFFFFFFFFFz a+0x1FFFFFFFFFFFFFz' 'xyz G abz a+z a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call nnint54_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call nnint54_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  ere54min_bases_for() {
+    case "$1" in
+      BASE8) ere54min_bases='BASE8' ;;
+      BASE10) ere54min_bases='BASE10' ;;
+      BASE16) ere54min_bases='BASE16' ;;
+      BASE8OR10) ere54min_bases='BASE8 BASE10' ;;
+      BASE8OR16) ere54min_bases='BASE8 BASE16' ;;
+      BASE10OR16) ere54min_bases='BASE10 BASE16' ;;
+      '') ere54min_bases='BASE8 BASE10 BASE16' ;;
+    esac
+  }
+
+  ere54min_min_for() {
+    case "$1" in
+      BASE8) ere54min_min='-0400000000000000000' ;;
+      BASE10) ere54min_min='-9007199254740992' ;;
+      BASE16) ere54min_min='-0[Xx]20000000000000' ;;
+    esac
+  }
+
+  ere54min_expected_body() {
+    ere54min_bases_for "$2"
+    ere54min_expected=
+    for ere54min_base in $ere54min_bases; do
+      ere54min_min_for "$ere54min_base"
+      eval "ere54min_sym_full=\${SX_NUM_ERE_FULL_${1}_${ere54min_base}}"
+      ere54min_sym_body=${ere54min_sym_full#??}
+      ere54min_sym_body=${ere54min_sym_body%??}
+      if [ -n "$ere54min_expected" ]; then ere54min_expected="${ere54min_expected}|"; fi
+      ere54min_expected="${ere54min_expected}${ere54min_min}|${ere54min_sym_body}"
+    done
+  }
+
+  ere54min_check_defs() {
+    for ere54min_variant in BASE8 BASE10 BASE16 BASE8OR10 BASE8OR16 BASE10OR16 ''; do
+      case "$ere54min_variant" in
+        '') ere54min_suffix= ;;
+        *) ere54min_suffix="_$ere54min_variant" ;;
+      esac
+      ere54min_expected_body "$2" "$ere54min_variant"
+      eval "ere54min_full=\${SX_NUM_ERE_FULL_${1}${ere54min_suffix}}"
+      eval "ere54min_part=\${SX_NUM_ERE_PART_${1}${ere54min_suffix}}"
+      [ "$ere54min_full" = "^(${ere54min_expected})$" ] || return 1
+      [ "$ere54min_part" = "(${ere54min_expected})" ] || return 1
+      sx_var_is_ro "SX_NUM_ERE_FULL_${1}${ere54min_suffix}" || return 1
+      sx_var_is_ro "SX_NUM_ERE_PART_${1}${ere54min_suffix}" || return 1
+      if printf '%s\n' '' | grep -E "$ere54min_full" >/dev/null; then return 1; fi
+      if printf '%s\n' '' | grep -E "$ere54min_part" >/dev/null; then return 1; fi
+    done
+  }
+
+  ere54min_match_list() {
+    eval "ere54min_const=\${$1}"
+    for ere54min_arg in $2; do
+      printf '%s\n' "$ere54min_arg" | grep -E "$ere54min_const" >/dev/null || return 1
+    done
+  }
+
+  ere54min_reject_list() {
+    eval "ere54min_const=\${$1}"
+    for ere54min_arg in $2; do
+      if printf '%s\n' "$ere54min_arg" | grep -E "$ere54min_const" >/dev/null; then return 1; fi
+    done
+  }
+
+  Describe 'INT54 POSIX ERE 定数'
+    It '54 ビット最小値を含み読み取り専用であること'
+      When call ere54min_check_defs INT54 INT54SYM
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_INT54_BASE8 '-0400000000000000000 -01 -0377777777777777777 +01 00 +00 -00 0377777777777777777' '0 000 08 0400000000000000000 +0400000000000000000 -0010000000000000000 0400000000000000001 -0400000000000000001 9007199254740991 0x1 ++01 --01'
+        SX_NUM_ERE_FULL_INT54_BASE10 '-9007199254740992 -1 -9007199254740991 0 +0 1 +1 9007199254740991' '-9007199254740993 +9007199254740992 9007199254740992 00 01 -01 ++1 --1 0x1'
+        SX_NUM_ERE_FULL_INT54_BASE16 '-0x20000000000000 -0X20000000000000 -0x1 -0X1FFFFFFFFFFFFF 0x0 +0x0 -0x0 0x1 +0x1FFFFFFFFFFFFF -0x1FFFFFFFFFFFFF' '-0x20000000000001 +0x20000000000000 0x20000000000000 0x00 1 -0x00 0xG ++0x1 --0x1'
+        SX_NUM_ERE_FULL_INT54_BASE8OR10 '-0400000000000000000 -01 0377777777777777777 -9007199254740992 -1 9007199254740991 0 +0 00' '-0x20000000000000 0x1 -0400000000000000001 +0400000000000000000 -9007199254740993 +9007199254740992 000'
+        SX_NUM_ERE_FULL_INT54_BASE8OR16 '-0400000000000000000 -01 0377777777777777777 -0x20000000000000 -0X20000000000000 -0x1 0x1FFFFFFFFFFFFF 0x0' '-0400000000000000001 -0x20000000000001 0x20000000000000 1 -9007199254740992 08 0x00'
+        SX_NUM_ERE_FULL_INT54_BASE10OR16 '-9007199254740992 -1 9007199254740991 -0x20000000000000 -0X20000000000000 -0x1 0x1FFFFFFFFFFFFF 0' '-0400000000000000000 01 0377777777777777777 -9007199254740993 -0x20000000000001 +0x20000000000000 0x00 0xG'
+        SX_NUM_ERE_FULL_INT54 '-0400000000000000000 -01 0377777777777777777 -9007199254740992 -1 9007199254740991 -0x20000000000000 -0X20000000000000 -0x1 0x1FFFFFFFFFFFFF 0 00 0x0' '-0400000000000000001 -9007199254740993 -0x20000000000001 +0400000000000000000 +9007199254740992 +0x20000000000000 0400000000000000000 0x20000000000000 9007199254740992 ++1 --1 000 08 0x00'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call ere54min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call ere54min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_INT54_BASE8 'a-0400000000000000000z a-01z a-0377777777777777777z a+01z a0377777777777777777z a00z' 'xyz G a08z a0x0z a-z'
+        SX_NUM_ERE_PART_INT54_BASE10 'a-9007199254740992z a-1z a-9007199254740991z a+1z a9007199254740991z a0z' 'xyz G a-z'
+        SX_NUM_ERE_PART_INT54_BASE16 'a-0x20000000000000z a-0X20000000000000z a-0x1z a0x1FFFFFFFFFFFFFz a0x0z' 'a0xz a0xGz xyz'
+        SX_NUM_ERE_PART_INT54_BASE8OR10 'a-0400000000000000000z a-01z a-0377777777777777777z a-9007199254740992z a-1z a-9007199254740991z a+1z a0z a00z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_INT54_BASE8OR16 'a-0400000000000000000z a-01z a0377777777777777777z a-0x20000000000000z a-0x1z a0x1FFFFFFFFFFFFFz a0x0z' 'xyz G a08z a0xz a0xGz a-z'
+        SX_NUM_ERE_PART_INT54_BASE10OR16 'a-9007199254740992z a-1z a9007199254740991z a-0x20000000000000z a-0x1z a0x1FFFFFFFFFFFFFz a0z' 'xyz G abz a+z a-z'
+        SX_NUM_ERE_PART_INT54 'a-0400000000000000000z a-01z a0377777777777777777z a-9007199254740992z a-1z a9007199254740991z a-0x20000000000000z a-0x1z a0x1FFFFFFFFFFFFFz a0z a00z a0x0z' 'xyz G abz a+z a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call ere54min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call ere54min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NINT54 POSIX ERE 定数'
+    It '54 ビット最小値を含み読み取り専用であること'
+      When call ere54min_check_defs NINT54 NINT54SYM
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NINT54_BASE8 '-0400000000000000000 -01 -0377777777777777777' '0 1 -0 -00 -0400000000000000001 -0010000000000000000 0377777777777777777 +01 --01 0x1'
+        SX_NUM_ERE_FULL_NINT54_BASE10 '-9007199254740992 -1 -9007199254740991' '0 1 -0 -01 -9007199254740993 -0400000000000000000 0377777777777777777 +1 --1 0x1'
+        SX_NUM_ERE_FULL_NINT54_BASE16 '-0x20000000000000 -0X20000000000000 -0x1 -0x1FFFFFFFFFFFFF -0X1FFFFFFFFFFFFF' '0x0 0x1 -0 -0x0 -0x00 -0x20000000000001 -9007199254740992 1 --0x1'
+        SX_NUM_ERE_FULL_NINT54_BASE8OR10 '-0400000000000000000 -01 -0377777777777777777 -9007199254740992 -1 -9007199254740991' '0 1 -0 -00 -0400000000000000001 -9007199254740993 -0x20000000000000 0377777777777777777 0x1 +01 --1'
+        SX_NUM_ERE_FULL_NINT54_BASE8OR16 '-0400000000000000000 -01 -0377777777777777777 -0x20000000000000 -0X20000000000000 -0x1 -0x1FFFFFFFFFFFFF' '0 1 -0 -00 -0x0 -0400000000000000001 -0x20000000000001 -9007199254740992 0377777777777777777 0x1 +01 --0x1'
+        SX_NUM_ERE_FULL_NINT54_BASE10OR16 '-9007199254740992 -1 -9007199254740991 -0x20000000000000 -0X20000000000000 -0x1 -0x1FFFFFFFFFFFFF' '0 1 -0 -01 -0x0 -9007199254740993 -0x20000000000001 -0400000000000000000 0377777777777777777 0x1 +1 --0x1'
+        SX_NUM_ERE_FULL_NINT54 '-0400000000000000000 -01 -0377777777777777777 -9007199254740992 -1 -9007199254740991 -0x20000000000000 -0X20000000000000 -0x1 -0x1FFFFFFFFFFFFF' '0 1 -0 -00 -9007199254740993 -0400000000000000001 -0x20000000000001 0377777777777777777 0x1 +1 --1'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call ere54min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call ere54min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NINT54_BASE8 'a-0400000000000000000z a-01z a-0377777777777777777z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT54_BASE10 'a-9007199254740992z a-1z a-9007199254740991z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT54_BASE16 'a-0x20000000000000z a-0X20000000000000z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT54_BASE8OR10 'a-0400000000000000000z a-01z a-0377777777777777777z a-9007199254740992z a-1z a-9007199254740991z' 'xyz G a0z a0xz a0x0z a-0z a-z'
+        SX_NUM_ERE_PART_NINT54_BASE8OR16 'a-0400000000000000000z a-01z a-0377777777777777777z a-0x20000000000000z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT54_BASE10OR16 'a-9007199254740992z a-1z a-9007199254740991z a-0x20000000000000z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+        SX_NUM_ERE_PART_NINT54 'a-0400000000000000000z a-01z a-0377777777777777777z a-9007199254740992z a-1z a-9007199254740991z a-0x20000000000000z a-0x1z a-0x1FFFFFFFFFFFFFz' 'xyz G a0z a0xz a0xGz a0x0z a-0xz a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call ere54min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call ere54min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NZINT54 POSIX ERE 定数'
+    It '54 ビット最小値を含み読み取り専用であること'
+      When call ere54min_check_defs NZINT54 NZINT54SYM
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NZINT54_BASE8 '-0400000000000000000 -01 -0377777777777777777 +01 0377777777777777777' '0 00 +00 -00 000 08 -0400000000000000001 +0400000000000000000 -0010000000000000000 0x1'
+        SX_NUM_ERE_FULL_NZINT54_BASE10 '-9007199254740992 -1 -9007199254740991 +1 9007199254740991' '0 +0 -0 00 01 -01 -9007199254740993 +9007199254740992 0x1'
+        SX_NUM_ERE_FULL_NZINT54_BASE16 '-0x20000000000000 -0X20000000000000 -0x1 0x1 +0x1 -0x1FFFFFFFFFFFFF 0x1FFFFFFFFFFFFF' '0x0 +0x0 -0x0 0x00 -0x20000000000001 +0x20000000000000 0xG'
+        SX_NUM_ERE_FULL_NZINT54_BASE8OR10 '-0400000000000000000 -01 0377777777777777777 -9007199254740992 -1 9007199254740991 +1' '0 00 +00 -00 -0400000000000000001 -9007199254740993 -0x20000000000000 0x1'
+        SX_NUM_ERE_FULL_NZINT54_BASE8OR16 '-0400000000000000000 -01 0377777777777777777 -0x20000000000000 -0X20000000000000 -0x1 0x1 0x1FFFFFFFFFFFFF' '0 00 -00 -0400000000000000001 -0x20000000000001 -9007199254740992 1 0x00 0x0'
+        SX_NUM_ERE_FULL_NZINT54_BASE10OR16 '-9007199254740992 -1 9007199254740991 +1 -0x20000000000000 -0x1 0x1 0x1FFFFFFFFFFFFF' '0 +0 -0 01 -01 -9007199254740993 -0x20000000000001 0377777777777777777 0x0 0x00'
+        SX_NUM_ERE_FULL_NZINT54 '-0400000000000000000 -01 0377777777777777777 -9007199254740992 -1 9007199254740991 -0x20000000000000 -0X20000000000000 -0x1 0x1 0x1FFFFFFFFFFFFF' '0 +0 -0 00 +00 -00 0x0 +0x0 -0x0 -0400000000000000001 -9007199254740993 -0x20000000000001 +0400000000000000000 +9007199254740992 0x20000000000000 0x00'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call ere54min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call ere54min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NZINT54_BASE8 'a-0400000000000000000z a-01z a-0377777777777777777z a+01z a0377777777777777777z' 'xyz G a0z a00z a08z a0x0z a-z'
+        SX_NUM_ERE_PART_NZINT54_BASE10 'a-9007199254740992z a-1z a-9007199254740991z a1z a9007199254740991z' 'xyz G a0z a+0z a-0z a-z'
+        SX_NUM_ERE_PART_NZINT54_BASE16 'a-0x20000000000000z a-0x1z a0x1z a0x1FFFFFFFFFFFFFz' 'a0xz a0xGz a0x0z a-0x0z xyz'
+        SX_NUM_ERE_PART_NZINT54_BASE8OR10 'a-0400000000000000000z a-01z a-0377777777777777777z a+01z a-9007199254740992z a-1z a-9007199254740991z a1z' 'xyz G a0z a00z a-z'
+        SX_NUM_ERE_PART_NZINT54_BASE8OR16 'a-0400000000000000000z a-01z a-0377777777777777777z a-0x20000000000000z a-0x1z a0x1z a0x1FFFFFFFFFFFFFz' 'xyz G a0z a00z a08z a0xz a0xGz a-z'
+        SX_NUM_ERE_PART_NZINT54_BASE10OR16 'a-9007199254740992z a-1z a-9007199254740991z a1z a-0x20000000000000z a-0x1z a0x1z a0x1FFFFFFFFFFFFFz' 'xyz G a0z a+0z a-0z a0xz a0xGz a-z'
+        SX_NUM_ERE_PART_NZINT54 'a-0400000000000000000z a-01z a-0377777777777777777z a+01z a-9007199254740992z a-1z a-9007199254740991z a1z a-0x20000000000000z a-0x1z a0x1z a0x1FFFFFFFFFFFFFz' 'xyz G a0z a00z a+0z a0xz a0xGz a-z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call ere54min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call ere54min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+  End
+
+  Describe 'NPINT54 POSIX ERE 定数'
+    It '54 ビット最小値を含み読み取り専用であること'
+      When call ere54min_check_defs NPINT54 NPINT54SYM
+      The status should be success
+    End
+
+    Describe 'FULL'
+      Parameters
+        SX_NUM_ERE_FULL_NPINT54_BASE8 '-0400000000000000000 -01 -0377777777777777777 00 +00 -00' '0 01 +01 1 +1 -0400000000000000001 +0400000000000000000 -0010000000000000000 08 0x1 ++00 --00'
+        SX_NUM_ERE_FULL_NPINT54_BASE10 '-9007199254740992 -1 -9007199254740991 0 +0 -0' '1 +1 -9007199254740993 -0400000000000000000 00 01 -01 0x1 ++0 --0'
+        SX_NUM_ERE_FULL_NPINT54_BASE16 '-0x20000000000000 -0X20000000000000 -0x1 -0x1FFFFFFFFFFFFF 0x0 +0x0 -0x0 -0X1FFFFFFFFFFFFF' '0 1 +1 -0x00 0x00 0x1 +0x1 -0x20000000000001 -9007199254740992 0xG'
+        SX_NUM_ERE_FULL_NPINT54_BASE8OR10 '-0400000000000000000 -01 -0377777777777777777 00 +00 -00 -9007199254740992 -1 -9007199254740991 0 +0 -0' '1 +1 -0400000000000000001 -9007199254740993 -0x20000000000000 0x1 01'
+        SX_NUM_ERE_FULL_NPINT54_BASE8OR16 '-0400000000000000000 -01 -0377777777777777777 00 +00 -00 -0x20000000000000 -0X20000000000000 -0x1 0x0' '1 +1 -0400000000000000001 -0x20000000000001 -9007199254740992 0x1 0377777777777777777 01'
+        SX_NUM_ERE_FULL_NPINT54_BASE10OR16 '-9007199254740992 -1 -9007199254740991 0 +0 -0 -0x20000000000000 -0X20000000000000 -0x1 0x0' '1 +1 -9007199254740993 -0x20000000000001 -0400000000000000000 0x1 0377777777777777777 01'
+        SX_NUM_ERE_FULL_NPINT54 '-0400000000000000000 -0377777777777777777 -9007199254740992 -9007199254740991 -0x20000000000000 -0x1FFFFFFFFFFFFF -1 0 00 0x0' '1 +1 -0400000000000000001 -9007199254740993 -0x20000000000001 0x20000000000000 0400000000000000000 9007199254740992 0x1 01 ++0 --0'
+      End
+
+      It '範囲内の表記に一致すること'
+        When call ere54min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '範囲外または形式不正の表記に一致しないこと'
+        When call ere54min_reject_list "$1" "$3"
+        The status should be success
+      End
+    End
+
+    Describe 'PART'
+      Parameters
+        SX_NUM_ERE_PART_NPINT54_BASE8 'a-0400000000000000000z a-01z a-0377777777777777777z a00z a+00z a-00z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54_BASE10 'a-9007199254740992z a-1z a-0z a0z a+0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54_BASE16 'a-0x20000000000000z a-0x1z a0x0z a+0x0z a-0x0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54_BASE8OR10 'a-0400000000000000000z a-01z a00z a-9007199254740992z a-1z a0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54_BASE8OR16 'a-0400000000000000000z a-01z a00z a-0x20000000000000z a-0x1z a0x0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54_BASE10OR16 'a-9007199254740992z a-1z a0z a-0x20000000000000z a-0x1z a0x0z' 'xyz G abz a1z a+1z a-z a+z'
+        SX_NUM_ERE_PART_NPINT54 'a-0400000000000000000z a-01z a00z a-9007199254740992z a-1z a0z a-0x20000000000000z a-0x1z a0x0z' 'xyz G abz a1z a+1z a-z a+z'
+      End
+
+      It '有効な部分表現に一致すること'
+        When call ere54min_match_list "$1" "$2"
+        The status should be success
+      End
+
+      It '有効な部分表現を含まない文字列に一致しないこと'
+        When call ere54min_reject_list "$1" "$3"
         The status should be success
       End
     End
