@@ -21,8 +21,6 @@ __sx_num_is_uint24_base8or10_range() {
 	for Q_arg in "${@}"; do
 		M_RULE_CASE([|NUM_MAG24_BASE8OR10|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
 
-		unset CLEANUP
-		return 1
 	done
 
 	unset CLEANUP
