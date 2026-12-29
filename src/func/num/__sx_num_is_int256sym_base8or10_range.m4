@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_uint255_base8or10_range|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_int256sym_base8or10_range - すべての引数が 256 ビット符号付き整数の対称範囲（-57896044618658097711785492504343953926634992332820282019728792003956564819967..57896044618658097711785492504343953926634992332820282019728792003956564819967）であるか確認する（基数 8or10 / 範囲検査 / 内部用）
@@ -20,6 +20,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_int256sym_base8or10_range() {
+	case "${*}" in *[+-]*) ;; *)
+		__sx_num_is_uint255_base8or10_range "${@}"
+		return
+	esac
+
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 

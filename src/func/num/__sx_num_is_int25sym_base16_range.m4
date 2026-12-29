@@ -29,8 +29,6 @@ __sx_num_is_int25sym_base16_range() {
 
 		M_RULE_CASE([|NUM_MAG24_BASE16|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
 
-		unset CLEANUP
-		return 1
 	done
 
 	unset CLEANUP
