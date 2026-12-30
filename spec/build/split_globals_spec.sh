@@ -43,7 +43,7 @@ Describe '大域変数の個別展開と初期化'
 
   Context '各数値派生値は対応する定数だけで初期化できる'
     Parameters:matrix
-      32 64 128 256
+      32 54 64 114 128 256
       WLEN QM ZR MAX MIN NMAX
     End
     It "$1 bit の $2 を単独で初期化できること"
@@ -130,7 +130,9 @@ Describe '大域変数の個別展開と初期化'
   Context '全体版の数値域の選択'
     Parameters
       32
+      54
       64
+      114
       128
       256
     End

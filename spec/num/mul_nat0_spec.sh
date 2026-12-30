@@ -3,6 +3,7 @@
 eval "$(shellspec - -c) exit 1"
 
 Describe 'sx_num_mul_nat0'
+  Include ./spec/support/run.sh
   sxtest_load ./build/modules/sx_num_mul_nat0.sh
 
   It '0を掛けると0になること'
@@ -168,6 +169,23 @@ Describe 'sx_num_mul_nat0'
   It '符号付き正数(+42)はエラーになること'
     When call sx_num_mul_nat0 result +42
     The status should equal 64
+  End
+
+  Context '54ビット設定'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MAX -- "sx_cfg_set NUM_RANGE=54"'
+    Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
+
+    It '54ビット最大値の乗算ができること'
+      When call sx_num_mul_nat0 result 9007199254740991 3
+      The status should be success
+      The variable result should equal "27021597764222973"
+    End
+
+    It '54ビット範囲内の大きな数の乗算ができること'
+      When call sx_num_mul_nat0 result 1234567890123456 1234567890
+      The status should be success
+      The variable result should equal "1524157875171466913427840"
+    End
   End
 
   Describe 'SX_CFG_NUM_RANGE invalid'

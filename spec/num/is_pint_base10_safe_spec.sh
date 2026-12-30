@@ -91,6 +91,32 @@ Describe 'sx_num_is_pint_base10_safe'
     End
   End
 
+  Context '54ビット設定'
+    Before 'sxtest_run SX_CFG_NUM_RANGE -- "sx_cfg_set NUM_RANGE=54"'
+    It '54ビットの最大値を受理すること'
+      When call sx_num_is_pint_base10_safe "9007199254740991"
+      The status should be success
+    End
+
+    It '54ビットの最大値+1を拒否すること'
+      When call sx_num_is_pint_base10_safe "9007199254740992"
+      The status should be failure
+    End
+  End
+
+  Context '114ビット設定'
+    Before 'sxtest_run SX_CFG_NUM_RANGE -- "sx_cfg_set NUM_RANGE=114"'
+    It '114ビットの最大値を受理すること'
+      When call sx_num_is_pint_base10_safe "10384593717069655257060992658440191"
+      The status should be success
+    End
+
+    It '114ビットの最大値+1を拒否すること'
+      When call sx_num_is_pint_base10_safe "10384593717069655257060992658440192"
+      The status should be failure
+    End
+  End
+
   Context '無効な設定（空または非数値）'
     Context '空の場合'
       Before 'SX_CFG_NUM_RANGE='

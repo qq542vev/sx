@@ -202,6 +202,32 @@ Describe 'sx_cfg_set()'
 		The variable SX_SYS_NUM_NMAX should equal "${SX_NUM_I256_NMAX}"
 	End
 
+	Context '54ビット・114ビットで数値派生値も更新すること'
+		Parameters
+			54
+			114
+		End
+
+		It "NUM_RANGE=$1 で数値派生値も更新すること"
+			load_subject sx_cfg_set
+			eval "expected_wlen=\${SX_NUM_I${1}_WLEN}
+			expected_qm=\${SX_NUM_I${1}_QM}
+			expected_zr=\${SX_NUM_I${1}_ZR}
+			expected_max=\${SX_NUM_I${1}_MAX}
+			expected_min=\${SX_NUM_I${1}_MIN}
+			expected_nmax=\${SX_NUM_I${1}_NMAX}"
+			When call sx_cfg_set "NUM_RANGE=$1"
+			The status should be success
+			The variable SX_CFG_NUM_RANGE should equal "$1"
+			The variable SX_SYS_NUM_WLEN should equal "${expected_wlen}"
+			The variable SX_SYS_NUM_QM should equal "${expected_qm}"
+			The variable SX_SYS_NUM_ZR should equal "${expected_zr}"
+			The variable SX_SYS_NUM_MAX should equal "${expected_max}"
+			The variable SX_SYS_NUM_MIN should equal "${expected_min}"
+			The variable SX_SYS_NUM_NMAX should equal "${expected_nmax}"
+		End
+	End
+
 	It '値をデフォルトにリセットできること'
 		load_subject sx_cfg_set
 		SX_CFG_NUM_RANGE=64

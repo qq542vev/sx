@@ -10,6 +10,13 @@ Describe 'make による全体版・部分版の生成'
   BeforeEach build_prepare_project
   AfterEach build_cleanup
 
+  explicit_symbols_too_long() {
+    project=${SXTEST_BUILD_DIR:-$PWD}
+    symbols=$(awk -F '[|]' '/^M_UNIT\(/ { printf "%s%s", sep, $2; sep=" " } END { print "" }' \
+      "$project/src/const.m4" "$project/src/var.m4" "$project/src/func.m4") || return 1
+    [ "${#symbols}" -ge 100000 ]
+  }
+
   It 'bundle で指定した機能だけを生成すること'
     build_bundle SYMBOLS=sx_uri_enc OUT=selected.sh
     function_names=$(build_function_names "$SXTEST_BUILD_DIR/selected.sh")
@@ -60,7 +67,9 @@ Describe 'make による全体版・部分版の生成'
   Context '数値の最大値だけを選択した生成物'
     Parameters
       32
+      54
       64
+      114
       128
       256
     End
@@ -70,7 +79,9 @@ Describe 'make による全体版・部分版の生成'
       When run build_probe '
         case $SX_CFG_NUM_RANGE in
           32) expected=$SX_NUM_I32_MAX;;
+          54) expected=$SX_NUM_I54_MAX;;
           64) expected=$SX_NUM_I64_MAX;;
+          114) expected=$SX_NUM_I114_MAX;;
           128) expected=$SX_NUM_I128_MAX;;
           256) expected=$SX_NUM_I256_MAX;;
         esac
@@ -84,13 +95,17 @@ Describe 'make による全体版・部分版の生成'
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I64_MIN='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I128_MIN='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I256_MIN='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I54_MIN='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I114_MIN='
     End
   End
 
   Context '数値の -MAX だけを選択した生成物'
     Parameters
       32
+      54
       64
+      114
       128
       256
     End
@@ -100,7 +115,9 @@ Describe 'make による全体版・部分版の生成'
       When run build_probe '
         case $SX_CFG_NUM_RANGE in
           32) expected=$SX_NUM_I32_NMAX;;
+          54) expected=$SX_NUM_I54_NMAX;;
           64) expected=$SX_NUM_I64_NMAX;;
+          114) expected=$SX_NUM_I114_NMAX;;
           128) expected=$SX_NUM_I128_NMAX;;
           256) expected=$SX_NUM_I256_NMAX;;
         esac
@@ -119,6 +136,10 @@ Describe 'make による全体版・部分版の生成'
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I64_MIN='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I128_MIN='
       The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I256_MIN='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I54_MAX='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I114_MAX='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I54_MIN='
+      The contents of file "$SXTEST_BUILD_DIR/selected.sh" should not include 'SX_NUM_I114_MIN='
     End
   End
 
@@ -126,7 +147,6 @@ Describe 'make による全体版・部分版の生成'
     Parameters
       未指定
       空文字列
-      全単位を明示
     End
 
     It "$1 で同じ全体版を生成すること"
@@ -134,9 +154,21 @@ Describe 'make による全体版・部分版の生成'
       case "$1" in
         未指定) set --;;
         空文字列) set -- 'SYMBOLS=';;
-        全単位を明示) set -- "SYMBOLS=$(build_symbols)";;
       esac
       build_bundle "$@" > "$SXTEST_BUILD_DIR/actual.sh"
+      When run cmp "$SXTEST_BUILD_DIR/expected.sh" "$SXTEST_BUILD_DIR/actual.sh"
+      The status should be success
+      The stdout should equal ''
+      The stderr should equal ''
+    End
+  End
+
+  Context '全単位を明示した生成と全体生成の一致'
+    Skip if 'SYMBOLS が OS の引数長上限を超えるため' explicit_symbols_too_long
+
+    It '全単位を明示して同じ全体版を生成すること'
+      build_bundle OUT=expected.sh
+      build_bundle "SYMBOLS=$(build_symbols)" > "$SXTEST_BUILD_DIR/actual.sh"
       When run cmp "$SXTEST_BUILD_DIR/expected.sh" "$SXTEST_BUILD_DIR/actual.sh"
       The status should be success
       The stdout should equal ''

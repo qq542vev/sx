@@ -96,6 +96,32 @@ Describe 'sx_num_is_nint_base8_safe'
     End
   End
 
+  Context '54ビット設定'
+    Before 'sxtest_run SX_CFG_NUM_RANGE -- "sx_cfg_set NUM_RANGE=54"'
+    It '54ビットの対称範囲内の負の最大値を受理すること'
+      When call sx_num_is_nint_base8_safe "-0377777777777777777"
+      The status should be success
+    End
+
+    It '54ビットの最小値を拒否すること'
+      When call sx_num_is_nint_base8_safe "-0400000000000000000"
+      The status should be failure
+    End
+  End
+
+  Context '114ビット設定'
+    Before 'sxtest_run SX_CFG_NUM_RANGE -- "sx_cfg_set NUM_RANGE=114"'
+    It '114ビットの対称範囲内の負の最大値を受理すること'
+      When call sx_num_is_nint_base8_safe "-037777777777777777777777777777777777777"
+      The status should be success
+    End
+
+    It '114ビットの最小値を拒否すること'
+      When call sx_num_is_nint_base8_safe "-040000000000000000000000000000000000000"
+      The status should be failure
+    End
+  End
+
   Context '無効な設定（空または非数値）'
     Context '空の場合'
       Before 'SX_CFG_NUM_RANGE='

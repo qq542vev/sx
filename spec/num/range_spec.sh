@@ -227,4 +227,23 @@ Describe 'sx_num_range'
       The variable r should equal "5 -9223372036854775803"
     End
   End
+
+  Context '54ビット設定'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR SX_SYS_NUM_MIN -- "sx_cfg_set NUM_RANGE=54"'
+    Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
+
+    It '54ビット最大値付近の範囲を取得すること'
+      When call sx_num_range "i:j:" "9007199254740989:9007199254740991:1"
+      The status should be success
+      The variable i should equal "9007199254740989"
+      The variable j should equal "9007199254740990"
+    End
+
+    It '54ビット対称範囲下限付近の範囲を取得すること'
+      When call sx_num_range "i:j:" "-9007199254740991:-9007199254740989:1"
+      The status should be success
+      The variable i should equal "-9007199254740991"
+      The variable j should equal "-9007199254740990"
+    End
+  End
 End

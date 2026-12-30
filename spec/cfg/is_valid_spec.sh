@@ -13,12 +13,14 @@ Describe 'sx_cfg_is_valid()'
 	Context '生成されたパターンによる設定値の検査'
 		Parameters
 			'NUM_RANGE=32' 0
+			'NUM_RANGE=54' 0
 			'NUM_RANGE=64' 0
+			'NUM_RANGE=114' 0
 			'NUM_RANGE=128' 0
 			'NUM_RANGE=256' 0
 			'NUM_RANGE=064' 1
 			'NUM_RANGE=64x' 1
-			'NUM_RANGE=32|64|128' 1
+			'NUM_RANGE=32|54|64|114|128|256' 1
 			'SKIP_CHK=0' 0
 			'SKIP_CHK=1' 0
 			'SKIP_CHK=01' 1

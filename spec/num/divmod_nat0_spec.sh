@@ -138,6 +138,25 @@ Describe 'sx_num_divmod_nat0'
     End
   End
 
+  Context '54ビット設定'
+    Before 'sxtest_run SX_CFG_NUM_RANGE SX_SYS_NUM_WLEN SX_SYS_NUM_QM SX_SYS_NUM_ZR -- "sx_cfg_set NUM_RANGE=54"'
+    Skip if 'ホストの算術展開が64bit未満のため' arith_lt64
+
+    It '54ビット最大値の除算ができること'
+      When call sx_num_divmod_nat0 "q:r:" 9007199254740991 3
+      The status should be success
+      The variable q should equal "3002399751580330"
+      The variable r should equal "1"
+    End
+
+    It '54ビット最大値付近の多倍長除算ができること'
+      When call sx_num_divmod_nat0 "q:r:" 9007199254740989 1000000
+      The status should be success
+      The variable q should equal "9007199254"
+      The variable r should equal "740989"
+    End
+  End
+
   It 'ゼロ除算でエラー(64)になること'
     When call sx_num_divmod_nat0 "q:r:" 100 0
     The status should equal 64

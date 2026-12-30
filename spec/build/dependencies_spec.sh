@@ -18,11 +18,15 @@ Describe '数値範囲に基づく動的関数参照'
     build_prepare_fixture
     cp tools/check-dependencies.py tools/dependency_headers.py "$SXTEST_BUILD_DIR/tools/"
     build_add_unit func __sx_num_is_nint32sym_base10 '' '__sx_num_is_nint32sym_base10() { :; }'
+    build_add_unit func __sx_num_is_nint54sym_base10 '' '__sx_num_is_nint54sym_base10() { :; }'
     build_add_unit func __sx_num_is_nint64sym_base10 '' '__sx_num_is_nint64sym_base10() { :; }'
+    build_add_unit func __sx_num_is_nint114sym_base10 '' '__sx_num_is_nint114sym_base10() { :; }'
     build_add_unit func __sx_num_is_nint128sym_base10 '' '__sx_num_is_nint128sym_base10() { :; }'
     build_add_unit func __sx_num_is_nint256sym_base10 '' '__sx_num_is_nint256sym_base10() { :; }'
     build_add_unit func __sx_num_is_int32_range '' '__sx_num_is_int32_range() { :; }'
+    build_add_unit func __sx_num_is_int54_range '' '__sx_num_is_int54_range() { :; }'
     build_add_unit func __sx_num_is_int64_range '' '__sx_num_is_int64_range() { :; }'
+    build_add_unit func __sx_num_is_int114_range '' '__sx_num_is_int114_range() { :; }'
     build_add_unit func __sx_num_is_int128_range '' '__sx_num_is_int128_range() { :; }'
     build_add_unit func __sx_num_is_int256_range '' '__sx_num_is_int256_range() { :; }'
   }
@@ -31,7 +35,7 @@ Describe '数値範囲に基づく動的関数参照'
   AfterEach build_cleanup
 
   It '数値範囲から組み立てた関数名を幅別の依存として受理すること'
-    build_add_unit func __sx_probe '__sx_num_is_nint32sym_base10 __sx_num_is_nint64sym_base10 __sx_num_is_nint128sym_base10 __sx_num_is_nint256sym_base10' '__sx_probe() {
+    build_add_unit func __sx_probe '__sx_num_is_nint32sym_base10 __sx_num_is_nint54sym_base10 __sx_num_is_nint64sym_base10 __sx_num_is_nint114sym_base10 __sx_num_is_nint128sym_base10 __sx_num_is_nint256sym_base10' '__sx_probe() {
   "__sx_num_is_nint${SX_CFG_NUM_RANGE}sym_base10" "${@}" || return
 }'
     When run check_dependencies
@@ -41,7 +45,7 @@ Describe '数値範囲に基づく動的関数参照'
   End
 
   It '幅別候補が依存宣言から欠けた場合に検出すること'
-    build_add_unit func __sx_probe '__sx_num_is_nint32sym_base10 __sx_num_is_nint64sym_base10 __sx_num_is_nint128sym_base10' '__sx_probe() {
+    build_add_unit func __sx_probe '__sx_num_is_nint32sym_base10 __sx_num_is_nint54sym_base10 __sx_num_is_nint64sym_base10 __sx_num_is_nint114sym_base10 __sx_num_is_nint128sym_base10' '__sx_probe() {
   "__sx_num_is_nint${SX_CFG_NUM_RANGE}sym_base10" "${@}" || return
 }'
     When run check_dependencies
@@ -50,8 +54,28 @@ Describe '数値範囲に基づく動的関数参照'
     The stderr should include '依存宣言の不一致'
   End
 
+  It '54ビット候補が依存宣言から欠けた場合に検出すること'
+    build_add_unit func __sx_probe '__sx_num_is_nint32sym_base10 __sx_num_is_nint64sym_base10 __sx_num_is_nint114sym_base10 __sx_num_is_nint128sym_base10 __sx_num_is_nint256sym_base10' '__sx_probe() {
+  "__sx_num_is_nint${SX_CFG_NUM_RANGE}sym_base10" "${@}" || return
+}'
+    When run check_dependencies
+    The status should be failure
+    The stdout should include "不足=['__sx_num_is_nint54sym_base10']"
+    The stderr should include '依存宣言の不一致'
+  End
+
+  It '114ビット候補が依存宣言から欠けた場合に検出すること'
+    build_add_unit func __sx_probe '__sx_num_is_nint32sym_base10 __sx_num_is_nint54sym_base10 __sx_num_is_nint64sym_base10 __sx_num_is_nint128sym_base10 __sx_num_is_nint256sym_base10' '__sx_probe() {
+  "__sx_num_is_nint${SX_CFG_NUM_RANGE}sym_base10" "${@}" || return
+}'
+    When run check_dependencies
+    The status should be failure
+    The stdout should include "不足=['__sx_num_is_nint114sym_base10']"
+    The stderr should include '依存宣言の不一致'
+  End
+
   It '数値範囲から組み立てた _range 関数名を幅別の依存として受理すること'
-    build_add_unit func __sx_probe '__sx_num_is_int32_range __sx_num_is_int64_range __sx_num_is_int128_range __sx_num_is_int256_range' '__sx_probe() {
+    build_add_unit func __sx_probe '__sx_num_is_int32_range __sx_num_is_int54_range __sx_num_is_int64_range __sx_num_is_int114_range __sx_num_is_int128_range __sx_num_is_int256_range' '__sx_probe() {
   "__sx_num_is_int${SX_CFG_NUM_RANGE}_range" "${@}" || return
 }'
     When run check_dependencies
@@ -61,12 +85,32 @@ Describe '数値範囲に基づく動的関数参照'
   End
 
   It '_range 幅別候補が依存宣言から欠けた場合に検出すること'
-    build_add_unit func __sx_probe '__sx_num_is_int32_range __sx_num_is_int64_range __sx_num_is_int128_range' '__sx_probe() {
+    build_add_unit func __sx_probe '__sx_num_is_int32_range __sx_num_is_int54_range __sx_num_is_int64_range __sx_num_is_int114_range __sx_num_is_int128_range' '__sx_probe() {
   "__sx_num_is_int${SX_CFG_NUM_RANGE}_range" "${@}" || return
 }'
     When run check_dependencies
     The status should be failure
     The stdout should include "不足=['__sx_num_is_int256_range']"
+    The stderr should include '依存宣言の不一致'
+  End
+
+  It '54ビットの _range 候補が依存宣言から欠けた場合に検出すること'
+    build_add_unit func __sx_probe '__sx_num_is_int32_range __sx_num_is_int64_range __sx_num_is_int114_range __sx_num_is_int128_range __sx_num_is_int256_range' '__sx_probe() {
+  "__sx_num_is_int${SX_CFG_NUM_RANGE}_range" "${@}" || return
+}'
+    When run check_dependencies
+    The status should be failure
+    The stdout should include "不足=['__sx_num_is_int54_range']"
+    The stderr should include '依存宣言の不一致'
+  End
+
+  It '114ビットの _range 候補が依存宣言から欠けた場合に検出すること'
+    build_add_unit func __sx_probe '__sx_num_is_int32_range __sx_num_is_int54_range __sx_num_is_int64_range __sx_num_is_int128_range __sx_num_is_int256_range' '__sx_probe() {
+  "__sx_num_is_int${SX_CFG_NUM_RANGE}_range" "${@}" || return
+}'
+    When run check_dependencies
+    The status should be failure
+    The stdout should include "不足=['__sx_num_is_int114_range']"
     The stderr should include '依存宣言の不一致'
   End
 End
@@ -138,6 +182,46 @@ EOF
     The status should be success
     The stdout should include '依存宣言を照合しました'
     The stderr should equal ''
+  End
+
+  Context 'SX_NUM_I の数値範囲による動的定数'
+    prepare_numeric_constants() {
+      build_add_unit var SX_CFG_NUM_RANGE '' 'SX_CFG_NUM_RANGE=32'
+      for width in 32 54 64 114 128 256; do
+        build_add_unit const "SX_NUM_I${width}_WLEN" '' "readonly SX_NUM_I${width}_WLEN=${width}"
+      done
+    }
+    BeforeEach prepare_numeric_constants
+
+    It '全ビット幅の候補を依存として受理すること'
+      build_add_unit func __sx_probe 'SX_CFG_NUM_RANGE SX_NUM_I32_WLEN SX_NUM_I54_WLEN SX_NUM_I64_WLEN SX_NUM_I114_WLEN SX_NUM_I128_WLEN SX_NUM_I256_WLEN' '__sx_probe() {
+  eval "value=\${SX_NUM_I${SX_CFG_NUM_RANGE}_WLEN}"
+}'
+      When run check_dependencies
+      The status should be success
+      The stdout should include '依存宣言を照合しました'
+      The stderr should equal ''
+    End
+
+    It '54ビット候補が依存宣言から欠けた場合に検出すること'
+      build_add_unit func __sx_probe 'SX_CFG_NUM_RANGE SX_NUM_I32_WLEN SX_NUM_I64_WLEN SX_NUM_I114_WLEN SX_NUM_I128_WLEN SX_NUM_I256_WLEN' '__sx_probe() {
+  eval "value=\${SX_NUM_I${SX_CFG_NUM_RANGE}_WLEN}"
+}'
+      When run check_dependencies
+      The status should be failure
+      The stdout should include "不足=['SX_NUM_I54_WLEN']"
+      The stderr should include '依存宣言の不一致'
+    End
+
+    It '114ビット候補が依存宣言から欠けた場合に検出すること'
+      build_add_unit func __sx_probe 'SX_CFG_NUM_RANGE SX_NUM_I32_WLEN SX_NUM_I54_WLEN SX_NUM_I64_WLEN SX_NUM_I128_WLEN SX_NUM_I256_WLEN' '__sx_probe() {
+  eval "value=\${SX_NUM_I${SX_CFG_NUM_RANGE}_WLEN}"
+}'
+      When run check_dependencies
+      The status should be failure
+      The stdout should include "不足=['SX_NUM_I114_WLEN']"
+      The stderr should include '依存宣言の不一致'
+    End
   End
 End
 
