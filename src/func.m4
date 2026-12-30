@@ -212,6 +212,10 @@ M_UNIT([|sx_num_is_ufixed|], [|src/func/num/sx_num_is_ufixed.m4|])dnl
 M_UNIT([|__sx_num_is_ufixed|], [|src/func/num/__sx_num_is_ufixed.m4|])dnl
 M_UNIT([|sx_num_is_nzufixed|], [|src/func/num/sx_num_is_nzufixed.m4|])dnl
 M_UNIT([|__sx_num_is_nzufixed|], [|src/func/num/__sx_num_is_nzufixed.m4|])dnl
+M_UNIT([|sx_num_is_zufixed|], [|src/func/num/sx_num_is_zufixed.m4|])dnl
+M_UNIT([|__sx_num_is_zufixed|], [|src/func/num/__sx_num_is_zufixed.m4|])dnl
+M_UNIT([|sx_num_is_zfixed|], [|src/func/num/sx_num_is_zfixed.m4|])dnl
+M_UNIT([|__sx_num_is_zfixed|], [|src/func/num/__sx_num_is_zfixed.m4|])dnl
 M_UNIT([|sx_num_is_ufloat|], [|src/func/num/sx_num_is_ufloat.m4|])dnl
 M_UNIT([|__sx_num_is_ufloat|], [|src/func/num/__sx_num_is_ufloat.m4|])dnl
 M_UNIT([|sx_num_is_pfloat|], [|src/func/num/sx_num_is_pfloat.m4|])dnl
