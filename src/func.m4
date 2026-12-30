@@ -1128,6 +1128,12 @@ M_UNIT([|sx_num_is_zero_base10|], [|src/func/num/sx_num_is_zero_base10.m4|])dnl
 M_UNIT([|__sx_num_is_zero_base10|], [|src/func/num/__sx_num_is_zero_base10.m4|])dnl
 M_UNIT([|sx_num_is_zero_base16|], [|src/func/num/sx_num_is_zero_base16.m4|])dnl
 M_UNIT([|__sx_num_is_zero_base16|], [|src/func/num/__sx_num_is_zero_base16.m4|])dnl
+M_UNIT([|sx_num_is_zero_base8or10|], [|src/func/num/sx_num_is_zero_base8or10.m4|])dnl
+M_UNIT([|__sx_num_is_zero_base8or10|], [|src/func/num/__sx_num_is_zero_base8or10.m4|])dnl
+M_UNIT([|sx_num_is_zero_base8or16|], [|src/func/num/sx_num_is_zero_base8or16.m4|])dnl
+M_UNIT([|__sx_num_is_zero_base8or16|], [|src/func/num/__sx_num_is_zero_base8or16.m4|])dnl
+M_UNIT([|sx_num_is_zero_base10or16|], [|src/func/num/sx_num_is_zero_base10or16.m4|])dnl
+M_UNIT([|__sx_num_is_zero_base10or16|], [|src/func/num/__sx_num_is_zero_base10or16.m4|])dnl
 M_UNIT([|sx_num_is_nat1|], [|src/func/num/sx_num_is_nat1.m4|])dnl
 M_UNIT([|__sx_num_is_nat1|], [|src/func/num/__sx_num_is_nat1.m4|])dnl
 M_UNIT([|sx_num_is_nat1_base|], [|src/func/num/sx_num_is_nat1_base.m4|])dnl
