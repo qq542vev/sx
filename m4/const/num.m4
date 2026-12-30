@@ -138,8 +138,14 @@ M_RULE_DEF([|NUM_ZERO_BASE8|], [|a|], [|00|])dnl
 define([|M_NUM_CASE_ZERO_BASE8|], [|M_RULE_QUOTED([|NUM_ZERO_BASE8|], [|r|])|])dnl
 M_RULE_DEF([|NUM_ZERO_BASE10|], [|a|], [|0|])dnl
 define([|M_NUM_CASE_ZERO_BASE10|], [|M_RULE_QUOTED([|NUM_ZERO_BASE10|], [|r|])|])dnl
-M_RULE_DEF([|NUM_ZERO_BASE16|], [|a|], [|0x0|], [|a|], [|0X0|])dnl
+M_RULE_DEF([|NUM_ZERO_BASE16|], [|a|], [|0[Xx]0|])dnl
 define([|M_NUM_CASE_ZERO_BASE16|], [|M_RULE_QUOTED([|NUM_ZERO_BASE16|], [|r|])|])dnl
+M_RULE_DEF([|NUM_ZERO_BASE8OR10|], [|a|], [|00|], [|a|], [|0|])dnl
+define([|M_NUM_CASE_ZERO_BASE8OR10|], [|M_RULE_QUOTED([|NUM_ZERO_BASE8OR10|], [|r|])|])dnl
+M_RULE_DEF([|NUM_ZERO_BASE8OR16|], [|a|], [|00|], [|a|], [|0[Xx]0|])dnl
+define([|M_NUM_CASE_ZERO_BASE8OR16|], [|M_RULE_QUOTED([|NUM_ZERO_BASE8OR16|], [|r|])|])dnl
+M_RULE_DEF([|NUM_ZERO_BASE10OR16|], [|a|], [|0|], [|a|], [|0[Xx]0|])dnl
+define([|M_NUM_CASE_ZERO_BASE10OR16|], [|M_RULE_QUOTED([|NUM_ZERO_BASE10OR16|], [|r|])|])dnl
 
 M_RULE_DEF([|NUM_NAT1|], [|r|], [||], [|r|], [|[!M_STR_NZDIGIT()]|], [|r|], [|?[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!M_STR_NZOCT()Xx]*|], [|r|], [|?[!M_STR_DIGIT()][!M_STR_NZXDIGIT()]*|], [|r|], [|[!0]*[!M_STR_DIGIT()]*|], [|r|], [|*[!0]*[!M_STR_XDIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()][!Xx]*[!M_STR_OCT()]*|])dnl
 define([|M_NUM_CASE_NAT1|], [|M_RULE_QUOTED([|NUM_NAT1|], [|a|])|])dnl
