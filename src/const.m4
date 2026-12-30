@@ -611,6 +611,12 @@ M_UNIT([|SX_NUM_U32_MAX|], [|src/const/num/SX_NUM_U32_MAX.m4|])dnl
 M_UNIT([|SX_NUM_U32_WLEN|], [|src/const/num/SX_NUM_U32_WLEN.m4|])dnl
 M_UNIT([|SX_NUM_U32_QM|], [|src/const/num/SX_NUM_U32_QM.m4|])dnl
 M_UNIT([|SX_NUM_U32_ZR|], [|src/const/num/SX_NUM_U32_ZR.m4|])dnl
+M_UNIT([|SX_NUM_I54_MAX|], [|src/const/num/SX_NUM_I54_MAX.m4|])dnl
+M_UNIT([|SX_NUM_I54_MIN|], [|src/const/num/SX_NUM_I54_MIN.m4|])dnl
+M_UNIT([|SX_NUM_I54_NMAX|], [|src/const/num/SX_NUM_I54_NMAX.m4|])dnl
+M_UNIT([|SX_NUM_I54_WLEN|], [|src/const/num/SX_NUM_I54_WLEN.m4|])dnl
+M_UNIT([|SX_NUM_I54_QM|], [|src/const/num/SX_NUM_I54_QM.m4|])dnl
+M_UNIT([|SX_NUM_I54_ZR|], [|src/const/num/SX_NUM_I54_ZR.m4|])dnl
 M_UNIT([|SX_NUM_I64_MAX|], [|src/const/num/SX_NUM_I64_MAX.m4|])dnl
 M_UNIT([|SX_NUM_I64_MIN|], [|src/const/num/SX_NUM_I64_MIN.m4|])dnl
 M_UNIT([|SX_NUM_I64_NMAX|], [|src/const/num/SX_NUM_I64_NMAX.m4|])dnl
@@ -621,6 +627,12 @@ M_UNIT([|SX_NUM_U64_MAX|], [|src/const/num/SX_NUM_U64_MAX.m4|])dnl
 M_UNIT([|SX_NUM_U64_WLEN|], [|src/const/num/SX_NUM_U64_WLEN.m4|])dnl
 M_UNIT([|SX_NUM_U64_QM|], [|src/const/num/SX_NUM_U64_QM.m4|])dnl
 M_UNIT([|SX_NUM_U64_ZR|], [|src/const/num/SX_NUM_U64_ZR.m4|])dnl
+M_UNIT([|SX_NUM_I114_MAX|], [|src/const/num/SX_NUM_I114_MAX.m4|])dnl
+M_UNIT([|SX_NUM_I114_MIN|], [|src/const/num/SX_NUM_I114_MIN.m4|])dnl
+M_UNIT([|SX_NUM_I114_NMAX|], [|src/const/num/SX_NUM_I114_NMAX.m4|])dnl
+M_UNIT([|SX_NUM_I114_WLEN|], [|src/const/num/SX_NUM_I114_WLEN.m4|])dnl
+M_UNIT([|SX_NUM_I114_QM|], [|src/const/num/SX_NUM_I114_QM.m4|])dnl
+M_UNIT([|SX_NUM_I114_ZR|], [|src/const/num/SX_NUM_I114_ZR.m4|])dnl
 M_UNIT([|SX_NUM_I128_MAX|], [|src/const/num/SX_NUM_I128_MAX.m4|])dnl
 M_UNIT([|SX_NUM_I128_MIN|], [|src/const/num/SX_NUM_I128_MIN.m4|])dnl
 M_UNIT([|SX_NUM_I128_NMAX|], [|src/const/num/SX_NUM_I128_NMAX.m4|])dnl

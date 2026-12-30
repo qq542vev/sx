@@ -230,6 +230,18 @@ Describe 'm4 による定数値の生成と引用'
     The variable constant_value should equal '-170141183460469231731687303715884105728'
   End
 
+  It '54ビット整数定数を算術評価せずに置換できること'
+    When call expand_constant 'M_NUM_I54_MIN'
+    The status should be success
+    The variable constant_value should equal '-9007199254740992'
+  End
+
+  It '114ビット整数定数を算術評価せずに置換できること'
+    When call expand_constant 'M_NUM_I114_MIN'
+    The status should be success
+    The variable constant_value should equal '-10384593717069655257060992658440192'
+  End
+
   It '256ビット整数定数を算術評価せずに置換できること'
     When call expand_constant 'M_NUM_I256_MIN'
     The status should be success
@@ -375,6 +387,78 @@ M_CONST_ESC([|TEST_VALUE|])'
     When call load_declaration 'M_CONST([|NUM_I256_ZR|])'
     The status should be success
     The variable SX_NUM_I256_ZR should equal '0000000000000000000000000000000000000000000000000000000000000000000000000000'
+  End
+
+  It 'SX_NUM_I54_MAX を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I54_MAX|])'
+    The status should be success
+    The variable SX_NUM_I54_MAX should equal '9007199254740991'
+  End
+
+  It 'SX_NUM_I54_MIN を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I54_MIN|])'
+    The status should be success
+    The variable SX_NUM_I54_MIN should equal '-9007199254740992'
+  End
+
+  It 'SX_NUM_I54_NMAX を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I54_NMAX|])'
+    The status should be success
+    The variable SX_NUM_I54_NMAX should equal '-9007199254740991'
+  End
+
+  It 'SX_NUM_I54_WLEN を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I54_WLEN|])'
+    The status should be success
+    The variable SX_NUM_I54_WLEN should equal '15'
+  End
+
+  It 'SX_NUM_I54_QM を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I54_QM|])'
+    The status should be success
+    The variable SX_NUM_I54_QM should equal '???????????????'
+  End
+
+  It 'SX_NUM_I54_ZR を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I54_ZR|])'
+    The status should be success
+    The variable SX_NUM_I54_ZR should equal '000000000000000'
+  End
+
+  It 'SX_NUM_I114_MAX を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I114_MAX|])'
+    The status should be success
+    The variable SX_NUM_I114_MAX should equal '10384593717069655257060992658440191'
+  End
+
+  It 'SX_NUM_I114_MIN を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I114_MIN|])'
+    The status should be success
+    The variable SX_NUM_I114_MIN should equal '-10384593717069655257060992658440192'
+  End
+
+  It 'SX_NUM_I114_NMAX を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I114_NMAX|])'
+    The status should be success
+    The variable SX_NUM_I114_NMAX should equal '-10384593717069655257060992658440191'
+  End
+
+  It 'SX_NUM_I114_WLEN を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I114_WLEN|])'
+    The status should be success
+    The variable SX_NUM_I114_WLEN should equal '33'
+  End
+
+  It 'SX_NUM_I114_QM を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I114_QM|])'
+    The status should be success
+    The variable SX_NUM_I114_QM should equal '?????????????????????????????????'
+  End
+
+  It 'SX_NUM_I114_ZR を宣言できること'
+    When call load_declaration 'M_CONST([|NUM_I114_ZR|])'
+    The status should be success
+    The variable SX_NUM_I114_ZR should equal '000000000000000000000000000000000'
   End
 
   It 'SX_NUM_U256_MAX を宣言できること'
