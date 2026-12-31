@@ -353,6 +353,10 @@ M_RULE_DEF([|NUM_ZUFIXED|], [|r|], [||], [|r|], [|*[!0]|], [|r|], [|?[!.]*|], [|
 define([|M_NUM_CASE_ZUFIXED|], [|M_RULE_QUOTED([|NUM_ZUFIXED|], [|a|])|])dnl
 M_RULE_DEF([|NUM_ZFIXED|], [|r|], [||], [|r|], [|*[!0]|], [|r|], [|[!0+-]*|], [|r|], [|[+-][!0]*|], [|r|], [|0[!.]*|], [|r|], [|*[!0.]?[!.]*|], [|r|], [|*?*[!0]*[!0]*|])dnl
 define([|M_NUM_CASE_ZFIXED|], [|M_RULE_QUOTED([|NUM_ZFIXED|], [|a|])|])dnl
+M_RULE_DEF([|NUM_ZUFLOAT|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!0]*|], [|r|], [|?[!.Ee]*|], [|r|], [|?[!Ee][!M_STR_DIGIT()]*|], [|r|], [|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()+-]?*|], [|r|], [|?*[!Ee][!M_STR_DIGIT()Ee]*|], [|r|], [|*[M_STR_NZDIGIT()]*[Ee]*|], [|a|], [|*[Ee]*|], [|r|], [|*[M_STR_NZDIGIT()]*|])dnl
+define([|M_NUM_CASE_ZUFLOAT|], [|M_RULE_QUOTED([|NUM_ZUFLOAT|], [|a|])|])dnl
+M_RULE_DEF([|NUM_ZFLOAT|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!+-][!.Ee]*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_DIGIT()+-]*|], [|r|], [|*[!Ee][!M_STR_DIGIT().Ee]*|], [|r|], [|*[!M_STR_DIGIT().+-]*[!M_STR_DIGIT()+-]*|], [|r|], [|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()+-][!.Ee]*|], [|r|], [|*[!+-]?*[!M_STR_DIGIT()Ee+-]*|], [|r|], [|*[M_STR_NZDIGIT()]*[Ee]*|], [|a|], [|*[Ee]*|], [|r|], [|*[M_STR_NZDIGIT()]*|])dnl
+define([|M_NUM_CASE_ZFLOAT|], [|M_RULE_QUOTED([|NUM_ZFLOAT|], [|a|])|])dnl
 
 M_RULE_DEF([|NUM_FLOAT|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]|], [|r|], [|[!M_STR_NZDIGIT()+-][!.Ee]*|], [|r|], [|*[!M_STR_DIGIT()][!M_STR_DIGIT()+-]*|], [|r|], [|*[!Ee][!M_STR_DIGIT().Ee]*|], [|r|], [|*[!M_STR_DIGIT().+-]*[!M_STR_DIGIT()+-]*|], [|r|], [|*[!M_STR_DIGIT()+-]*[!M_STR_DIGIT()Ee+-]*|], [|r|], [|*[!M_STR_DIGIT().][!M_STR_NZDIGIT()+-][!.Ee]*|])dnl
 define([|M_NUM_CASE_FLOAT|], [|M_RULE_QUOTED([|NUM_FLOAT|], [|a|])|])dnl
