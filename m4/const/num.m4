@@ -3338,6 +3338,14 @@ dnl 非正の 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_NPFLOAT)
 define([|M_NUM_ERE_BODY_NPFLOAT|], [|(M_NUM_ERE_BODY_NPFIXED())([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
 define([|M_NUM_ERE_FULL_NPFLOAT|], [|^(M_NUM_ERE_BODY_NPFLOAT())$|])dnl
 define([|M_NUM_ERE_PART_NPFLOAT|], [|(M_NUM_ERE_BODY_NPFLOAT())|])dnl
+dnl 符号なしゼロの 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_ZUFLOAT)
+define([|M_NUM_ERE_BODY_ZUFLOAT|], [|M_NUM_ERE_BODY_ZUFIXED()([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
+define([|M_NUM_ERE_FULL_ZUFLOAT|], [|^(M_NUM_ERE_BODY_ZUFLOAT())$|])dnl
+define([|M_NUM_ERE_PART_ZUFLOAT|], [|(M_NUM_ERE_BODY_ZUFLOAT())|])dnl
+dnl 符号付きゼロの 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_ZFLOAT)
+define([|M_NUM_ERE_BODY_ZFLOAT|], [|M_NUM_ERE_BODY_ZFIXED()([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
+define([|M_NUM_ERE_FULL_ZFLOAT|], [|^(M_NUM_ERE_BODY_ZFLOAT())$|])dnl
+define([|M_NUM_ERE_PART_ZFLOAT|], [|(M_NUM_ERE_BODY_ZFLOAT())|])dnl
 dnl 10 進浮動小数点判定用 POSIX ERE (M_NUM_ERE_*_FLOAT)
 define([|M_NUM_ERE_BODY_FLOAT|], [|(M_NUM_ERE_BODY_FIXED())([Ee](M_NUM_ERE_BODY_INT_BASE10()))?|])dnl
 define([|M_NUM_ERE_FULL_FLOAT|], [|^(M_NUM_ERE_BODY_FLOAT())$|])dnl
