@@ -3271,7 +3271,7 @@ define([|M_NUM_ERE_BODY_NPINT256|], [|M_NUM_ERE_BODY_NPINT256_BASE8()|M_NUM_ERE_
 define([|M_NUM_ERE_FULL_NPINT256|], [|^(M_NUM_ERE_BODY_NPINT256())$|])dnl
 define([|M_NUM_ERE_PART_NPINT256|], [|(M_NUM_ERE_BODY_NPINT256())|])dnl
 dnl 非ゼロの符号なし 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_NZUFIXED)
-define([|M_NUM_ERE_BODY_NZUFIXED|], [|M_NUM_ERE_BODY_NAT1_BASE10()([.][M_STR_DIGIT()]+)?|0[.][M_STR_DIGIT()]*[M_STR_NZDIGIT()][M_STR_DIGIT()]*|])dnl
+define([|M_NUM_ERE_BODY_NZUFIXED|], [|M_NUM_ERE_BODY_NAT1_BASE10()([.][M_STR_DIGIT()]+)?|M_NUM_ERE_BODY_ZERO_BASE10()[.][M_STR_DIGIT()]*[M_STR_NZDIGIT()][M_STR_DIGIT()]*|])dnl
 define([|M_NUM_ERE_FULL_NZUFIXED|], [|^(M_NUM_ERE_BODY_NZUFIXED())$|])dnl
 define([|M_NUM_ERE_PART_NZUFIXED|], [|(M_NUM_ERE_BODY_NZUFIXED())|])dnl
 dnl 符号なし 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_UFIXED)
@@ -3295,15 +3295,15 @@ define([|M_NUM_ERE_BODY_FIXED|], [|[+-]?(M_NUM_ERE_BODY_UFIXED())|])dnl
 define([|M_NUM_ERE_FULL_FIXED|], [|^(M_NUM_ERE_BODY_FIXED())$|])dnl
 define([|M_NUM_ERE_PART_FIXED|], [|(M_NUM_ERE_BODY_FIXED())|])dnl
 dnl 非負の 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_NNFIXED)
-define([|M_NUM_ERE_BODY_NNFIXED|], [|[+-]?0([.]0+)?|M_NUM_ERE_BODY_PFIXED()|])dnl
+define([|M_NUM_ERE_BODY_NNFIXED|], [|M_NUM_ERE_BODY_ZFIXED()|M_NUM_ERE_BODY_PFIXED()|])dnl
 define([|M_NUM_ERE_FULL_NNFIXED|], [|^(M_NUM_ERE_BODY_NNFIXED())$|])dnl
 define([|M_NUM_ERE_PART_NNFIXED|], [|(M_NUM_ERE_BODY_NNFIXED())|])dnl
 dnl 非正の 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_NPFIXED)
-define([|M_NUM_ERE_BODY_NPFIXED|], [|[+-]?0([.]0+)?|M_NUM_ERE_BODY_NFIXED()|])dnl
+define([|M_NUM_ERE_BODY_NPFIXED|], [|M_NUM_ERE_BODY_ZFIXED()|M_NUM_ERE_BODY_NFIXED()|])dnl
 define([|M_NUM_ERE_FULL_NPFIXED|], [|^(M_NUM_ERE_BODY_NPFIXED())$|])dnl
 define([|M_NUM_ERE_PART_NPFIXED|], [|(M_NUM_ERE_BODY_NPFIXED())|])dnl
 dnl 符号なしゼロの 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_ZUFIXED)
-define([|M_NUM_ERE_BODY_ZUFIXED|], [|0([.]0+)?|])dnl
+define([|M_NUM_ERE_BODY_ZUFIXED|], [|M_NUM_ERE_BODY_ZERO_BASE10()([.]0+)?|])dnl
 define([|M_NUM_ERE_FULL_ZUFIXED|], [|^(M_NUM_ERE_BODY_ZUFIXED())$|])dnl
 define([|M_NUM_ERE_PART_ZUFIXED|], [|(M_NUM_ERE_BODY_ZUFIXED())|])dnl
 dnl 符号付きゼロの 10 進固定小数点判定用 POSIX ERE (M_NUM_ERE_*_ZFIXED)
