@@ -19,7 +19,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_uint15_base8or16_range() {
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_MAG15_BASE8OR16|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
+		M_RULE_CASE([|NUM_MAG15_BASE8OR16|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

@@ -25,7 +25,7 @@ __sx_num_is_ufixed() {
 	esac
 
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_UFIXED|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
+		M_RULE_CASE([|NUM_UFIXED|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

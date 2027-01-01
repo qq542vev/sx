@@ -27,7 +27,7 @@ __sx_num_is_nzfloat() {
 	esac
 
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_NZFLOAT|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
+		M_RULE_CASE([|NUM_NZFLOAT|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

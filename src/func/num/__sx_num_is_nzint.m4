@@ -24,7 +24,7 @@ __sx_num_is_nzint() {
 	esac
 
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_NZINT|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
+		M_RULE_CASE([|NUM_NZINT|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

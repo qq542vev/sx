@@ -27,7 +27,7 @@ __sx_num_is_int25sym_base16_range() {
 	for Q_arg in "${@}"; do
 		Q_arg="${Q_arg#[+-]}"
 
-		M_RULE_CASE([|NUM_MAG24_BASE16|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
+		M_RULE_CASE([|NUM_MAG24_BASE16|], [|"${#Q_arg}:${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|])
 
 	done
 

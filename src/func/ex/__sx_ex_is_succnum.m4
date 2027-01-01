@@ -18,7 +18,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_ex_is_succnum() {
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|EX_SUCCNUM|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
+		M_RULE_CASE([|EX_SUCCNUM|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

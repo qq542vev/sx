@@ -27,7 +27,7 @@ __sx_num_is_npfixed() {
 	esac
 
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_NPFIXED|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
+		M_RULE_CASE([|NUM_NPFIXED|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

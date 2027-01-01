@@ -18,7 +18,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_zfixed() {
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_ZFIXED|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
+		M_RULE_CASE([|NUM_ZFIXED|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

@@ -17,7 +17,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_var_is_name() {
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|VAR_NAME|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
+		M_RULE_CASE([|VAR_NAME|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

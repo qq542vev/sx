@@ -20,7 +20,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_sh_is_pos() {
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|SH_POS|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
+		M_RULE_CASE([|SH_POS|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

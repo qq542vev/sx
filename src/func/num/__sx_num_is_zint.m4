@@ -18,7 +18,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_zint() {
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_ZINT|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|r|])
+		M_RULE_CASE([|NUM_ZINT|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

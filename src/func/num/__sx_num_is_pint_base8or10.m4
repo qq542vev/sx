@@ -22,7 +22,7 @@ __sx_num_is_pint_base8or10() {
 	esac
 
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_PINT_BASE8OR10|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
+		M_RULE_CASE([|NUM_PINT_BASE8OR10|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

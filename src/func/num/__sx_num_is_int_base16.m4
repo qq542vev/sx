@@ -22,7 +22,7 @@ __sx_num_is_int_base16() {
 	esac
 
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_INT_BASE16|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
+		M_RULE_CASE([|NUM_INT_BASE16|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

@@ -18,18 +18,18 @@ define([|M_EX_CONFIG|], [|78|])dnl
 
 dnl 終了ステータス判定用のルール列 (M_EX_*)
 dnl 受理パターンのみを列挙し、一致しなかった場合はデフォルトで拒否する。
-M_RULE_DEF([|EX_STSNUM|], [|a|], [|[M_STR_DIGIT()]|], [|a|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]|], [|a|], [|1[M_STR_DIGIT()][M_STR_DIGIT()]|], [|a|], [|2[01234][M_STR_DIGIT()]|], [|a|], [|25[012345]|])dnl
-define([|M_EX_CASE_STSNUM|], [|M_RULE_QUOTED([|EX_STSNUM|], [|r|])|])dnl
-M_RULE_DEF([|EX_STS|], [|a|], [|[M_STR_DIGIT()]|], [|a|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]|], [|a|], [|1[M_STR_DIGIT()][M_STR_DIGIT()]|], [|a|], [|2[01234][M_STR_DIGIT()]|], [|a|], [|25[012345]|], [|a|], [|OK|], [|a|], [|USAGE|], [|a|], [|DATAERR|], [|a|], [|NOINPUT|], [|a|], [|NOUSER|], [|a|], [|NOHOST|], [|a|], [|UNAVAILABLE|], [|a|], [|SOFTWARE|], [|a|], [|OSERR|], [|a|], [|OSFILE|], [|a|], [|CANTCREAT|], [|a|], [|IOERR|], [|a|], [|TEMPFAIL|], [|a|], [|PROTOCOL|], [|a|], [|NOPERM|], [|a|], [|CONFIG|])dnl
-define([|M_EX_CASE_STS|], [|M_RULE_QUOTED([|EX_STS|], [|r|])|])dnl
-M_RULE_DEF([|EX_ERRNUM|], [|a|], [|[M_STR_NZDIGIT()]|], [|a|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]|], [|a|], [|1[M_STR_DIGIT()][M_STR_DIGIT()]|], [|a|], [|2[01234][M_STR_DIGIT()]|], [|a|], [|25[012345]|])dnl
-define([|M_EX_CASE_ERRNUM|], [|M_RULE_QUOTED([|EX_ERRNUM|], [|r|])|])dnl
-M_RULE_DEF([|EX_ERR|], [|a|], [|[M_STR_NZDIGIT()]|], [|a|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]|], [|a|], [|1[M_STR_DIGIT()][M_STR_DIGIT()]|], [|a|], [|2[01234][M_STR_DIGIT()]|], [|a|], [|25[012345]|], [|a|], [|USAGE|], [|a|], [|DATAERR|], [|a|], [|NOINPUT|], [|a|], [|NOUSER|], [|a|], [|NOHOST|], [|a|], [|UNAVAILABLE|], [|a|], [|SOFTWARE|], [|a|], [|OSERR|], [|a|], [|OSFILE|], [|a|], [|CANTCREAT|], [|a|], [|IOERR|], [|a|], [|TEMPFAIL|], [|a|], [|PROTOCOL|], [|a|], [|NOPERM|], [|a|], [|CONFIG|])dnl
-define([|M_EX_CASE_ERR|], [|M_RULE_QUOTED([|EX_ERR|], [|r|])|])dnl
-M_RULE_DEF([|EX_SUCCNUM|], [|a|], [|M_EX_OK|])dnl
-define([|M_EX_CASE_SUCCNUM|], [|M_RULE_QUOTED([|EX_SUCCNUM|], [|r|])|])dnl
-M_RULE_DEF([|EX_SUCC|], [|a|], [|M_EX_OK|], [|a|], [|M_EX_STS0|])dnl
-define([|M_EX_CASE_SUCC|], [|M_RULE_QUOTED([|EX_SUCC|], [|r|])|])dnl
+M_RULE_DEF([|EX_STSNUM|], [|r|], [|a|], [|[M_STR_DIGIT()]|], [|a|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]|], [|a|], [|1[M_STR_DIGIT()][M_STR_DIGIT()]|], [|a|], [|2[01234][M_STR_DIGIT()]|], [|a|], [|25[012345]|])dnl
+define([|M_EX_CASE_STSNUM|], [|M_RULE_QUOTED([|EX_STSNUM|])|])dnl
+M_RULE_DEF([|EX_STS|], [|r|], [|a|], [|[M_STR_DIGIT()]|], [|a|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]|], [|a|], [|1[M_STR_DIGIT()][M_STR_DIGIT()]|], [|a|], [|2[01234][M_STR_DIGIT()]|], [|a|], [|25[012345]|], [|a|], [|OK|], [|a|], [|USAGE|], [|a|], [|DATAERR|], [|a|], [|NOINPUT|], [|a|], [|NOUSER|], [|a|], [|NOHOST|], [|a|], [|UNAVAILABLE|], [|a|], [|SOFTWARE|], [|a|], [|OSERR|], [|a|], [|OSFILE|], [|a|], [|CANTCREAT|], [|a|], [|IOERR|], [|a|], [|TEMPFAIL|], [|a|], [|PROTOCOL|], [|a|], [|NOPERM|], [|a|], [|CONFIG|])dnl
+define([|M_EX_CASE_STS|], [|M_RULE_QUOTED([|EX_STS|])|])dnl
+M_RULE_DEF([|EX_ERRNUM|], [|r|], [|a|], [|[M_STR_NZDIGIT()]|], [|a|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]|], [|a|], [|1[M_STR_DIGIT()][M_STR_DIGIT()]|], [|a|], [|2[01234][M_STR_DIGIT()]|], [|a|], [|25[012345]|])dnl
+define([|M_EX_CASE_ERRNUM|], [|M_RULE_QUOTED([|EX_ERRNUM|])|])dnl
+M_RULE_DEF([|EX_ERR|], [|r|], [|a|], [|[M_STR_NZDIGIT()]|], [|a|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]|], [|a|], [|1[M_STR_DIGIT()][M_STR_DIGIT()]|], [|a|], [|2[01234][M_STR_DIGIT()]|], [|a|], [|25[012345]|], [|a|], [|USAGE|], [|a|], [|DATAERR|], [|a|], [|NOINPUT|], [|a|], [|NOUSER|], [|a|], [|NOHOST|], [|a|], [|UNAVAILABLE|], [|a|], [|SOFTWARE|], [|a|], [|OSERR|], [|a|], [|OSFILE|], [|a|], [|CANTCREAT|], [|a|], [|IOERR|], [|a|], [|TEMPFAIL|], [|a|], [|PROTOCOL|], [|a|], [|NOPERM|], [|a|], [|CONFIG|])dnl
+define([|M_EX_CASE_ERR|], [|M_RULE_QUOTED([|EX_ERR|])|])dnl
+M_RULE_DEF([|EX_SUCCNUM|], [|r|], [|a|], [|M_EX_OK|])dnl
+define([|M_EX_CASE_SUCCNUM|], [|M_RULE_QUOTED([|EX_SUCCNUM|])|])dnl
+M_RULE_DEF([|EX_SUCC|], [|r|], [|a|], [|M_EX_OK|], [|a|], [|M_EX_STS0|])dnl
+define([|M_EX_CASE_SUCC|], [|M_RULE_QUOTED([|EX_SUCC|])|])dnl
 
 define([|M_EX_STS0|], [|OK|])dnl
 define([|M_EX_STS64|], [|USAGE|])dnl

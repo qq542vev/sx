@@ -17,7 +17,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_num_is_nat0_base8or16() {
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|NUM_NAT0_BASE8OR16|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|], [|a|])
+		M_RULE_CASE([|NUM_NAT0_BASE8OR16|], [|"${Q_arg}"|], [||], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP

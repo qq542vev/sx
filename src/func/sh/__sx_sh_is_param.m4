@@ -21,7 +21,7 @@ define([|CLEANUP|], [|Q_arg|])dnl
 
 __sx_sh_is_param() {
 	for Q_arg in "${@}"; do
-		M_RULE_CASE([|SH_PARAM|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|], [|r|])
+		M_RULE_CASE([|SH_PARAM|], [|"${Q_arg}"|], [|continue|], [|unset CLEANUP; return 1|])
 	done
 
 	unset CLEANUP
