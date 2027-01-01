@@ -3371,7 +3371,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_INT should equal '^([+-]?00|[+-]?0[1234567][01234567]*|[+-]?0|[+-]?[123456789][0123456789]*|[+-]?0[Xx]0|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_INT should equal '^([+-]?(00|0[1234567][01234567]*)|[+-]?(0|[123456789][0123456789]*)|[+-]?(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*))$'
     End
 
     It 'POSIX ERE として有効な整数に一致すること'
@@ -3397,7 +3397,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_INT_BASE8 should equal '^([+-]?00|[+-]?0[1234567][01234567]*)$'
+      The variable SX_NUM_ERE_FULL_INT_BASE8 should equal '^([+-]?(00|0[1234567][01234567]*))$'
     End
 
     It 'POSIX ERE として有効な整数に一致すること'
@@ -3423,7 +3423,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_INT_BASE10 should equal '^([+-]?0|[+-]?[123456789][0123456789]*)$'
+      The variable SX_NUM_ERE_FULL_INT_BASE10 should equal '^([+-]?(0|[123456789][0123456789]*))$'
     End
 
     It 'POSIX ERE として有効な整数に一致すること'
@@ -3449,7 +3449,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_INT_BASE16 should equal '^([+-]?0[Xx]0|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_INT_BASE16 should equal '^([+-]?(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*))$'
     End
 
     It 'POSIX ERE として有効な整数に一致すること'
@@ -3475,7 +3475,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_INT_BASE8OR10 should equal '^([+-]?00|[+-]?0[1234567][01234567]*|[+-]?0|[+-]?[123456789][0123456789]*)$'
+      The variable SX_NUM_ERE_FULL_INT_BASE8OR10 should equal '^([+-]?(00|0[1234567][01234567]*)|[+-]?(0|[123456789][0123456789]*))$'
     End
 
     It 'POSIX ERE として有効な整数に一致すること'
@@ -3501,7 +3501,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_INT_BASE8OR16 should equal '^([+-]?00|[+-]?0[1234567][01234567]*|[+-]?0[Xx]0|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_INT_BASE8OR16 should equal '^([+-]?(00|0[1234567][01234567]*)|[+-]?(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*))$'
     End
 
     It 'POSIX ERE として有効な整数に一致すること'
@@ -3527,7 +3527,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_INT_BASE10OR16 should equal '^([+-]?0|[+-]?[123456789][0123456789]*|[+-]?0[Xx]0|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)$'
+      The variable SX_NUM_ERE_FULL_INT_BASE10OR16 should equal '^([+-]?(0|[123456789][0123456789]*)|[+-]?(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*))$'
     End
 
     It 'POSIX ERE として有効な整数に一致すること'
@@ -3553,7 +3553,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_INT should equal '([+-]?00|[+-]?0[1234567][01234567]*|[+-]?0|[+-]?[123456789][0123456789]*|[+-]?0[Xx]0|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+      The variable SX_NUM_ERE_PART_INT should equal '([+-]?(00|0[1234567][01234567]*)|[+-]?(0|[123456789][0123456789]*)|[+-]?(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*))'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -3579,7 +3579,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_INT_BASE8 should equal '([+-]?00|[+-]?0[1234567][01234567]*)'
+      The variable SX_NUM_ERE_PART_INT_BASE8 should equal '([+-]?(00|0[1234567][01234567]*))'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -3605,7 +3605,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_INT_BASE10 should equal '([+-]?0|[+-]?[123456789][0123456789]*)'
+      The variable SX_NUM_ERE_PART_INT_BASE10 should equal '([+-]?(0|[123456789][0123456789]*))'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -3631,7 +3631,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_INT_BASE16 should equal '([+-]?0[Xx]0|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+      The variable SX_NUM_ERE_PART_INT_BASE16 should equal '([+-]?(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*))'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -3657,7 +3657,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_INT_BASE8OR10 should equal '([+-]?00|[+-]?0[1234567][01234567]*|[+-]?0|[+-]?[123456789][0123456789]*)'
+      The variable SX_NUM_ERE_PART_INT_BASE8OR10 should equal '([+-]?(00|0[1234567][01234567]*)|[+-]?(0|[123456789][0123456789]*))'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -3683,7 +3683,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_INT_BASE8OR16 should equal '([+-]?00|[+-]?0[1234567][01234567]*|[+-]?0[Xx]0|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+      The variable SX_NUM_ERE_PART_INT_BASE8OR16 should equal '([+-]?(00|0[1234567][01234567]*)|[+-]?(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*))'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -3709,7 +3709,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_INT_BASE10OR16 should equal '([+-]?0|[+-]?[123456789][0123456789]*|[+-]?0[Xx]0|[+-]?0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*)'
+      The variable SX_NUM_ERE_PART_INT_BASE10OR16 should equal '([+-]?(0|[123456789][0123456789]*)|[+-]?(0[Xx]0|0[Xx][123456789ABCDEFabcdef][0123456789ABCDEFabcdef]*))'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5027,7 +5027,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_NZUFLOAT should equal '^(([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*)([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_NZUFLOAT should equal '^(([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*)([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効な非ゼロの符号なし浮動小数点に一致すること'
@@ -5055,7 +5055,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_NZUFLOAT should equal '(([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*)([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_NZUFLOAT should equal '(([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*)([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5083,7 +5083,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_UFLOAT should equal '^(((0|[123456789][0123456789]*)([.][0123456789]+)?)([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_UFLOAT should equal '^(((0|[123456789][0123456789]*)([.][0123456789]+)?)([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効な符号なし浮動小数点に一致すること'
@@ -5111,7 +5111,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_UFLOAT should equal '(((0|[123456789][0123456789]*)([.][0123456789]+)?)([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_UFLOAT should equal '(((0|[123456789][0123456789]*)([.][0123456789]+)?)([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5139,7 +5139,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_PFLOAT should equal '^(([+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_PFLOAT should equal '^(([+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効な正の浮動小数点に一致すること'
@@ -5172,7 +5172,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_PFLOAT should equal '(([+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_PFLOAT should equal '(([+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5200,7 +5200,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_NFLOAT should equal '^((-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_NFLOAT should equal '^((-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効な負の浮動小数点に一致すること'
@@ -5233,7 +5233,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_NFLOAT should equal '((-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_NFLOAT should equal '((-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5261,7 +5261,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_NZFLOAT should equal '^(([+-]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_NZFLOAT should equal '^(([+-]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効な符号付き非ゼロ浮動小数点に一致すること'
@@ -5294,7 +5294,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_NZFLOAT should equal '(([+-]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_NZFLOAT should equal '(([+-]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5322,7 +5322,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_NNFLOAT should equal '^(([+-]?0([.]0+)?|[+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_NNFLOAT should equal '^(([+-]?0([.]0+)?|[+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効な非負の浮動小数点に一致すること'
@@ -5355,7 +5355,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_NNFLOAT should equal '(([+-]?0([.]0+)?|[+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_NNFLOAT should equal '(([+-]?0([.]0+)?|[+]?([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5383,7 +5383,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_NPFLOAT should equal '^(([+-]?0([.]0+)?|-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_NPFLOAT should equal '^(([+-]?0([.]0+)?|-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効な非正の浮動小数点に一致すること'
@@ -5416,7 +5416,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_NPFLOAT should equal '(([+-]?0([.]0+)?|-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_NPFLOAT should equal '(([+-]?0([.]0+)?|-([123456789][0123456789]*([.][0123456789]+)?|0[.][0123456789]*[123456789][0123456789]*))([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5444,7 +5444,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_ZUFLOAT should equal '^(0([.]0+)?([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_ZUFLOAT should equal '^(0([.]0+)?([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効なZUFLOAT表記に一致すること'
@@ -5472,7 +5472,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_ZFLOAT should equal '^([+-]?0([.]0+)?([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_ZFLOAT should equal '^([+-]?0([.]0+)?([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効なZFLOAT表記に一致すること'
@@ -5500,7 +5500,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_ZUFLOAT should equal '(0([.]0+)?([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_ZUFLOAT should equal '(0([.]0+)?([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5528,7 +5528,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_ZFLOAT should equal '([+-]?0([.]0+)?([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_ZFLOAT should equal '([+-]?0([.]0+)?([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
@@ -5556,7 +5556,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を全体一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_FULL_FLOAT should equal '^(([+-]?((0|[123456789][0123456789]*)([.][0123456789]+)?))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)$'
+      The variable SX_NUM_ERE_FULL_FLOAT should equal '^(([+-]?((0|[123456789][0123456789]*)([.][0123456789]+)?))([Ee]([+-]?(0|[123456789][0123456789]*)))?)$'
     End
 
     It 'POSIX ERE として有効な符号付き浮動小数点に一致すること'
@@ -5584,7 +5584,7 @@ Describe 'SX_NUM_ERE_* 定数'
 
     It 'POSIX ERE を部分一致の形で保持すること'
       When call :
-      The variable SX_NUM_ERE_PART_FLOAT should equal '(([+-]?((0|[123456789][0123456789]*)([.][0123456789]+)?))([Ee]([+-]?0|[+-]?[123456789][0123456789]*))?)'
+      The variable SX_NUM_ERE_PART_FLOAT should equal '(([+-]?((0|[123456789][0123456789]*)([.][0123456789]+)?))([Ee]([+-]?(0|[123456789][0123456789]*)))?)'
     End
 
     It 'POSIX ERE として文字列中の有効な部分に一致すること'
