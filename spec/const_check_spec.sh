@@ -361,7 +361,7 @@ Describe 'sx_const_check'
     The variable SX_CFG_META_CASE_NUM_RANGE should equal "'a' '32' 'a' '54' 'a' '64' 'a' '114' 'a' '128' 'a' '256' 'r' '*'"
     The variable SX_CFG_META_CASE_SEP should equal "'a' '?*' 'r' '*'"
     The variable SX_CFG_META_CASE_ARR_HOLE should equal "'a' '*' 'r' '*'"
-    The variable SX_CFG_META_CASE_NUM_FLOAT_EXP_MAX should equal "'r' '' 'r' '*[!0123456789]*' 'r' '[!123456789]?*' 'a' '*' 'r' '*'"
+    The variable SX_CFG_META_CASE_NUM_FLOAT_EXP_MAX should equal "'r' '' 'r' '*[!0123456789]*' 'r' '[!123456789]?*' 'a' '*'"
   End
 
   It '設定値の受理言語を POSIX ERE として公開すること'
@@ -376,8 +376,8 @@ Describe 'sx_const_check'
     The variable SX_CFG_META_ERE_PART_SEP should equal '(.+)'
     The variable SX_CFG_META_ERE_FULL_ARR_HOLE should equal '^(.*)$'
     The variable SX_CFG_META_ERE_PART_ARR_HOLE should equal '(.*)'
-    The variable SX_CFG_META_ERE_FULL_NUM_FLOAT_EXP_MAX should equal '^([123456789][0123456789]*)$'
-    The variable SX_CFG_META_ERE_PART_NUM_FLOAT_EXP_MAX should equal '([123456789][0123456789]*)'
+    The variable SX_CFG_META_ERE_FULL_NUM_FLOAT_EXP_MAX should equal '^(0|[123456789][0123456789]*)$'
+    The variable SX_CFG_META_ERE_PART_NUM_FLOAT_EXP_MAX should equal '(0|[123456789][0123456789]*)'
   End
 
   It '設定のメタ情報が読み取り専用であること'

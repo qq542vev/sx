@@ -15,7 +15,7 @@ M_RULE_DEF([|CFG_SKIP_CHK|], [|r|], [|a|], [|[01]|])dnl
 M_RULE_DEF([|CFG_NUM_RANGE|], [|r|], [|a|], [|32|], [|a|], [|54|], [|a|], [|64|], [|a|], [|114|], [|a|], [|128|], [|a|], [|256|])dnl
 M_RULE_DEF([|CFG_SEP|], [|r|], [|a|], [|?*|])dnl
 M_RULE_DEF([|CFG_ARR_HOLE|], [|r|], [|a|], [|*|])dnl
-M_RULE_DEF([|CFG_NUM_FLOAT_EXP_MAX|], [|r|], [|r|], [||], [|r|], [|*[!M_STR_DIGIT()]*|], [|r|], [|[!M_STR_NZDIGIT()]?*|], [|a|], [|*|])dnl
+M_RULE_DEF([|CFG_NUM_FLOAT_EXP_MAX|], [|M_RULE_NUM_NAT0_BASE10_DEFAULT|], M_RULE_NUM_NAT0_BASE10_ARMS)dnl
 
 dnl 設定値の判定ルールを eval で展開する文字列定数として公開する。
 define([|M_CFG_META_CASE_SIG_ARR|], [|M_RULE_QUOTED([|CFG_SIG_ARR|])|])dnl
@@ -33,7 +33,7 @@ define([|M_CFG_META_ERE_BODY_SKIP_CHK|], [|0|1|])dnl
 define([|M_CFG_META_ERE_BODY_NUM_RANGE|], [|32|54|64|114|128|256|])dnl
 define([|M_CFG_META_ERE_BODY_SEP|], [|.+|])dnl
 define([|M_CFG_META_ERE_BODY_ARR_HOLE|], [|.*|])dnl
-define([|M_CFG_META_ERE_BODY_NUM_FLOAT_EXP_MAX|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]*|])dnl
+define([|M_CFG_META_ERE_BODY_NUM_FLOAT_EXP_MAX|], [|M_NUM_ERE_BODY_NAT0_BASE10()|])dnl
 define([|M_CFG_META_ERE_FULL_SIG_ARR|], [|^(M_CFG_META_ERE_BODY_SIG_ARR())$|])dnl
 define([|M_CFG_META_ERE_PART_SIG_ARR|], [|(M_CFG_META_ERE_BODY_SIG_ARR())|])dnl
 define([|M_CFG_META_ERE_FULL_SKIP_CHK|], [|^(M_CFG_META_ERE_BODY_SKIP_CHK())$|])dnl
