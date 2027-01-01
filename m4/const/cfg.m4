@@ -25,6 +25,28 @@ define([|M_CFG_META_CASE_SEP|], [|M_RULE_QUOTED([|CFG_SEP|])|])dnl
 define([|M_CFG_META_CASE_ARR_HOLE|], [|M_RULE_QUOTED([|CFG_ARR_HOLE|])|])dnl
 define([|M_CFG_META_CASE_NUM_FLOAT_EXP_MAX|], [|M_RULE_QUOTED([|CFG_NUM_FLOAT_EXP_MAX|])|])dnl
 
+dnl 設定値の受理言語を表す POSIX ERE (M_CFG_META_ERE_*)。
+dnl case の規則からは生成せず、受理言語を明示的に定義する。
+dnl grep -E 等の行単位の照合では改行を含む値は検査できない。
+define([|M_CFG_META_ERE_BODY_SIG_ARR|], [|.+|])dnl
+define([|M_CFG_META_ERE_BODY_SKIP_CHK|], [|0|1|])dnl
+define([|M_CFG_META_ERE_BODY_NUM_RANGE|], [|32|54|64|114|128|256|])dnl
+define([|M_CFG_META_ERE_BODY_SEP|], [|.+|])dnl
+define([|M_CFG_META_ERE_BODY_ARR_HOLE|], [|.*|])dnl
+define([|M_CFG_META_ERE_BODY_NUM_FLOAT_EXP_MAX|], [|[M_STR_NZDIGIT()][M_STR_DIGIT()]*|])dnl
+define([|M_CFG_META_ERE_FULL_SIG_ARR|], [|^(M_CFG_META_ERE_BODY_SIG_ARR())$|])dnl
+define([|M_CFG_META_ERE_PART_SIG_ARR|], [|(M_CFG_META_ERE_BODY_SIG_ARR())|])dnl
+define([|M_CFG_META_ERE_FULL_SKIP_CHK|], [|^(M_CFG_META_ERE_BODY_SKIP_CHK())$|])dnl
+define([|M_CFG_META_ERE_PART_SKIP_CHK|], [|(M_CFG_META_ERE_BODY_SKIP_CHK())|])dnl
+define([|M_CFG_META_ERE_FULL_NUM_RANGE|], [|^(M_CFG_META_ERE_BODY_NUM_RANGE())$|])dnl
+define([|M_CFG_META_ERE_PART_NUM_RANGE|], [|(M_CFG_META_ERE_BODY_NUM_RANGE())|])dnl
+define([|M_CFG_META_ERE_FULL_SEP|], [|^(M_CFG_META_ERE_BODY_SEP())$|])dnl
+define([|M_CFG_META_ERE_PART_SEP|], [|(M_CFG_META_ERE_BODY_SEP())|])dnl
+define([|M_CFG_META_ERE_FULL_ARR_HOLE|], [|^(M_CFG_META_ERE_BODY_ARR_HOLE())$|])dnl
+define([|M_CFG_META_ERE_PART_ARR_HOLE|], [|(M_CFG_META_ERE_BODY_ARR_HOLE())|])dnl
+define([|M_CFG_META_ERE_FULL_NUM_FLOAT_EXP_MAX|], [|^(M_CFG_META_ERE_BODY_NUM_FLOAT_EXP_MAX())$|])dnl
+define([|M_CFG_META_ERE_PART_NUM_FLOAT_EXP_MAX|], [|(M_CFG_META_ERE_BODY_NUM_FLOAT_EXP_MAX())|])dnl
+
 define([|M_CFG_META_DESC_SIG_ARR|], [|配列を識別する署名。|])dnl
 define([|M_CFG_META_DESC_SKIP_CHK|], [|1 で公開 API の引数検査を省略する。|])dnl
 define([|M_CFG_META_DESC_NUM_RANGE|], [|実行シェルの算術域以下で指定する整数のビット幅（32・54・64・114・128・256）。|])dnl

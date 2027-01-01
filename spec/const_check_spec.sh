@@ -24,6 +24,18 @@ Describe 'sx_const_check'
       sxtest_load ./build/modules/SX_CFG_META_CASE_SEP.sh
       sxtest_load ./build/modules/SX_CFG_META_CASE_SIG_ARR.sh
       sxtest_load ./build/modules/SX_CFG_META_CASE_SKIP_CHK.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_FULL_SIG_ARR.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_PART_SIG_ARR.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_FULL_SKIP_CHK.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_PART_SKIP_CHK.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_FULL_NUM_RANGE.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_PART_NUM_RANGE.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_FULL_SEP.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_PART_SEP.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_FULL_ARR_HOLE.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_PART_ARR_HOLE.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_FULL_NUM_FLOAT_EXP_MAX.sh
+      sxtest_load ./build/modules/SX_CFG_META_ERE_PART_NUM_FLOAT_EXP_MAX.sh
       sxtest_load ./build/modules/SX_EX_MSG71.sh
       sxtest_load ./build/modules/SX_EX_MSG73.sh
       sxtest_load ./build/modules/SX_NUM_BASE10_PREFIX.sh
@@ -352,6 +364,22 @@ Describe 'sx_const_check'
     The variable SX_CFG_META_CASE_NUM_FLOAT_EXP_MAX should equal "'r' '' 'r' '*[!0123456789]*' 'r' '[!123456789]?*' 'a' '*' 'r' '*'"
   End
 
+  It '設定値の受理言語を POSIX ERE として公開すること'
+    When call :
+    The variable SX_CFG_META_ERE_FULL_SIG_ARR should equal '^(.+)$'
+    The variable SX_CFG_META_ERE_PART_SIG_ARR should equal '(.+)'
+    The variable SX_CFG_META_ERE_FULL_SKIP_CHK should equal '^(0|1)$'
+    The variable SX_CFG_META_ERE_PART_SKIP_CHK should equal '(0|1)'
+    The variable SX_CFG_META_ERE_FULL_NUM_RANGE should equal '^(32|54|64|114|128|256)$'
+    The variable SX_CFG_META_ERE_PART_NUM_RANGE should equal '(32|54|64|114|128|256)'
+    The variable SX_CFG_META_ERE_FULL_SEP should equal '^(.+)$'
+    The variable SX_CFG_META_ERE_PART_SEP should equal '(.+)'
+    The variable SX_CFG_META_ERE_FULL_ARR_HOLE should equal '^(.*)$'
+    The variable SX_CFG_META_ERE_PART_ARR_HOLE should equal '(.*)'
+    The variable SX_CFG_META_ERE_FULL_NUM_FLOAT_EXP_MAX should equal '^([123456789][0123456789]*)$'
+    The variable SX_CFG_META_ERE_PART_NUM_FLOAT_EXP_MAX should equal '([123456789][0123456789]*)'
+  End
+
   It '設定のメタ情報が読み取り専用であること'
     When call sx_var_is_ro SX_CFG_META_NAMES \
       SX_CFG_META_DEF_SIG_ARR SX_CFG_META_DEF_SKIP_CHK SX_CFG_META_DEF_NUM_RANGE \
@@ -359,6 +387,12 @@ Describe 'sx_const_check'
       SX_CFG_META_CASE_SIG_ARR SX_CFG_META_CASE_SKIP_CHK SX_CFG_META_CASE_NUM_RANGE \
       SX_CFG_META_CASE_SEP SX_CFG_META_CASE_ARR_HOLE \
       SX_CFG_META_CASE_NUM_FLOAT_EXP_MAX \
+      SX_CFG_META_ERE_FULL_SIG_ARR SX_CFG_META_ERE_PART_SIG_ARR \
+      SX_CFG_META_ERE_FULL_SKIP_CHK SX_CFG_META_ERE_PART_SKIP_CHK \
+      SX_CFG_META_ERE_FULL_NUM_RANGE SX_CFG_META_ERE_PART_NUM_RANGE \
+      SX_CFG_META_ERE_FULL_SEP SX_CFG_META_ERE_PART_SEP \
+      SX_CFG_META_ERE_FULL_ARR_HOLE SX_CFG_META_ERE_PART_ARR_HOLE \
+      SX_CFG_META_ERE_FULL_NUM_FLOAT_EXP_MAX SX_CFG_META_ERE_PART_NUM_FLOAT_EXP_MAX \
       SX_CFG_META_DESC_SIG_ARR SX_CFG_META_DESC_SKIP_CHK SX_CFG_META_DESC_NUM_RANGE \
       SX_CFG_META_DESC_SEP SX_CFG_META_DESC_ARR_HOLE
     The status should be success
