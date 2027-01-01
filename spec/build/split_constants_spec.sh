@@ -94,10 +94,11 @@ Describe '共通マクロと定数の個別展開'
     The output should equal "readonly SX_STR_BYTE=\$'${control}${ascii}${del}${nonascii}'"
   End
 
-  It '受理パターンを一項目だけ出力すること'
-    When run expand_split_constants src/const/cfg/SX_CFG_META_ACCEPT_NUM_RANGE.m4
+  It '設定ルールの定数を一項目だけ出力すること'
+    expected="readonly SX_CFG_META_CASE_NUM_RANGE=''\\''a'\\'' '\\''32'\\'' '\\''a'\\'' '\\''54'\\'' '\\''a'\\'' '\\''64'\\'' '\\''a'\\'' '\\''114'\\'' '\\''a'\\'' '\\''128'\\'' '\\''a'\\'' '\\''256'\\'' '\\''r'\\'' '\\''*'\\'''"
+    When run expand_split_constants src/const/cfg/SX_CFG_META_CASE_NUM_RANGE.m4
     The status should be success
-    The output should equal "readonly SX_CFG_META_ACCEPT_NUM_RANGE='32|54|64|114|128|256'"
+    The output should equal "${expected}"
   End
 
   It '制御文字全体の集合をドル単一引用符で一つだけ宣言すること'
