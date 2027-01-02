@@ -37,7 +37,6 @@ Describe 'sx_var_is_arr'
   It '長さが空なら数値検査を呼ばずに失敗を返すこと'
     myarr_len=
     numeric_checks=0
-    __sx_num_is_nat0_base() { numeric_checks=$((numeric_checks + 1)); }
     When call sx_var_is_arr myarr
     The status should equal 1
     The variable numeric_checks should equal 0
@@ -46,7 +45,6 @@ Describe 'sx_var_is_arr'
   It '長さが未設定なら数値検査を呼ばずに失敗を返すこと'
     unset myarr_len
     numeric_checks=0
-    __sx_num_is_nat0_base() { numeric_checks=$((numeric_checks + 1)); }
     When call sx_var_is_arr myarr
     The status should equal 1
     The variable numeric_checks should equal 0
