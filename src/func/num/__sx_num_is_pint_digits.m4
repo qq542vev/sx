@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_nat1_digits|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_pint_digits - 指定された 0 の桁と数字集合で正の整数か確認する（内部用）
@@ -18,6 +18,11 @@ M_RENAME_QI([|dnl
 define([|CLEANUP|], [|Q_arg Q_pre Q_digits Q_zero|])dnl
 
 __sx_num_is_pint_digits() {
+	case "${*}" in *+*) ;; *)
+		__sx_num_is_nat1_digits "${@}" || return
+		return
+	esac
+
 	Q_pre="${1}"
 	Q_digits="${2}"
 	Q_zero="${Q_digits%"${Q_digits#?}"}"
