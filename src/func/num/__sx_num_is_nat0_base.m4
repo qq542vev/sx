@@ -1,4 +1,4 @@
-M_REQUIRE([||])dnl
+M_REQUIRE([|__sx_num_is_nat0_digits|])dnl
 pushdef([|CLEANUP|])dnl
 M_RENAME_QI([|dnl
 ### __sx_num_is_nat0_base - 指定された基数で0以上の自然数か確認する（内部用）
@@ -9,22 +9,23 @@ M_RENAME_QI([|dnl
 ## 説明:
 ##   sx_num_is_nat0_base の内部実装。基数チェックを行わない。
 
-define([|CLEANUP|], [|Q_arg Q_pfix Q_char|])dnl
+define([|CLEANUP|], [|Q_rad Q_arg Q_pfix Q_digits|])dnl
 
 __sx_num_is_nat0_base() {
-	case "${1}" in
-		8) Q_pfix=M_SH_QUOTE(M_NUM_BASE8_PREFIX) Q_char=M_SH_QUOTE(M_NUM_BASE8_CHARS);;
-		10) Q_pfix=M_SH_QUOTE(M_NUM_BASE10_PREFIX) Q_char=M_SH_QUOTE(M_NUM_BASE10_CHARS);;
-		16) Q_pfix=M_SH_QUOTE(M_NUM_BASE16_PREFIX) Q_char=M_SH_QUOTE(M_NUM_BASE16_CHARS);;
-	esac
-
+	Q_rad="${1}"
 	shift
 
+	case "${Q_rad}" in
+		8) Q_pfix=0 Q_digits=M_SH_QUOTE(M_NUM_BASE8_CHARS);;
+		10) Q_pfix='' Q_digits=M_SH_QUOTE(M_NUM_BASE10_CHARS);;
+		16) Q_pfix=0x Q_digits=M_SH_QUOTE(M_NUM_BASE16_CHARS);;
+	esac
+
 	for Q_arg in "${@}"; do
-		case "${Q_arg}" in
-			${Q_pfix}*) ! M_STR_MATCH([|"${Q_arg#${Q_pfix}}"|] , [|''|], [|0?*|], [|*[!"${Q_char}"]*|]);;
-			*) ! :;;
-		esac || {
+		case "${Q_rad}" in
+			16) case "${Q_arg}" in 0X*) Q_arg="0x${Q_arg#0X}";; esac;;
+		esac
+		__sx_num_is_nat0_digits "${Q_pfix}" "${Q_digits}" "${Q_arg}" || {
 			unset CLEANUP
 			return 1
 		}
