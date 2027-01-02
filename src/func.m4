@@ -1170,6 +1170,8 @@ M_UNIT([|sx_num_is_nint_digits|], [|src/func/num/sx_num_is_nint_digits.m4|])dnl
 M_UNIT([|__sx_num_is_nint_digits|], [|src/func/num/__sx_num_is_nint_digits.m4|])dnl
 M_UNIT([|sx_num_is_npint_digits|], [|src/func/num/sx_num_is_npint_digits.m4|])dnl
 M_UNIT([|__sx_num_is_npint_digits|], [|src/func/num/__sx_num_is_npint_digits.m4|])dnl
+M_UNIT([|sx_num_is_zint_digits|], [|src/func/num/sx_num_is_zint_digits.m4|])dnl
+M_UNIT([|__sx_num_is_zint_digits|], [|src/func/num/__sx_num_is_zint_digits.m4|])dnl
 M_UNIT([|sx_num_is_nat1_base8|], [|src/func/num/sx_num_is_nat1_base8.m4|])dnl
 M_UNIT([|__sx_num_is_nat1_base8|], [|src/func/num/__sx_num_is_nat1_base8.m4|])dnl
 M_UNIT([|sx_num_is_nat1_base10|], [|src/func/num/sx_num_is_nat1_base10.m4|])dnl
