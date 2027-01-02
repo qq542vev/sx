@@ -31,10 +31,9 @@ __sx_num_is_nzint_digits() {
 
 	for Q_arg in "${@}"; do
 		case "${Q_arg}" in
-			[+-]"${Q_pre}"*) Q_arg="${Q_arg#[+-]"${Q_pre}"}";;
-			"${Q_pre}"*) Q_arg="${Q_arg#"${Q_pre}"}";;
-			*) ! :;;
-		esac && case "${Q_arg}" in
+			[+-]"${Q_pre}"*) ! Q_arg="${Q_arg#[+-]"${Q_pre}"}";;
+			"${Q_pre}"*) ! Q_arg="${Q_arg#"${Q_pre}"}";;
+		esac || case "${Q_arg}" in
 			'' | "${Q_zero}"* | *[!"${Q_digits}"]*) ;;
 			*) continue;;
 		esac
