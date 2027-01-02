@@ -1,0 +1,43 @@
+M_REQUIRE([||])dnl
+pushdef([|CLEANUP|])dnl
+M_RENAME_QI([|dnl
+### __sx_num_is_pint_digits - 指定された 0 の桁と数字集合で正の整数か確認する（内部用）
+##
+## 使い方:
+##   __sx_num_is_pint_digits プレフィックス 数字集合 [文字列1 [文字列2 ...]]
+##
+## 説明:
+##   内部実装。引数チェックは行わない。
+##   プレフィックスはリテラルとして扱う。数字集合の先頭文字を 0 の桁とする。
+##   各文字列の先頭に + があれば1文字だけ取り除いてから判定する。
+##
+## 終了ステータス:
+##    0  すべて正の整数である (SX_EX_OK)
+##    1  正の整数ではない値が含まれる
+
+define([|CLEANUP|], [|Q_arg Q_pre Q_digits Q_zero|])dnl
+
+__sx_num_is_pint_digits() {
+	Q_pre="${1}"
+	Q_digits="${2}"
+	Q_zero="${Q_digits%"${Q_digits#?}"}"
+	shift 2
+
+	for Q_arg in "${@}"; do
+		case "${Q_arg}" in
+			"+${Q_pre}"*) Q_arg="${Q_arg#"+${Q_pre}"}";;
+			"${Q_pre}"*) Q_arg="${Q_arg#"${Q_pre}"}";;
+			*) ! :;;
+		esac && case "${Q_arg}" in
+			'' | "${Q_zero}"* | *[!"${Q_digits}"]*) ;;
+			*) continue;;
+		esac
+
+		unset CLEANUP
+		return 1
+	done
+
+	unset CLEANUP
+}
+|], [|num_is_pint_digits|])dnl
+popdef([|CLEANUP|])dnl
